@@ -1,0 +1,184 @@
+{
+  "electrical": {
+    "label": "Electrical contractors",
+    "short": "electrical",
+    "naics": [
+      "238210",
+      "238290",
+      "561621"
+    ],
+    "psc": [
+      "Z2JZ",
+      "Y1JZ",
+      "N059",
+      "J059"
+    ],
+    "permit_types": [
+      "PERMIT - NEW CONSTRUCTION",
+      "PERMIT - RENOVATION/ALTERATION",
+      "PERMIT \u2013 EXPRESS PERMIT PROGRAM"
+    ],
+    "permit_keywords": [
+      "electrical",
+      "electric",
+      "power",
+      "switchgear",
+      "switch board",
+      "switchboard",
+      "transformer",
+      "generator",
+      "ats",
+      "automatic transfer",
+      "ups",
+      "panel",
+      "service entrance",
+      "conduit",
+      "wiring",
+      "lighting",
+      "luminaire",
+      "fire alarm",
+      "low voltage",
+      "data cabling",
+      "photovoltaic",
+      "solar",
+      "ev charging",
+      "substation",
+      "feeder",
+      "emergency power",
+      "life safety"
+    ],
+    "scope_boost_keywords": [
+      "hospital",
+      "medical",
+      "lab",
+      "data center",
+      "school",
+      "university",
+      "high-rise",
+      "hotel",
+      "restaurant",
+      "warehouse",
+      "manufacturing",
+      "airport",
+      "transit",
+      "parking garage",
+      "apartment",
+      "residential units",
+      "tenant"
+    ],
+    "share_of_cost": 0.1,
+    "share_note": "Electrical typically runs 8-12% of hard construction cost; 10% used as the midpoint.",
+    "license_note": "Illinois electrical contractors are licensed by the City of Chicago (Dept. of Buildings) or the State of Illinois; this brief does not verify a buyer's licence.",
+    "short_display": "electrical",
+    "contact_type_match": [
+      "ELECTRICAL"
+    ]
+  },
+  "general": {
+    "label": "General contractors",
+    "short": "general",
+    "naics": [
+      "236220",
+      "236118",
+      "238910"
+    ],
+    "psc": [
+      "Z2AA",
+      "Y1AA",
+      "Z1AA"
+    ],
+    "permit_types": [
+      "PERMIT - NEW CONSTRUCTION",
+      "PERMIT - RENOVATION/ALTERATION"
+    ],
+    "permit_keywords": [
+      "new construction",
+      "renovation",
+      "alteration",
+      "buildout",
+      "build-out",
+      "demolition",
+      "addition",
+      "shell",
+      "core",
+      "fit-out",
+      "fitout"
+    ],
+    "scope_boost_keywords": [
+      "hospital",
+      "school",
+      "high-rise",
+      "hotel",
+      "warehouse",
+      "manufacturing",
+      "apartment",
+      "residential units",
+      "retail",
+      "office"
+    ],
+    "share_of_cost": 0.55,
+    "share_note": "A GC's own package is roughly half of hard cost once MEP and specialty trades are subbed out; 55% used.",
+    "license_note": "Illinois GC licensing varies by jurisdiction; this brief does not verify a buyer's licence.",
+    "short_display": "general",
+    "contact_type_match": [
+      "GENERAL CONTRACTOR"
+    ]
+  },
+  "hvac": {
+    "label": "Mechanical / HVAC contractors",
+    "short": "hvac",
+    "naics": [
+      "238220"
+    ],
+    "psc": [
+      "Z2JZ",
+      "N041",
+      "J041",
+      "Y1JZ"
+    ],
+    "permit_types": [
+      "PERMIT - NEW CONSTRUCTION",
+      "PERMIT - RENOVATION/ALTERATION",
+      "PERMIT \u2013 EXPRESS PERMIT PROGRAM"
+    ],
+    "permit_keywords": [
+      "hvac",
+      "mechanical",
+      "boiler",
+      "chiller",
+      "air handling",
+      "ahu",
+      "rtu",
+      "ductwork",
+      "ventilation",
+      "exhaust",
+      "refrigeration",
+      "cooling tower",
+      "geothermal",
+      "heat pump",
+      "vrf",
+      "make-up air",
+      "kitchen hood"
+    ],
+    "scope_boost_keywords": [
+      "hospital",
+      "lab",
+      "data center",
+      "school",
+      "restaurant",
+      "hotel",
+      "warehouse",
+      "manufacturing",
+      "cold storage"
+    ],
+    "share_of_cost": 0.14,
+    "share_note": "Mechanical typically runs 12-16% of hard construction cost; 14% used as the midpoint.",
+    "license_note": "Illinois HVAC contractors are licensed by the State of Illinois; this brief does not verify a buyer's licence.",
+    "short_display": "HVAC",
+    "contact_type_match": [
+      "MECHANICAL",
+      "HVAC",
+      "PLUMBING"
+    ]
+  }
+}

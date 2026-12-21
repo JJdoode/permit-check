@@ -18,6 +18,9 @@ December 2026.
 | [`/study/`](https://jjdoode.github.io/permit-check/study/) | 34 US law-firm websites scored with the same five-check rubric, measured 21 December 2026. |
 | [`/email/study/`](https://jjdoode.github.io/permit-check/email/study/) | The same 34 firms, checked for email spoofing. 25 of 34 can be impersonated today: 11 publish no DMARC, 14 publish `p=none`. |
 | [`/monitor/`](https://jjdoode.github.io/permit-check/monitor/) | The Opportunity Monitor: a weekly brief for one trade in one metro. A real week is published free. |
+| [`/briefs/`](https://jjdoode.github.io/permit-check/briefs/) | The weekly brief archive: one dated, permanent page per week, per trade and metro. Chicago electrical and Chicago HVAC since 20 December 2026. |
+| [`/briefs/chicago-electrical/`](https://jjdoode.github.io/permit-check/briefs/chicago-electrical/) | Every Chicago electrical week, newest first. |
+| [`/briefs/chicago-hvac/`](https://jjdoode.github.io/permit-check/briefs/chicago-hvac/) | Every Chicago HVAC week, newest first. |
 | [`/pay/`](https://jjdoode.github.io/permit-check/pay/) | The $399 readiness pack, generated in the buyer's browser after a USDC-on-Base payment is verified against the chain. |
 | [`/about/`](https://jjdoode.github.io/permit-check/about/) | What the company does, how it works, and what it is not. |
 
@@ -41,6 +44,31 @@ The sample is a convenience sample drawn from the public case-study pages of US 
 ## Data
 
 City permit registers published as public record. Every dataset names its own gaps: the Austin extract carries no owner names, the Dallas extract no contractor or declared value, the Houston extract no declared value, and Phoenix is thin (solar and battery permits only).
+
+## Publishing a weekly brief
+
+One command generates a week, writes the page, adds it to the archive, rewrites the sitemap and
+`llms.txt`, commits, pushes and submits the new URLs to IndexNow:
+
+```
+python3 tools/publish_brief.py --vertical electrical --metro chicago --push
+```
+
+`--as-of YYYY-MM-DD` pins the last day of the window so a run is reproducible. `--rebuild` rewrites
+the archive, the series pages, the sitemap and `llms.txt` from `briefs/manifest.json` without
+touching the network. A dry run is the same command without `--push`.
+
+Two rules are enforced in code:
+
+- **A week with no rows is never published.** The command exits non-zero and leaves the site alone.
+- **A thin week is published with its thinness stated** — in the title, the description and a warning
+  box on the page. Nothing is padded and no row is invented.
+- **A published week is permanent.** Re-running the same week refuses unless you pass `--force`.
+
+The engine is in `tools/om/`: `sources.py` (four open records, no keys), `score.py` (fit, urgency,
+value, summed to 100), `render.py` (the one-page PDF) and `config/` (one JSON block per trade and
+per metro). Adding a trade is one config block; adding a city is one block plus a field map onto its
+open-data permit register.
 
 ## Running it
 

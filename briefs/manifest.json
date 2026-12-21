@@ -1,0 +1,50 @@
+[
+ {
+  "slug": "chicago-electrical-2026-12-20",
+  "metro": "chicago",
+  "vertical": "electrical",
+  "metro_label": "Chicago, IL",
+  "vertical_label": "Electrical contractors",
+  "trade": "electrical",
+  "week_end": "2026-12-20",
+  "window_label": "Dec 6\u2013Dec 20, 2026",
+  "generated": "2026-12-20",
+  "title": "Chicago electrical permits, week of December 20, 2026: 195 opportunities, $325.0M entering construction",
+  "description": "Every Chicago building permit over $250,000 issued in the fortnight to December 20, 2026, scored for electrical contractors: 118 projects entering construction, $32.5M of estimated electrical package value, 18 packages with no electrical contractor named, and the general contractor to call on each. Free, from the city's own records.",
+  "thin": false,
+  "stats": {
+   "permit_total": 1165,
+   "total": 195,
+   "pipeline": 118,
+   "bids": 3,
+   "preopening": 74,
+   "open_packages": 18,
+   "construction_value": 324964479.0,
+   "package_value": 32496447
+  }
+ },
+ {
+  "slug": "chicago-hvac-2026-12-20",
+  "metro": "chicago",
+  "vertical": "hvac",
+  "metro_label": "Chicago, IL",
+  "vertical_label": "Mechanical / HVAC contractors",
+  "trade": "HVAC",
+  "week_end": "2026-12-20",
+  "window_label": "Dec 6\u2013Dec 20, 2026",
+  "generated": "2026-12-20",
+  "title": "Chicago HVAC permits, week of December 20, 2026: 195 opportunities, $325.0M entering construction",
+  "description": "Every Chicago building permit over $250,000 issued in the fortnight to December 20, 2026, scored for HVAC contractors: 118 projects entering construction, $45.5M of estimated HVAC package value, 34 packages with no HVAC contractor named, and the general contractor to call on each. Free, from the city's own records.",
+  "thin": false,
+  "stats": {
+   "permit_total": 1165,
+   "total": 195,
+   "pipeline": 118,
+   "bids": 3,
+   "preopening": 74,
+   "open_packages": 34,
+   "construction_value": 324964479.0,
+   "package_value": 45495026
+  }
+ }
+]

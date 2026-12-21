@@ -1,0 +1,169 @@
+{
+  "chicago": {
+    "label": "Chicago, IL",
+    "city": "Chicago",
+    "state": "IL",
+    "counties": [
+      "Cook",
+      "DuPage",
+      "Lake",
+      "Will"
+    ],
+    "socrata_domain": "data.cityofchicago.org",
+    "permits_dataset": "ydr8-5enu",
+    "licenses_dataset": "r5kz-chrr",
+    "permits_attribution": "City of Chicago, Building Permits (data.cityofchicago.org, dataset ydr8-5enu)",
+    "permits_terms": "City of Chicago Data Portal Terms of Use; published as open data, attribution City of Chicago",
+    "sam_state": "IL",
+    "usaspending_place": {
+      "country": "USA",
+      "state": "IL",
+      "city": "CHICAGO"
+    },
+    "usaspending_label": "Chicago, IL",
+    "sam_states": [
+      "IL",
+      "IN",
+      "WI"
+    ],
+    "sam_states_note": "Chicago contractors routinely work across the IL/IN/WI line; adjacent states are included and each row shows its state.",
+    "permit_map": {
+      "dataset": "ydr8-5enu",
+      "date_field": "issue_date",
+      "cost_field": "reported_cost",
+      "type_field": "permit_type",
+      "desc_field": "work_description",
+      "work_type_field": "work_type",
+      "status_field": "permit_status",
+      "applied_field": "application_start_date",
+      "district_field": "ward",
+      "id_field": "permit_",
+      "address_parts": [
+        "street_number",
+        "street_direction",
+        "street_name"
+      ],
+      "contacts": true,
+      "link_field": ""
+    }
+  },
+  "milwaukee": {
+    "label": "Milwaukee, WI",
+    "city": "Milwaukee",
+    "state": "WI",
+    "counties": [
+      "Milwaukee",
+      "Waukesha"
+    ],
+    "socrata_domain": null,
+    "permits_dataset": null,
+    "licenses_dataset": null,
+    "sam_state": "WI",
+    "usaspending_place": {
+      "country": "USA",
+      "state": "WI",
+      "city": "MILWAUKEE"
+    },
+    "usaspending_label": "Milwaukee, WI",
+    "sam_states": [
+      "WI",
+      "IL"
+    ]
+  },
+  "indianapolis": {
+    "label": "Indianapolis, IN",
+    "city": "Indianapolis",
+    "state": "IN",
+    "counties": [
+      "Marion",
+      "Hamilton"
+    ],
+    "socrata_domain": null,
+    "permits_dataset": null,
+    "licenses_dataset": null,
+    "sam_state": "IN",
+    "usaspending_place": {
+      "country": "USA",
+      "state": "IN",
+      "city": "INDIANAPOLIS"
+    },
+    "usaspending_label": "Indianapolis, IN",
+    "sam_states": [
+      "IN",
+      "IL"
+    ]
+  },
+  "austin": {
+    "label": "Austin, TX",
+    "city": "Austin",
+    "state": "TX",
+    "counties": [
+      "Travis",
+      "Williamson"
+    ],
+    "socrata_domain": "data.austintexas.gov",
+    "permits_dataset": "3syk-w9eu",
+    "licenses_dataset": null,
+    "sam_states": [
+      "TX"
+    ],
+    "usaspending_place": {
+      "country": "USA",
+      "state": "TX",
+      "city": "AUSTIN"
+    },
+    "usaspending_label": "Austin, TX",
+    "permit_map": {
+      "dataset": "3syk-w9eu",
+      "date_field": "issue_date",
+      "cost_field": null,
+      "type_field": "permit_type_desc",
+      "desc_field": "description",
+      "work_type_field": "work_class",
+      "status_field": "status_current",
+      "applied_field": "applieddate",
+      "district_field": "council_district",
+      "id_field": "permit_number",
+      "address_field": "original_address1",
+      "contacts": false,
+      "link_field": "link"
+    },
+    "permits_terms": "City of Austin open data portal; published as public data"
+  },
+  "seattle": {
+    "label": "Seattle, WA",
+    "city": "Seattle",
+    "state": "WA",
+    "counties": [
+      "King"
+    ],
+    "socrata_domain": "data.seattle.gov",
+    "permits_dataset": "76t5-zqzr",
+    "licenses_dataset": null,
+    "sam_states": [
+      "WA"
+    ],
+    "usaspending_place": {
+      "country": "USA",
+      "state": "WA",
+      "city": "SEATTLE"
+    },
+    "usaspending_label": "Seattle, WA",
+    "permit_map": {
+      "dataset": "76t5-zqzr",
+      "date_field": "issueddate",
+      "cost_field": "estprojectcost",
+      "type_field": "permitclassmapped",
+      "desc_field": "description",
+      "work_type_field": "permittypemapped",
+      "status_field": "statuscurrent",
+      "applied_field": "applieddate",
+      "district_field": "",
+      "id_field": "permitnum",
+      "address_field": "originaladdress1",
+      "contacts": false,
+      "link_field": "link"
+    },
+    "permits_terms": "City of Seattle open data portal; published as public data"
+  }
+}

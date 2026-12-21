@@ -30,6 +30,14 @@ this site because there are none yet.
   Only 9 reach quarantine or reject. Median 42/100, range 0-80. 0 of 34 sign their DNS zone, 0 announce
   MTA-STS, 0 publish a TLS reporting address. Every domain and every record is listed.
 
+## Weekly market briefs
+- /briefs/ — the archive. Every weekly brief we have published, one page per week, each
+  dated and permanent. A brief scores every building permit over $250,000 issued in a
+  city that fortnight for one trade, names the general contractor on each permit, and says
+  whether the trade package is still open. A thin week is published with that stated.
+- /briefs/chicago-hvac-2026-12-20/ — Chicago, IL HVAC, week ending 2026-12-20: 195 opportunities, 118 projects entering construction, $325.0M published value, 34 packages with no HVAC contractor named.
+- /briefs/chicago-electrical-2026-12-20/ — Chicago, IL electrical, week ending 2026-12-20: 195 opportunities, 118 projects entering construction, $325.0M published value, 18 packages with no electrical contractor named.
+
 ## The offer ladder, in order (eight rungs)
 1. Free check — $0. /lookup/, /ai/, /email/. For anyone with a suspicion and no budget yet.
 2. The AI pack — $19. https://aeo-pack.surge.sh/ — six files generated from your own page in the
