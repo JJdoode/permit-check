@@ -82,7 +82,7 @@ p.sectsub{color:var(--muted);margin:0 0 20px;font-size:15px}
 .p-warn{background:#fdf3d8;color:var(--medium)}
 .p-fail{background:#fbe9e7;color:var(--critical)}
 .pts{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;margin-left:auto}
-.row{display:grid;grid-template-columns:132px 1fr;gap:4px 14px;font-size:14.5px;margin:0 0 8px}
+.row{display:grid;grid-template-columns:146px 1fr;gap:4px 14px;font-size:14.5px;margin:0 0 8px}
 .row:last-child{margin:0}
 .row .k{color:var(--muted);font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;font-weight:650;padding-top:2px}
 .row .v{min-width:0}
@@ -1542,8 +1542,7 @@ function render(r) {
     var c = r.checks[id];
     return '<div class="check">' +
       '<div class="top"><span class="name">' + esc(c.title) + '</span>' +
-      '<span class="pill p-' + c.level + '">' +
-        (c.level === "pass" ? "Good" : c.level === "warn" ? "Weak" : "Missing") + '</span>' +
+      '<span class="pill p-' + c.level + '">' + esc(pillLabel(c)) + '</span>' +
       '<span class="pts">' + c.earned + " / " + c.weight + '</span></div>' +
       '<div class="row"><span class="k">Found</span><span class="v"><code>' + esc(c.found) + '</code></span></div>' +
       '<div class="row"><span class="k">What good looks like</span><span class="v">' + esc(c.good) + '</span></div>' +
@@ -1583,6 +1582,32 @@ function render(r) {
   history.replaceState(null, "", url.toString());
 
   document.title = r.domain + " — " + v.label + " · SpoofCheck";
+}
+
+/* The pill says what the record is, not just whether the check passed: a DMARC
+   record at p=none is present and does nothing, and calling that "missing" is wrong. */
+function pillLabel(c) {
+  if (c.id === "dmarc") {
+    if (!c.present) return "No record";
+    if (c.multiple) return "Conflicting";
+    if (c.policy === "none") return "No enforcement";
+    if (c.policy === "quarantine") return "Partial";
+    if (c.policy === "reject") return c.pct < 100 ? "Partial" : "Enforced";
+    return "Malformed";
+  }
+  if (c.id === "spf") {
+    if (!c.present) return "No record";
+    if (c.multiple) return "Conflicting";
+    if (c.lookups > 10) return "Broken";
+    if (c.all === "-") return "Enforced";
+    if (c.all === "~") return "Soft";
+    return "Open";
+  }
+  if (c.id === "dkim") return c.present ? "Key found" : "Not found";
+  if (c.id === "dnssec") return c.earned === 10 ? "Signed" : c.present ? "Broken chain" : "Unsigned";
+  if (c.id === "mta-sts") return c.present ? "Announced" : "Not announced";
+  if (c.id === "tls-rpt") return c.present ? "Published" : "Not published";
+  return c.level === "pass" ? "Good" : c.level === "warn" ? "Weak" : "Missing";
 }
 
 function fail(msg) {
