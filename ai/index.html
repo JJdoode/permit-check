@@ -1,0 +1,1257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Answer Ready — can ChatGPT read your website?</title>
+<meta name="description" content="Paste your page and get a free 100-point AI-readiness score: crawler access, JSON-LD, answer shape, identity. The same rubric the $399 audit uses, run in your browser.">
+<meta name="theme-color" content="#fcfcfa">
+<meta property="og:title" content="Answer Ready — can ChatGPT read your website?">
+<meta property="og:description" content="A free 100-point AI-readiness score in ten seconds. Same rubric as the paid audit. Runs entirely in your browser.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://jjdoode.github.io/permit-check/ai/#org",
+      "name": "Answer Ready",
+      "url": "https://jjdoode.github.io/permit-check/ai/",
+      "description": "A free AI search readiness score for small business websites, computed in the browser with the same rubric as the paid audit."
+    },
+    {
+      "@type": "WebSite",
+      "url": "https://jjdoode.github.io/permit-check/ai/",
+      "name": "Answer Ready",
+      "publisher": { "@id": "https://jjdoode.github.io/permit-check/ai/#org" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Why paste the page instead of entering a URL?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Because a page in a browser is not allowed to read files from another website. A URL box would have to send your address to a server that fetches the site; this page has no server, so it reads the copy you paste instead." } },
+        { "@type": "Question", "name": "Is the page I paste uploaded anywhere?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. There is no server, no API and no analytics. The HTML you paste is read in this browser tab and nowhere else." } },
+        { "@type": "Question", "name": "How long does the check take?",
+          "acceptedAnswer": { "@type": "Answer", "text": "About ten seconds from paste to score, including the five checks and the evidence behind each." } },
+        { "@type": "Question", "name": "Does a low score mean my site is invisible in search?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Search engines rank pages they have indexed; this rubric measures something different, which is whether an answer engine can read the page, understand the business as data, and find a sentence worth quoting." } },
+        { "@type": "Question", "name": "Which assistants does the rubric cover?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The crawler check covers GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-Web, PerplexityBot, Google-Extended, CCBot, Applebot-Extended and meta-externalagent, plus Googlebot and Bingbot." } },
+        { "@type": "Question", "name": "What exactly is in the $399 audit?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Five files: schema.jsonld, faq-block.html, llms.txt, plan-90d.md and report.html, plus robots-allow.txt when a crawler is blocked. They are written with your real name, address and phone number, not placeholders." } }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230b5fff'/%3E%3Cpath d='M8 6h8M8 11h6M8 16h4' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#fcfcfa; --ink:#14181f; --muted:#5f6772; --line:#e4e2da; --line2:#eeece5;
+  --accent:#0b5fff; --accent-ink:#0a49c4; --soft:#f2f6ff;
+  --good:#0d7a43; --warn:#9a5b00; --bad:#b4282c;
+  --display:Georgia,'Iowan Old Style','Palatino Linotype',Palatino,'Times New Roman',serif;
+  --ui:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--ui);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent-ink);text-decoration:none;border-bottom:1px solid rgba(11,95,255,.25)}
+a:hover{border-bottom-color:var(--accent)}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);background:rgba(252,252,250,.94);
+  backdrop-filter:saturate(120%) blur(6px);position:sticky;top:0;z-index:40}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--display);font-size:19px;font-weight:700;
+  letter-spacing:-.01em;border:0;color:var(--ink)}
+.brand svg{width:21px;height:21px;display:block}
+.brand b{color:var(--accent);font-weight:700}
+.top nav{display:flex;gap:18px;font-size:13.5px}
+.top nav a{border:0;color:var(--muted)}
+.top nav a:hover{color:var(--ink)}
+main{padding:0 0 64px}
+.hero{padding:52px 0 26px}
+.kicker{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  font-weight:700;margin-bottom:14px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,6.2vw,46px);line-height:1.08;
+  letter-spacing:-.02em;margin:0 0 16px;max-width:20ch}
+.lede{font-size:18px;line-height:1.55;color:#2c333d;margin:0;max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.facts span{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:99px;
+  padding:4px 11px;background:#fff}
+h2{font-family:var(--display);font-size:26px;line-height:1.2;letter-spacing:-.01em;margin:0 0 10px}
+h3{font-size:15px;letter-spacing:.02em;margin:0 0 8px}
+section.band{padding:34px 0;border-top:1px solid var(--line)}
+section.band:first-of-type{border-top:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+.card+.card{margin-top:14px}
+p{margin:0 0 12px}
+p:last-child{margin-bottom:0}
+.small{font-size:13.5px;color:var(--muted)}
+.tiny{font-size:12.5px;color:var(--muted);line-height:1.5}
+label.field{display:block;margin-bottom:18px}
+.lab{display:block;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+  font-weight:700;margin-bottom:6px}
+.opt{font-weight:500;letter-spacing:.02em;text-transform:none;color:#8a8577;font-size:11.5px}
+input[type=text],textarea{width:100%;border:1px solid #d9d6cc;border-radius:9px;background:#fff;
+  padding:11px 13px;font:15px/1.5 var(--ui);color:var(--ink);outline:none;transition:border-color .12s,box-shadow .12s}
+textarea{font-family:var(--mono);font-size:12.5px;line-height:1.5;resize:vertical}
+input[type=text]:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(11,95,255,.12)}
+input::placeholder,textarea::placeholder{color:#a5a094}
+.hint{display:block;font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.45}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+@media(max-width:600px){.top nav{display:none}}
+.filelink{color:var(--accent-ink);border-bottom:1px solid rgba(11,95,255,.25);cursor:pointer}
+.filelink input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+details{margin:-6px 0 18px}
+summary{cursor:pointer;font-size:13.5px;color:var(--accent-ink);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"▸ ";color:var(--muted)}
+details[open] summary:before{content:"▾ "}
+details .body{padding:10px 0 0 16px;font-size:13.5px;color:#39404a}
+details ol{margin:8px 0 0;padding-left:20px}
+details li{margin:4px 0}
+fieldset.files{border:1px solid var(--line2);border-radius:10px;padding:14px 16px 8px;margin:0 0 20px}
+legend{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+  font-weight:700;padding:0 6px}
+.check{display:flex;align-items:flex-start;gap:9px;font-size:14px;margin-bottom:8px;cursor:pointer}
+.check input{margin:3px 0 0;width:16px;height:16px;accent-color:var(--accent)}
+.check .open{font-size:12.5px;margin-left:6px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+button{font:inherit}
+.btn{display:inline-block;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:9px;
+  padding:11px 20px;font-size:14.5px;font-weight:600;cursor:pointer;text-decoration:none;border-bottom:0;
+  transition:transform .06s,background .12s}
+.btn:hover{background:#000}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:#d5d2c8}
+.btn.ghost:hover{background:#faf9f5;border-color:#bcb7a8}
+.btn.small{padding:8px 14px;font-size:13px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+.err{color:var(--bad);font-size:13.5px;margin-top:10px}
+.result{margin-top:26px}
+.scoretop{display:flex;flex-wrap:wrap;align-items:flex-end;gap:18px;padding-bottom:18px;
+  border-bottom:1px solid var(--line2)}
+.bignum{font-family:var(--display);font-size:76px;line-height:.9;font-weight:700;letter-spacing:-.04em}
+.bignum small{font-size:20px;color:var(--muted);font-weight:400;letter-spacing:0}
+.gradechip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);
+  border-radius:99px;padding:5px 13px;font-size:13px;color:var(--muted);background:#fff}
+.verdict{font-family:var(--display);font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+.totalbar{height:8px;background:#eeede6;border-radius:99px;overflow:hidden;margin:16px 0 6px}
+.totalbar span{display:block;height:100%;border-radius:99px}
+.checkcard{padding:20px 0;border-bottom:1px solid var(--line2)}
+.checkcard:last-of-type{border-bottom:0}
+.cchead{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.cchead h3{font-size:16px;font-weight:650;margin:0;letter-spacing:0}
+.ccpts{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ccpts b{color:var(--ink);font-size:15px}
+.bar{height:6px;background:#eeede6;border-radius:99px;margin:10px 0 14px;overflow:hidden}
+.bar span{display:block;height:100%;border-radius:99px}
+.ev{display:grid;grid-template-columns:122px 1fr;gap:4px 16px;font-size:14px}
+.ev dt{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+  font-weight:700;padding-top:3px}
+.ev dd{margin:0;color:#2c333d}
+.ev dd ul{margin:0;padding-left:16px}
+.ev dd li{margin:1px 0}
+.ev .fix{color:var(--ink);font-weight:500}
+@media(max-width:560px){.ev{grid-template-columns:1fr;gap:2px 0}.ev dt{padding-top:8px}}
+.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.bg-good{background:var(--good)}.bg-warn{background:#d08a00}.bg-bad{background:var(--bad)}
+.shared{border:1px solid #cfdcff;background:var(--soft);border-radius:14px;padding:20px 22px;margin-bottom:18px}
+.shared .who{font-family:var(--display);font-size:22px;letter-spacing:-.01em;margin:0 0 2px}
+.shared .bars{display:grid;gap:9px;margin:14px 0}
+.shared .bars .row{display:grid;grid-template-columns:1fr 92px;gap:12px;align-items:center}
+.shared .bars .bar{margin:5px 0 0}
+.shared .bars .val{text-align:right;font-variant-numeric:tabular-nums}
+.upsell{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.upsell .head{padding:26px 26px 18px;border-bottom:1px solid var(--line2)}
+.upsell .body{padding:22px 26px}
+.price{display:flex;align-items:baseline;gap:10px;margin:6px 0 0}
+.price b{font-family:var(--display);font-size:34px;letter-spacing:-.02em}
+.price span{color:var(--muted);font-size:13.5px}
+.files-list{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px}
+.files-list li{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:start;font-size:14.5px}
+.files-list code{font-family:var(--mono);font-size:12.5px;background:#f5f4ef;border:1px solid var(--line2);
+  border-radius:6px;padding:3px 7px;color:#2c333d;white-space:nowrap;justify-self:start}
+@media(max-width:600px){.files-list li{grid-template-columns:1fr;gap:3px}}
+.honest{border-left:3px solid var(--accent);background:#f5f8ff;padding:12px 16px;border-radius:0 8px 8px 0;
+  font-size:13.5px;color:#28323f;margin:16px 0 0}
+.table{width:100%;border-collapse:collapse;font-size:14px}
+.table th,.table td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line2);vertical-align:top}
+.table th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:0}
+.table td:first-child{font-weight:600}
+.table td.p{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted);width:64px}
+.faq h2{font-size:19px;font-family:var(--ui);font-weight:650;letter-spacing:0;margin:22px 0 6px;
+  line-height:1.35}
+.faq h2:first-child{margin-top:0}
+.faq p{font-size:15px;color:#2c333d;max-width:70ch}
+.sites{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:700px){.sites{grid-template-columns:1fr}}
+.site{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}
+.site .n{font-family:var(--display);font-size:32px;line-height:1;letter-spacing:-.02em}
+.site .d{font-size:13px;color:var(--muted);margin:6px 0 8px;word-break:break-all}
+.site .g{font-size:13px;color:#2c333d}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12.5px;color:var(--muted)}
+footer p{margin:0 0 8px}
+.printhead{display:none}
+.skip{position:absolute;left:-9999px}
+@media print{
+  @page{size:letter;margin:14mm}
+  :root{--paper:#fff}
+  html,body{width:180mm}
+  .wrap{width:180mm;max-width:180mm;padding:0;margin:0}
+  body{background:#fff;color:#000;font-size:10.5pt;line-height:1.45;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  header.top,.hero,form,#score,#sharedbox,#faq,.actions,.noprint,details,#sites,#what .kicker{display:none!important}
+  .wrap{max-width:none;padding:0}
+  main{padding:0}
+  section.band{padding:12px 0;border-top:0}
+  .printhead{display:block;border-bottom:2px solid #14181f;padding-bottom:8px;margin-bottom:14px}
+  .printhead h1{font-size:19pt;margin:0 0 4px;max-width:none;letter-spacing:-.01em;overflow-wrap:anywhere}
+  .printhead .meta{font-size:9pt;color:#444;line-height:1.4}
+  .card{border:0;padding:0}
+  .result{margin:0}
+  .scoretop{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:end;
+    border-bottom:1px solid #ccc;padding-bottom:10px}
+  .scoretop>div:last-child{display:none}
+  .bignum{font-size:40pt}
+  .verdict{font-size:14pt}
+  .totalbar{border:1px solid #bbb;margin:10px 0 4px}
+  .checkcard{break-inside:avoid;page-break-inside:avoid;padding:10px 0;border-bottom:1px solid #ddd}
+  .cchead h3{font-size:11.5pt}
+  .ev{grid-template-columns:1fr;gap:0;font-size:9.5pt}
+  .ev dt{font-size:7.5pt;padding-top:7px;letter-spacing:.06em}
+  .ev dd{margin:0 0 3px}
+  .upsell{border:1px solid #ccc;break-inside:avoid;display:block!important}
+  .upsell .head,.upsell .body{padding:12px}
+  .upsell .lede{font-size:10pt}
+  .price b{font-size:20pt}
+  .files-list li{grid-template-columns:120px 1fr;font-size:9.5pt;gap:10px}
+  .honest{font-size:9pt}
+  a{color:#14181f;border:0}
+  h2{font-size:14pt}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Answer Ready, home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0b5fff"></rect>
+      <path d="M8 6.5h8M8 11h6M8 15.5h4" stroke="#fff" stroke-width="1.9" stroke-linecap="round"></path></svg>
+      Answer<b>Ready</b>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#score">Score a page</a>
+      <a href="#what">The $399 fix</a>
+      <a href="#how">How it works</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <section class="hero">
+      <div class="kicker">Free · five checks · no account</div>
+      <h1>Can ChatGPT actually read your website?</h1>
+      <p class="lede">An assistant can only quote a page it can crawl, parse and understand. Paste your
+        page and get the same 100-point AI-readiness score our paid audit produces — every point
+        explained, nothing uploaded anywhere.</p>
+      <div class="facts">
+        <span>Runs in this tab</span>
+        <span>Same rubric as the $399 audit</span>
+        <span>About ten seconds</span>
+        <span>No cookies, no analytics</span>
+      </div>
+    </section>
+
+    <div id="sharedbox" hidden></div>
+
+    <section class="band" id="score">
+      <form id="f" novalidate autocomplete="off">
+        <div class="grid2">
+          <label class="field">
+            <span class="lab">Your site</span>
+            <input type="text" id="domain" placeholder="yourbusiness.com" spellcheck="false" autocapitalize="off">
+            <span class="hint">Labels the result and builds the share link.</span>
+          </label>
+          <label class="field">
+            <span class="lab">City or state <span class="opt">optional</span></span>
+            <input type="text" id="city" placeholder="Chicago" spellcheck="false" autocapitalize="off">
+            <span class="hint">Sharpens the identity check. Blank works too.</span>
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="lab">Your page source</span>
+          <textarea id="html" rows="9" spellcheck="false" placeholder="Paste the page source here — Chrome: ⌥⌘U, then ⌘A ⌘C&#10;&#10;It starts like: &lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;…"></textarea>
+          <span class="hint">Or drag a saved .html file onto this box, or
+            <span class="filelink">choose a file<input type="file" id="file" accept=".html,.htm,text/html"></span>.
+            Nothing leaves your browser.</span>
+        </label>
+
+        <details>
+          <summary>Why paste a page instead of typing your address?</summary>
+          <div class="body">
+            <p style="margin-top:0">A web page is not allowed to read files from another website — that is a
+            browser security rule, and it is why a URL box here would have to hand your address to a server
+            that then fetches your site. This tool has no server, so it reads the copy you paste instead.</p>
+            <ol>
+              <li><b>Chrome or Edge:</b> open your site, press <b>⌥⌘U</b> (Mac) or <b>Ctrl+U</b> (Windows) to
+                show the source, then <b>⌘A</b> / <b>Ctrl+A</b> to select it all and <b>⌘C</b> / <b>Ctrl+C</b> to copy.</li>
+              <li><b>Safari:</b> right-click the page → <b>Show Page Source</b> (enable it once in
+                Settings → Advanced), then select all and copy.</li>
+              <li><b>Firefox:</b> right-click → <b>View Page Source</b>, then select all and copy.</li>
+              <li><b>Or</b> save the page: File → Save Page As → format “Webpage, HTML only”, then drop the
+                file on the box above. Easier on a laptop than a phone.</li>
+            </ol>
+          </div>
+        </details>
+
+        <label class="field">
+          <span class="lab">robots.txt <span class="opt">optional</span></span>
+          <textarea id="robots" rows="4" spellcheck="false" placeholder="User-agent: GPTBot&#10;Disallow: /"></textarea>
+          <span class="hint">Leave this blank if your site has no robots.txt — a missing file means every
+            crawler is allowed, which is exactly what the check then assumes.
+            <a id="robotlink" href="#" target="_blank" rel="noopener">Open your robots.txt</a>.</span>
+        </label>
+
+        <fieldset class="files">
+          <legend>Site files <span class="opt">optional</span></legend>
+          <p class="tiny" style="margin:0 0 10px">A browser cannot fetch these for you either. Open each one,
+            and tick it if it loads. Ticks are taken at your word; the paid audit fetches them itself.</p>
+          <label class="check"><input type="checkbox" id="sitemap">
+            <span>/sitemap.xml opens and lists pages <a class="open" id="sitemaplink" href="#" target="_blank" rel="noopener">open</a></span></label>
+          <label class="check"><input type="checkbox" id="llms">
+            <span>/llms.txt opens and has text <a class="open" id="llmslink" href="#" target="_blank" rel="noopener">open</a></span></label>
+          <p class="tiny" style="margin:2px 0 10px">A sitemap that only points at other sitemaps does not count:
+            the rubric wants one that lists pages.</p>
+        </fieldset>
+
+        <div class="actions">
+          <button class="btn" type="submit">Score this page</button>
+          <button class="btn ghost" type="button" id="example">Load an example page</button>
+          <span class="tiny" id="status" aria-live="polite"></span>
+        </div>
+        <div class="err" id="err" role="alert" hidden></div>
+      </form>
+    </section>
+
+    <section class="band" id="resultband" hidden>
+      <div class="printhead">
+        <h1 id="ph-title">AI search readiness</h1>
+        <div class="meta" id="ph-meta"></div>
+        <div class="meta">For whoever maintains this site: each gap below says what was found, what good
+          looks like, and what to change. A rubric, not a search engine's ranking.</div>
+      </div>
+      <div class="card result" id="result" aria-live="polite"></div>
+    </section>
+
+    <section class="band" id="what">
+      <div class="upsell">
+        <div class="head">
+          <div class="kicker" style="margin-bottom:8px">The paid audit</div>
+          <h2>We fix all five, and hand you the files.</h2>
+          <p class="lede" style="font-size:16.5px">The free score tells you what is missing. The audit runs the
+            same rubric across the pages that matter, writes the fixes using your real business facts, and
+            delivers them ready to paste.</p>
+          <div class="price"><b>$399</b><span>one time · five files, plus a 90-day plan</span></div>
+        </div>
+        <div class="body">
+          <ul class="files-list">
+            <li><code>schema.jsonld</code><span>Your LocalBusiness block, filled in: name, address, phone,
+              hours, area served, profile links. Paste before <code>&lt;/head&gt;</code>.</span></li>
+            <li><code>faq-block.html</code><span>Five question-and-answer sections written from your facts,
+              marked up as FAQPage — answer first, no marketing lead-in.</span></li>
+            <li><code>llms.txt</code><span>The one-page plain-text map agents read fastest. Publish it at
+              your domain root.</span></li>
+            <li><code>plan-90d.md</code><span>Which profiles must carry the same name, address and phone;
+              the five buyer questions to track; when to re-run the audit.</span></li>
+            <li><code>report.html</code><span>The scored report with every check, the evidence it found and
+              the fix — the page you forward to your web person.</span></li>
+          </ul>
+          <p class="tiny" style="margin-bottom:14px">If a crawler is blocked, the pack also includes
+            <code>robots-allow.txt</code> with the exact lines to add.</p>
+          <div class="actions noprint">
+            <a class="btn" href="../pay/">Buy the pack — $399</a>
+            <span class="tiny">USDC on Base · the five files generate as soon as the payment checks out</span>
+          </div>
+          <div class="honest"><b>How you pay today:</b> 399 USDC on Base, checked against the chain in your
+            own browser — pay, paste the transaction hash, and the pack generates on the page. Card and Zelle
+            are coming; until they are live, USDC is the only way to complete a purchase.</div>
+          <p class="tiny" style="margin-top:14px"><b>What $399 does not buy:</b> a guaranteed ranking or a
+            guaranteed citation. It buys a page that crawlers can read and engines can quote. What an engine
+            does with that is up to the engine.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="sites">
+      <h2>Three real businesses, scored</h2>
+      <p class="small" style="max-width:66ch;margin-bottom:16px">Scored with this exact engine from copies of
+        their homepages saved on 19 December 2026. The paid audit scored the same three the same day and
+        returned the same five numbers for each.</p>
+      <div class="sites">
+        <div class="site"><div class="n">56</div><div class="d">emerestaurantequipment.com</div>
+          <div class="g">Crawlable and readable, but its LocalBusiness block carries no name, phone or address.</div></div>
+        <div class="site"><div class="n">45</div><div class="d">gatorchef.com</div>
+          <div class="g">No JSON-LD at all, and 3,154 words with nothing shaped like an answer.</div></div>
+        <div class="site"><div class="n">37</div><div class="d">schultzsupply.com</div>
+          <div class="g">One H2, no sitemap, no llms.txt, two phone numbers on the page.</div></div>
+      </div>
+      <p class="tiny" style="margin-top:12px">Paste any of those homepages here and you should get the same
+        number — that is the check on us.</p>
+    </section>
+
+    <section class="band" id="how">
+      <h2>How the score works</h2>
+      <p class="small" style="max-width:66ch;margin-bottom:16px">Five checks, 100 points. The weights are
+        public because a score you cannot inspect is a score you cannot act on.</p>
+      <table class="table">
+        <thead><tr><th>Check</th><th class="p">Points</th><th>What it reads</th></tr></thead>
+        <tbody>
+          <tr><td>Crawler access</td><td class="p">25</td><td>robots.txt, parsed per agent for ten answer-engine
+            crawlers. One blocked agent costs 2.5 points. A missing file means allow-all.</td></tr>
+          <tr><td>Machine-readable facts</td><td class="p">25</td><td>JSON-LD: 8 points for a LocalBusiness-class
+            node, 3 each for name, url, telephone and address, 2 each for sameAs, areaServed, opening hours and
+            price range.</td></tr>
+          <tr><td>Discoverability</td><td class="p">15</td><td>A sitemap listing pages, an llms.txt, a title,
+            and a meta description over 50 characters.</td></tr>
+          <tr><td>Answer shape</td><td class="p">20</td><td>FAQPage markup, question-shaped headings, enough
+            body text, and enough headings to break it up.</td></tr>
+          <tr><td>Identity</td><td class="p">15</td><td>sameAs profile links, a single phone number, and the
+            city named near the top.</td></tr>
+        </tbody>
+      </table>
+      <div class="card" style="margin-top:16px">
+        <h3>What this cannot see</h3>
+        <p class="small" style="margin:0">It scores one page at a time, from the copy you paste, exactly as it
+          arrives. Content your site renders with JavaScript after load, other pages you did not paste, HTTP
+          headers and redirects are all outside the free check — the paid audit fetches the live site and reads
+          the pages that matter. Robots rules are honoured the way a crawler honours them: longest matching
+          path wins.</p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+    <section class="band" id="faq">
+      <h2>Questions people ask before they paste</h2>
+      <div class="faq">
+        <h2>Why paste the page instead of entering a URL?</h2>
+        <p>Because a page in a browser is not allowed to read files from another website. A URL box would
+          have to hand your address to a server that fetches your site; this page has no server, so it reads
+          the copy you paste instead.</p>
+
+        <h2>Is the page I paste uploaded anywhere?</h2>
+        <p>No. There is no server, no API and no analytics. The HTML you paste is read in this browser tab
+          and nowhere else — you can turn off your network after the page loads and it still works.</p>
+
+        <h2>How long does the check take?</h2>
+        <p>About ten seconds from paste to score, including the five checks and the evidence behind each.</p>
+
+        <h2>Does a low score mean my site is invisible in search?</h2>
+        <p>No. Search engines rank pages they have indexed; this rubric measures something different, which
+          is whether an answer engine can read the page, understand the business as data, and find a sentence
+          worth quoting.</p>
+
+        <h2>Which assistants does the rubric cover?</h2>
+        <p>The crawler check covers GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-Web, PerplexityBot,
+          Google-Extended, CCBot, Applebot-Extended and meta-externalagent, plus Googlebot and Bingbot.</p>
+
+        <h2>What exactly is in the $399 audit?</h2>
+        <p>Five files: <code>schema.jsonld</code>, <code>faq-block.html</code>, <code>llms.txt</code>,
+          <code>plan-90d.md</code> and <code>report.html</code>, plus <code>robots-allow.txt</code> when a
+          crawler is blocked. They are written with your real name, address and phone number, not
+          placeholders.</p>
+      </div>
+    </section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Answer Ready</b> — a free AI-readiness check. No accounts, no cookies, no analytics, no network
+      requests: the page you paste never leaves this browser tab.</p>
+    <p>Scores are a published rubric, not a search engine's own ranking. Grades are ours; the number is
+      arithmetic. Built 19 December 2026.</p>
+    <p><b>This page scores 49/100 on its own check, and the biggest miss is not ours.</b> surge.sh serves
+      its own robots.txt on free subdomains — <code>User-agent: * / Disallow: /</code> — so crawler access
+      earns 0 of 25 here. The rest: 14/25 for JSON-LD, 15/15 for site files, 20/20 for answer shape, and
+      0/15 for identity, which a product genuinely does not have. Paste this page, its robots.txt, and tick
+      both site files, and you get the same number — that is the check on us. A custom domain is what fixes
+      the crawler rule; nothing in the page can.</p>
+  </div>
+</footer>
+
+<script>
+/* Answer Ready — scoring engine.
+ *
+ * A line-for-line port of audit.py, the rubric the $399 audit is built on:
+ * five checks, 100 points. Pure functions, no DOM, no network, no storage.
+ * Kept in CommonJS-compatible form so the test harness can load it directly
+ * and the page can inline it unchanged.
+ */
+(function (root) {
+  "use strict";
+
+  var AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-Web",
+    "PerplexityBot", "Google-Extended", "CCBot", "Applebot-Extended", "meta-externalagent"];
+  var SEARCH_BOTS = ["Googlebot", "Bingbot"];
+
+  var PLACE_NAMES = (
+    "Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|" +
+    "Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|" +
+    "Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|" +
+    "New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|" +
+    "Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|" +
+    "West Virginia|Wisconsin|Wyoming|District of Columbia|" +
+    "New York City|Los Angeles|Chicago|Houston|Phoenix|Philadelphia|San Antonio|San Diego|Dallas|" +
+    "San Jose|Austin|Jacksonville|Fort Worth|Columbus|Charlotte|Indianapolis|San Francisco|Seattle|" +
+    "Denver|Boston|Nashville|Detroit|Portland|Las Vegas|Memphis|Louisville|Baltimore|Milwaukee|" +
+    "Albuquerque|Tucson|Fresno|Sacramento|Kansas City|Atlanta|Omaha|Raleigh|Miami|Long Beach|" +
+    "Oakland|Minneapolis|Tulsa|Cleveland|Wichita|Arlington|New Orleans|Tampa|Honolulu|Anaheim|" +
+    "Santa Ana|St. Louis|Riverside|Corpus Christi|Lexington|Pittsburgh|Anchorage|Stockton|" +
+    "Cincinnati|Saint Paul|Greensboro|Toledo|Newark|Plano|Henderson|Lincoln|Buffalo|Jersey City|" +
+    "Chula Vista|Fort Wayne|Orlando|St. Petersburg|Chandler|Laredo|Norfolk|Durham|Madison|" +
+    "Lubbock|Irvine|Winston-Salem|Glendale|Garland|Hialeah|Reno|Chesapeake|Gilbert|Baton Rouge|" +
+    "Irving|Scottsdale|North Las Vegas|Fremont|Boise|Richmond|San Bernardino|Birmingham|" +
+    "Spokane|Rochester|Des Moines|Modesto|Fayetteville|Tacoma|Oxnard|Fontana|Montgomery|" +
+    "Moreno Valley|Shreveport|Yonkers|Akron|Huntington Beach|Little Rock|Amarillo|Augusta|" +
+    "Mobile|Grand Rapids|Salt Lake City|Tallahassee|Huntsville|Grand Prairie|Knoxville|Worcester|" +
+    "Newport News|Brownsville|Overland Park|Santa Clarita|Providence|Garden Grove|Chattanooga|" +
+    "Oceanside|Jackson|Fort Lauderdale|Santa Rosa|Rancho Cucamonga|Sioux Falls|" +
+    "Elk Grove|Pembroke Pines|Eugene|Salem|Cary|Fort Collins|Lancaster|Corona|Springfield|" +
+    "Palmdale|Salinas|Hayward|Pomona|Escondido|Pasadena|Sunnyvale|Macon|Kansas City|" +
+    "Bridgeport|Cicero|Lisle|Naperville|Evanston|Bolingbrook|Palatine|Schaumburg|Oak Park|" +
+    "Berwyn|Addison|Downers Grove|Lombard|Wheaton|Aurora|Joliet|Elgin|Waukegan|Gary|Hammond|" +
+    "Brooklyn|Queens|Bronx|Staten Island|Manhattan|Nassau|Suffolk|Westchester|Bergen|" +
+    "Fort Lee|Hackensack|Paterson|Elizabeth|Camden|Trenton|Wilmington|Allentown|" +
+    "Scranton|Harrisburg|Albany|Syracuse|Hartford|New Haven|Stamford|Bridgeport|Portland|" +
+    "Manchester|Nashua|Burlington|Provo|Ogden|Boulder|Colorado Springs|Pueblo|Flagstaff|" +
+    "Tempe|Mesa|Chandler|Tucson|El Paso|Waco|McAllen|Denton|Frisco|McKinney|Plano|" +
+    "Bakersfield|Santa Barbara|Santa Monica|Berkeley|Palo Alto|San Mateo|Redwood City|" +
+    "Walnut Creek|Vallejo|Fairfield|Napa|Stockton|Chico|Redding|Medford|Bend|" +
+    "Vancouver|Bellevue|Kirkland|Redmond|Everett|Tacoma|Olympia|Spokane Valley|" +
+    "Canton|Youngstown|Dayton|Toledo|Akron|Parma|Muncie|Gary|South Bend|Fort Wayne|" +
+    "Bentonville|Fayetteville|Little Rock|Norman|Stillwater|Topeka|Lawrence|Lincoln|Omaha|" +
+    "Cedar Rapids|Davenport|Madison|Green Bay|Appleton|Kenosha|Racine|Milwaukee|" +
+    "Duluth|Rochester|St. Cloud|Sioux City|Fargo|Bismarck|Billings|Missoula|Boise|" +
+    "Cheyenne|Casper|Albuquerque|Las Cruces|Santa Fe|Tucson|Flagstaff|Yuma|" +
+    "Birmingham|Montgomery|Huntsville|Tuscaloosa|Savannah|Augusta|Macon|Athens|" +
+    "Columbia|Charleston|Greenville|Spartanburg|Asheville|Raleigh|Durham|Greensboro|" +
+    "Winston-Salem|Fayetteville|Wilmington|Richmond|Norfolk|Virginia Beach|Chesapeake|" +
+    "Roanoke|Arlington|Alexandria|Baltimore|Annapolis|Frederick|Dover|Wilmington|" +
+    "Charleston|Huntington|Morgantown|Louisville|Lexington|Bowling Green|Nashville|" +
+    "Memphis|Knoxville|Chattanooga|Clarksville|Murfreesboro|Birmingham|Jackson|" +
+    "New Orleans|Baton Rouge|Shreveport|Lafayette|Jackson|Montgomery|" +
+    "Tampa|Orlando|Miami|Jacksonville|Tallahassee|Fort Lauderdale|West Palm Beach|" +
+    "Sarasota|Naples|Fort Myers|Cape Coral|Gainesville|Ocala|Daytona Beach|Melbourne|" +
+    "San Juan|Charlotte Amalie|Hagatna|Saipan"
+  ).split("|");
+
+  var PLACE_RE = new RegExp("(?:^|[^A-Za-z])(" + PLACE_NAMES
+    .sort(function (a, b) { return b.length - a.length; })
+    .map(function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+"); })
+    .join("|") + ")(?:[^A-Za-z]|$)", "i");
+
+  // A two-letter state code is only trusted in front of a ZIP code ("Cicero, IL 60804"),
+  // so "OR" in a nav label never counts as Oregon.
+  var STATE_ZIP_RE = /\b(A[LKZR]|C[AOT]|DE|FL|GA|HI|I[ADLN]|K[SY]|LA|M[ADEINOST]|N[CDEHJMVY]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[AT]|W[AIVY])\s+\d{5}\b/;
+
+  var ENTITIES = {
+    amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'", nbsp: " ", mdash: "\u2014",
+    ndash: "\u2013", hellip: "\u2026", rsquo: "\u2019", lsquo: "\u2018", ldquo: "\u201c",
+    rdquo: "\u201d", bull: "\u2022", trade: "\u2122", reg: "\u00ae", copy: "\u00a9",
+    middot: "\u00b7", deg: "\u00b0", times: "\u00d7", laquo: "\u00ab", raquo: "\u00bb",
+    eacute: "\u00e9", egrave: "\u00e8", agrave: "\u00e0", ccedil: "\u00e7", uuml: "\u00fc",
+    ouml: "\u00f6", auml: "\u00e4", ntilde: "\u00f1", pound: "\u00a3", euro: "\u20ac"
+  };
+
+  function unescapeHtml(s) {
+    return String(s).replace(/&(#x?[0-9a-f]+|[a-z][a-z0-9]*);/gi, function (m, body) {
+      if (body.charAt(0) === "#") {
+        var code = body.charAt(1).toLowerCase() === "x"
+          ? parseInt(body.slice(2), 16) : parseInt(body.slice(1), 10);
+        return isFinite(code) && code > 0 ? String.fromCodePoint(Math.min(code, 0x10ffff)) : m;
+      }
+      var v = ENTITIES[body.toLowerCase()];
+      return v === undefined ? m : v;
+    });
+  }
+
+  // ------------------------------------------------------------- robots.txt
+
+  function parseRobots(txt) {
+    var groups = {}, cur = [], lastWasRule = false;
+    String(txt || "").split(/\r?\n/).forEach(function (raw) {
+      var line = raw.split("#")[0].trim();
+      if (!line || line.indexOf(":") < 0) return;
+      var i = line.indexOf(":");
+      var k = line.slice(0, i).trim().toLowerCase(), v = line.slice(i + 1).trim();
+      if (k === "user-agent") {
+        if (lastWasRule) { cur = []; lastWasRule = false; }
+        cur.push(v);
+        if (!groups.__order__) groups.__order__ = [];
+        groups.__order__.push(v);
+      } else if (k === "allow" || k === "disallow") {
+        lastWasRule = true;
+        (cur.length ? cur : ["*"]).forEach(function (a) {
+          var key = a.toLowerCase();
+          if (!groups[key]) groups[key] = [];
+          groups[key].push([k, v]);
+        });
+      }
+    });
+    return groups;
+  }
+
+  function robotsVerdict(groups, bot) {
+    var rules = null, keys = [String(bot).toLowerCase(), "*"];
+    for (var i = 0; i < keys.length; i++) {
+      if (groups[keys[i]] && groups[keys[i]].length) { rules = groups[keys[i]]; break; }
+    }
+    if (!rules) return { state: "unlisted", why: "no rule, default allow" };
+    var best = null;
+    rules.forEach(function (r) {
+      var kind = r[0], path = r[1];
+      if (path === "") return;
+      if (path === "/" || "/".indexOf(path) === 0) {
+        if (!best || path.length > best[0]) best = [path.length, kind];
+      }
+    });
+    if (!best) return { state: "allowed", why: "rules present but none cover /" };
+    return {
+      state: best[1] === "disallow" ? "blocked" : "allowed",
+      why: best[1] + " / (len " + best[0] + ")"
+    };
+  }
+
+  // ------------------------------------------------------------- html checks
+
+  function stripTags(html) {
+    var h = String(html || "").replace(/<(script|style|noscript|svg)[^>]*>[\s\S]*?<\/\1>/gi, " ");
+    return h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  function extractLdjson(html) {
+    var out = [], re = /<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi, m;
+    while ((m = re.exec(String(html || "")))) {
+      var body = m[1].trim(), data;
+      try { data = JSON.parse(body); } catch (e) {
+        out.push({ parsed: false, raw_head: body.slice(0, 160) });
+        continue;
+      }
+      var items = Array.isArray(data) ? data : [data];
+      items.forEach(function (item) {
+        if (item && typeof item === "object" && !Array.isArray(item)) {
+          if (item["@graph"]) {
+            item["@graph"].forEach(function (g) {
+              if (g && typeof g === "object" && !Array.isArray(g)) out.push(g);
+            });
+          } else if (item["@type"] !== undefined) {
+            out.push(item);
+          } else {
+            out.push(item);
+          }
+        }
+      });
+    }
+    return out;
+  }
+
+  function schemaTypes(nodes) {
+    var types = [];
+    nodes.forEach(function (n) {
+      var t = n["@type"];
+      if (Array.isArray(t)) types = types.concat(t);
+      else if (typeof t === "string") types.push(t);
+    });
+    return types;
+  }
+
+  function phonesIn(text) {
+    var re = /\(?\b\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}\b/g, found = {}, m;
+    while ((m = re.exec(text))) found[m[0]] = true;
+    return Object.keys(found);
+  }
+
+  // Python's round() is half-to-even; Math.round is not. One blocked crawler lands
+  // exactly on 22.5, so the difference is visible.
+  function pyRound(x) {
+    var f = Math.floor(x), d = x - f;
+    if (Math.abs(d - 0.5) < 1e-9) return f % 2 === 0 ? f : f + 1;
+    return Math.round(x);
+  }
+
+  function firstMatch(re, s) {
+    var m = new RegExp(re.source, re.flags.replace("g", "")).exec(s);
+    return m ? m[1] : "";
+  }
+
+  // ------------------------------------------------------------- place check
+
+  function placeNamed(plain, city) {
+    var head = plain.slice(0, 4000);
+    if (city && city.trim()) {
+      var re = new RegExp("(?:^|[^A-Za-z])" + city.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+        .replace(/\s+/g, "\\s+") + "(?:[^A-Za-z]|$)", "i");
+      if (re.test(head)) return city.trim();
+    }
+    var m = PLACE_RE.exec(head);
+    if (m) return m[1];
+    var z = STATE_ZIP_RE.exec(head);
+    if (z) return z[1];
+    return "";
+  }
+
+  // ------------------------------------------------------------- the audit
+
+  function audit(input) {
+    var domain = (input.domain || "").trim().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+    var html = String(input.html || "");
+    var robotsTxt = String(input.robots || "");
+    var sitemap = input.sitemap || { ok: false, text: "" };
+    var llms = input.llms || { ok: false, text: "" };
+    var city = input.city || "";
+
+    var plain = stripTags(html);
+    var nodes = extractLdjson(html);
+    var types = schemaTypes(nodes);
+    var groups = robotsTxt.trim() ? parseRobots(robotsTxt) : {};
+    var checks = [];
+
+    function add(key, label, points, earned, found, good, why, fix) {
+      checks.push({
+        key: key, label: label, points: points,
+        earned: Math.max(0, Math.min(points, pyRound(earned))),
+        found: found, good: good, why: why, fix: fix
+      });
+    }
+
+    // 1. crawler access -- 25
+    var perBot = {}, blocked = [], named = [];
+    AI_BOTS.forEach(function (bot) {
+      var v = robotsVerdict(groups, bot);
+      perBot[bot] = v;
+      if (v.state === "blocked") blocked.push(bot);
+    });
+    AI_BOTS.forEach(function (bot) {
+      if (groups[bot.toLowerCase()]) named.push(bot);
+    });
+    var access = blocked.length ? 25 * (1 - blocked.length / AI_BOTS.length) : 25;
+    var robotsNote = robotsTxt.trim()
+      ? "robots.txt names " + named.length + " of " + AI_BOTS.length + " AI agents"
+      : "no robots.txt supplied, which a crawler reads as allow-all";
+    add("crawler_access", "AI answer engines are allowed in", 25, access,
+      [robotsNote,
+      blocked.length ? "Blocked: " + blocked.join(", ") : "Blocked: none",
+      "Googlebot: " + robotsVerdict(groups, "Googlebot").state +
+      " · Bingbot: " + robotsVerdict(groups, "Bingbot").state],
+      "All ten answer-engine crawlers allowed: no Disallow rule covers / for GPTBot, OAI-SearchBot, " +
+      "ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended, CCBot, Applebot-Extended or meta-externalagent.",
+      "A crawler that is told to stay out cannot fetch the page, so the page cannot be quoted. " +
+      "This is the only check that can wipe out everything else on the list.",
+      blocked.length
+        ? "Remove the Disallow rules for " + blocked.join(", ") + ", or add an explicit “User-agent: … / Allow: /” group for each."
+        : "No action needed.");
+
+    // 2. structured data -- 25
+    var localTypes = ["LocalBusiness", "Store", "Organization", "Corporation", "HomeAndConstructionBusiness"];
+    var hasLocal = types.some(function (t) { return localTypes.indexOf(t) >= 0; });
+    var fields = {}, target = null;
+    nodes.forEach(function (n) {
+      if (target) return;
+      var t = n["@type"];
+      if (t === "LocalBusiness" || t === "Store" || (Array.isArray(t) && t.indexOf("LocalBusiness") >= 0)) target = n;
+    });
+    if (!target) nodes.forEach(function (n) { if (!target && n["@type"] === "Organization") target = n; });
+    if (target) {
+      ["name", "url", "telephone", "address", "sameAs", "logo", "areaServed",
+        "openingHoursSpecification", "priceRange", "aggregateRating"].forEach(function (f) {
+          var v = target[f];
+          fields[f] = v !== undefined && v !== null && v !== "" &&
+            !(Array.isArray(v) && !v.length) &&
+            !(typeof v === "object" && !Array.isArray(v) && !Object.keys(v).length);
+        });
+    }
+    var earned2 = 0;
+    if (hasLocal) earned2 += 8;
+    ["name", "url", "telephone", "address"].forEach(function (f) { if (fields[f]) earned2 += 3; });
+    ["sameAs", "areaServed", "openingHoursSpecification", "priceRange"].forEach(function (f) { if (fields[f]) earned2 += 2; });
+    var present = Object.keys(fields).filter(function (f) { return fields[f]; });
+    var missing = Object.keys(fields).filter(function (f) { return !fields[f]; });
+    add("structured_data", "Business facts a machine can read (JSON-LD)", 25, Math.min(25, earned2),
+      [nodes.length + " JSON-LD block" + (nodes.length === 1 ? "" : "s") +
+        (types.length ? ", types: " + Array.from(new Set(types)).sort().join(", ") : ", no @type found"),
+      target ? "Using the " + (Array.isArray(target["@type"]) ? target["@type"].join("+") : target["@type"]) + " node"
+        : "No LocalBusiness or Organization node to score",
+      present.length ? "Present: " + present.join(", ") : "Present: none",
+      missing.length ? "Missing: " + missing.join(", ") : "Missing: none"],
+      "One LocalBusiness node carrying name, url, telephone and a PostalAddress, plus sameAs, " +
+      "areaServed, openingHoursSpecification and priceRange. That is the whole 25.",
+      "This is how an assistant learns the phone number and the address without guessing from prose. " +
+      "Prose has to be interpreted; a JSON-LD field is simply read, and read fields get repeated verbatim.",
+      "Add a LocalBusiness JSON-LD block before </head> with the real name, url, telephone, PostalAddress, " +
+      "opening hours, area served and sameAs profile links.");
+
+    // 3. discoverability -- 15
+    var title = unescapeHtml(firstMatch(/<title[^>]*>([\s\S]*?)<\/title>/i, html)).replace(/\s+/g, " ").trim();
+    var descM = /<meta[^>]+name=["']description["'][^>]+content=["']([\s\S]*?)["']/i.exec(html);
+    var desc = descM ? descM[1] : "";
+    var canonical = /<link[^>]+rel=["']canonical["']/i.test(html);
+    var sitemapOk = !!(sitemap.ok && String(sitemap.text || "").indexOf("<urlset") >= 0);
+    var llmsOk = !!(llms.ok && String(llms.text || "").length > 20);
+    var earned3 = (sitemapOk ? 5 : 0) + (llmsOk ? 5 : 0) + (title ? 3 : 0) + (desc && desc.length > 50 ? 2 : 0);
+    add("discoverability", "A map of the site for crawlers", 15, earned3,
+      ["/sitemap.xml: " + (sitemapOk ? "present" : sitemap.ok ? "present but not a urlset" : "not confirmed"),
+      "/llms.txt: " + (llmsOk ? "present" : llms.ok ? "present but empty" : "not confirmed"),
+      "Title: " + (title ? "“" + title.slice(0, 90) + "”" : "missing"),
+      "Meta description: " + (desc ? desc.length + " characters" : "missing"),
+      "Canonical link: " + (canonical ? "present" : "missing") + " (not scored)"],
+      "A sitemap.xml listing every page, an llms.txt that says in plain text what the business sells, " +
+      "a title under 70 characters, and a description over 50.",
+      "A crawler that arrives cold needs to find the other pages and understand the business from one " +
+      "small file. Without a map it indexes the homepage and stops; llms.txt is the cheapest version of “here is what we do”.",
+      "Publish /sitemap.xml and /llms.txt at the domain root, and write a title and description that name " +
+      "the service and the city.");
+
+    // 4. answer shape -- 20
+    var faqNodes = nodes.filter(function (n) { return String(n["@type"]).indexOf("FAQPage") >= 0; });
+    var h2s = [], re = /<h2[^>]*>([\s\S]*?)<\/h2>/gi, m;
+    while ((m = re.exec(html))) h2s.push(stripTags(m[1]));
+    var qHeadings = h2s.filter(function (h) { return h.trim().slice(-1) === "?"; });
+    var words = plain ? plain.split(/\s+/).length : 0;
+    var earned4 = (faqNodes.length ? 8 : 0) + Math.min(6, 2 * qHeadings.length) +
+      (words > 250 ? 4 : words > 100 ? 2 : 0) + (h2s.length >= 3 ? 2 : 0);
+    add("answer_shape", "Content shaped like an answer", 20, earned4,
+      ["FAQPage schema: " + (faqNodes.length ? "present" : "none"),
+      "Question headings (H2 ending in “?”): " + qHeadings.length,
+      "H2 headings on this page: " + h2s.length,
+      "Body text: about " + words + " words"],
+      "An FAQPage block with real questions, at least three question-shaped H2s, and enough body text " +
+      "(250+ words) for an engine to find a sentence worth quoting.",
+      "An assistant answers with a sentence it can lift. A question heading followed immediately by a direct " +
+      "answer is the shape it lifts most often; a marketing paragraph with the answer buried in the third line is not.",
+      "Add a question-and-answer section (question as the heading, answer in the first sentence) and mark it up as FAQPage.");
+
+    // 5. citation surface -- 15
+    var sameas = [];
+    nodes.forEach(function (n) {
+      var s = n.sameAs;
+      if (typeof s === "string") sameas.push(s);
+      else if (Array.isArray(s)) s.forEach(function (x) { if (typeof x === "string") sameas.push(x); });
+    });
+    var phoneHits = phonesIn(plain);
+    var place = placeNamed(plain, city);
+    var earned5 = Math.min(8, 2 * sameas.length) +
+      (phoneHits.length === 1 ? 4 : phoneHits.length ? 2 : 0) + (place ? 3 : 0);
+    add("citation_surface", "One identity the web agrees on", 15, Math.min(15, earned5),
+      ["sameAs profile links: " + sameas.length,
+      "Distinct phone numbers on the page: " + phoneHits.length +
+        (phoneHits.length ? " (" + phoneHits.slice(0, 3).join(", ") + ")" : ""),
+      place ? "Place named above the fold: " + place : "No city or state named in the first 4,000 characters"],
+      "Four or more sameAs links (Google Business Profile, Yelp, Bing Places, Facebook), exactly one phone " +
+      "number on the page, and the city named near the top.",
+      "Two phone numbers and three addresses read as three businesses. A consistent identity is what lets an " +
+      "engine decide which of the pages mentioning this name is the real one, and which to cite.",
+      "Keep one phone number and one address everywhere, add the profile URLs to sameAs, and name the city in the first paragraph.");
+
+    var score = checks.reduce(function (n, c) { return n + c.earned; }, 0);
+    var grade = score >= 85 ? "A" : score >= 70 ? "B" : score >= 55 ? "C" : score >= 40 ? "D" : "F";
+
+    return {
+      domain: domain,
+      score: score,
+      grade: grade,
+      checks: checks,
+      bots: perBot,
+      blocked: blocked,
+      namedBots: named,
+      schemaTypes: Array.from(new Set(types)).sort(),
+      schemaFields: fields,
+      sameAs: sameas,
+      title: title,
+      description: unescapeHtml(desc),
+      canonical: canonical,
+      h2: h2s,
+      wordCount: words,
+      phones: phoneHits,
+      place: place,
+      sitemapOk: sitemapOk,
+      llmsOk: llmsOk,
+      robotsSupplied: !!robotsTxt.trim()
+    };
+  }
+
+  var AEO = {
+    audit: audit,
+    AI_BOTS: AI_BOTS,
+    SEARCH_BOTS: SEARCH_BOTS,
+    parseRobots: parseRobots,
+    robotsVerdict: robotsVerdict,
+    stripTags: stripTags,
+    extractLdjson: extractLdjson,
+    phonesIn: phonesIn,
+    unescapeHtml: unescapeHtml
+  };
+
+  if (typeof module !== "undefined" && module.exports) module.exports = AEO;
+  root.AEO = AEO;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { result: null, shared: null };
+
+  function el(tag, props, kids) {
+    var n = document.createElement(tag);
+    if (props) Object.keys(props).forEach(function (k) {
+      if (k === "text") n.textContent = props[k];
+      else if (k === "class") n.className = props[k];
+      else n.setAttribute(k, props[k]);
+    });
+    (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return n;
+  }
+
+  function gradeWord(score) {
+    return score >= 85 ? "Strong" : score >= 70 ? "Nearly there" : score >= 55 ? "Needs work"
+      : score >= 40 ? "Weak" : "Invisible";
+  }
+  function tone(earned, points) {
+    var p = points ? earned / points : 1;
+    return p >= 0.8 ? "good" : p >= 0.45 ? "warn" : "bad";
+  }
+  function pct(earned, points) { return Math.round((points ? earned / points : 1) * 100); }
+
+  function headline(res) {
+    var s = res.score;
+    if (s >= 85) return "An answer engine can read this page and has something to quote.";
+    if (s >= 70) return "Readable, but thin in places — an engine can reach the page and still find little worth quoting.";
+    if (s >= 55) return "Half readable: the crawler gets in, but most of the buying information is not machine-readable.";
+    if (s >= 40) return "Mostly invisible: a crawler arrives, reads prose, and leaves without a phone number it can trust.";
+    return "Invisible to answer engines: nothing here tells an assistant who you are, where you are, or what you sell.";
+  }
+
+  var SHORT = {
+    crawler_access: "Crawler access",
+    structured_data: "JSON-LD facts",
+    discoverability: "Site files",
+    answer_shape: "Answer shape",
+    citation_surface: "Identity"
+  };
+
+  function gapsSentence(res) {
+    var missing = res.checks.filter(function (c) { return c.earned < c.points; })
+      .sort(function (a, b) { return (a.earned / a.points) - (b.earned / b.points); }).slice(0, 2);
+    if (!missing.length) return "Nothing is missing. Every check is full.";
+    return "Biggest gaps: " + missing.map(function (c) {
+      return (SHORT[c.key] || c.label) + " (" + c.earned + "/" + c.points + ")";
+    }).join(", ") + ".";
+  }
+
+  function domainValue() {
+    return ($("domain").value || "").trim().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+  }
+
+  function fileLinks() {
+    var d = domainValue();
+    ["robotlink", "sitemaplink", "llmslink"].forEach(function (id) {
+      var a = $(id);
+      if (!d) { a.removeAttribute("href"); a.style.color = "#8a8577"; a.style.borderBottom = "0"; return; }
+      var path = id === "robotlink" ? "/robots.txt" : id === "sitemaplink" ? "/sitemap.xml" : "/llms.txt";
+      a.href = "https://" + d + path;
+      a.style.color = ""; a.style.borderBottom = "";
+    });
+  }
+
+  function readForm() {
+    var sitemapTicked = $("sitemap").checked, llmsTicked = $("llms").checked;
+    return {
+      domain: domainValue(),
+      city: ($("city").value || "").trim(),
+      html: $("html").value || "",
+      robots: $("robots").value || "",
+      sitemap: { ok: sitemapTicked, text: sitemapTicked ? "<urlset>" : "" },
+      llms: { ok: llmsTicked, text: llmsTicked ? "# llms.txt confirmed by the site owner" : "" }
+    };
+  }
+
+  function b64urlEncode(str) {
+    var bytes = new TextEncoder().encode(str), bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function b64urlDecode(str) {
+    var pad = str.replace(/-/g, "+").replace(/_/g, "/");
+    while (pad.length % 4) pad += "=";
+    var bin = atob(pad), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function shareCode(res) {
+    var today = new Date().toISOString().slice(0, 10);
+    return b64urlEncode(JSON.stringify({
+      v: 1, d: res.domain || "unnamed site", s: res.score, g: res.grade, t: today,
+      c: res.checks.map(function (c) { return [c.earned, c.points]; })
+    }));
+  }
+
+  function renderResult(res) {
+    state.result = res;
+    var root = $("result");
+    root.textContent = "";
+
+    var chipTone = tone(res.score, 100);
+    var top = el("div", { class: "scoretop" }, [
+      el("div", {}, [
+        el("div", { class: "bignum " + chipTone, text: String(res.score) }),
+        el("div", { class: "tiny", text: "out of 100" })
+      ]),
+      el("div", { style: "flex:1;min-width:220px" }, [
+        el("p", { class: "verdict", text: gradeWord(res.score) + " · grade " + res.grade }),
+        el("p", { class: "small", style: "margin:0", text: headline(res) }),
+        el("div", { class: "totalbar" }, [el("span", { class: "bg-" + chipTone, style: "width:" + res.score + "%" })])
+      ]),
+      el("div", { class: "tiny", style: "text-align:right" }, [
+        el("div", { text: res.domain || "no domain given" }),
+        el("div", { text: new Date().toISOString().slice(0, 10) })
+      ])
+    ]);
+    root.appendChild(top);
+    root.appendChild(el("p", { class: "small", style: "margin:14px 0 0", text: gapsSentence(res) }));
+
+    res.checks.forEach(function (c) {
+      var t = tone(c.earned, c.points);
+      var dd = el("dl", { class: "ev" }, [
+        el("dt", { text: "Found" }), el("dd", {}, [
+          el("ul", {}, c.found.map(function (f) { return el("li", { text: f }); }))
+        ]),
+        el("dt", { text: "What good looks like" }), el("dd", { text: c.good }),
+        el("dt", { text: "Why it matters" }), el("dd", { text: c.why }),
+        el("dt", { text: "The fix" }), el("dd", { class: "fix", text: c.fix })
+      ]);
+      root.appendChild(el("div", { class: "checkcard" }, [
+        el("div", { class: "cchead" }, [
+          el("h3", { text: c.label }),
+          el("div", { class: "ccpts" }, [el("b", { class: t, text: String(c.earned) }), " / " + c.points + " pts"])
+        ]),
+        el("div", { class: "bar" }, [el("span", { class: "bg-" + t, style: "width:" + pct(c.earned, c.points) + "%" })]),
+        dd
+      ]));
+    });
+
+    var copyBtn = el("button", { class: "btn small", type: "button", id: "share" }, ["Copy share link"]);
+    copyBtn.addEventListener("click", function () {
+      var url = location.origin + location.pathname + "#r=" + shareCode(res);
+      var done = function () {
+        copyBtn.textContent = "Link copied";
+        setTimeout(function () { copyBtn.textContent = "Copy share link"; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, function () { fallbackCopy(url, done); });
+      } else fallbackCopy(url, done);
+    });
+    var printBtn = el("button", { class: "btn ghost small", type: "button" }, ["Print / save as PDF"]);
+    printBtn.addEventListener("click", function () {
+      window.print();
+    });
+    var again = el("button", { class: "btn ghost small", type: "button" }, ["Score another page"]);
+    again.addEventListener("click", function () {
+      $("resultband").hidden = true;
+      $("result").textContent = "";
+      $("html").value = "";
+      $("robots").value = "";
+      $("sitemap").checked = false;
+      $("llms").checked = false;
+      document.title = "Answer Ready — can ChatGPT read your website?";
+      $("html").focus();
+      $("score").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    root.appendChild(el("div", { class: "actions", style: "margin-top:20px" }, [copyBtn, printBtn, again]));
+    root.appendChild(el("p", { class: "tiny noprint", style: "margin-top:10px",
+      text: "The share link carries the domain and the five numbers, nothing else. Anyone opening it sees your result and is invited to score their own page." }));
+
+    fillPrintHead(res);
+    $("resultband").hidden = false;
+    if (res.domain) document.title = res.domain + " scored " + res.score + "/100 — Answer Ready";
+  }
+
+  function fallbackCopy(text, done) {
+    var ta = el("textarea", { style: "position:fixed;left:-9999px;top:0" });
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { window.prompt("Copy this link:", text); }
+    document.body.removeChild(ta);
+  }
+
+  function fillPrintHead(res) {
+    $("ph-title").textContent = (res.domain || "Your site") + " — AI search readiness";
+    $("ph-meta").textContent = "Score " + res.score + "/100, grade " + res.grade + " · computed " +
+      new Date().toISOString().slice(0, 10) + " from a saved copy of the page · answer-ready.surge.sh";
+  }
+
+  function loadExample() {
+    $("domain").value = "halstedhardware.example";
+    $("city").value = "Chicago";
+    $("robots").value = "";
+    $("sitemap").checked = false;
+    $("llms").checked = false;
+    $("html").value = [
+      "<!doctype html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <title>Halsted Hardware | Tools, paint and keys</title>",
+      "  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
+      "</head>",
+      "<body>",
+      "  <header>",
+      "    <h1>Halsted Hardware</h1>",
+      "    <p>A family hardware store on Halsted since 1954.</p>",
+      "    <p>Call us: (312) 555-0107</p>",
+      "  </header>",
+      "  <h2>Paint</h2>",
+      "  <p>We mix paint while you wait, and we still match a chip from a wall you scraped " +
+        "yourself. Bring the chip, we will find the colour. If the chip is too small we will " +
+        "take a photo of it and match from the photo.</p>",
+      "  <h2>Tools</h2>",
+      "  <p>Hand tools, power tools, and the odd rental: a floor sander, two tile saws, a " +
+        "drain snake. Rentals are by the day and we ask for a phone number and a licence.</p>",
+      "  <h2>Keys</h2>",
+      "  <p>House keys, padlocks and the old skeleton keys for the buildings on this block. " +
+        "Most keys take ten minutes.</p>",
+      "  <p>We are open early, we close at six, and we are closed on Sunday. Parking is on " +
+        "Halsted, which is metered until six, so most people park on the side street.</p>",
+      "  <footer>",
+      "    <p>Halsted Hardware, Chicago.</p>",
+      "  </footer>",
+      "</body>",
+      "</html>"
+    ].join("\n");
+    fileLinks();
+    $("html").focus();
+    $("html").scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+
+  function run(e) {
+    if (e) e.preventDefault();
+    var input = readForm();
+    $("err").hidden = true;
+    if (!input.html.trim()) {
+      $("err").hidden = false;
+      $("err").textContent = "Paste your page source first — Chrome: ⌥⌘U then ⌘A ⌘C. Or load the example to see what a result looks like.";
+      $("html").focus();
+      return;
+    }
+    if (input.html.indexOf("<") < 0) {
+      $("err").hidden = false;
+      $("err").textContent = "That does not look like page source. It should contain HTML tags — start at <!doctype html> or <html.";
+      return;
+    }
+    if (input.html.length > 5000000) {
+      $("err").hidden = false;
+      $("err").textContent = "That page is over 5 MB. Save just the HTML (not the whole page with images) and try again.";
+      return;
+    }
+    $("status").textContent = "Scoring…";
+    setTimeout(function () {
+      try {
+        var out = AEO.audit(input);
+        $("status").textContent = "";
+        renderResult(out);
+        $("resultband").scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (err) {
+        $("status").textContent = "";
+        $("err").hidden = false;
+        $("err").textContent = "The page could not be scored: " + err.message;
+      }
+    }, 30);
+  }
+
+  function renderShared() {
+    var hash = location.hash || "";
+    if (hash.indexOf("#r=") !== 0) return;
+    var data;
+    try { data = JSON.parse(b64urlDecode(hash.slice(3))); } catch (e) { return; }
+    if (!data || !Array.isArray(data.c)) return;
+    state.shared = data;
+    var labels = ["Crawler access", "JSON-LD facts", "Site files", "Answer shape", "Identity"];
+    var box = $("sharedbox");
+    box.hidden = false;
+    box.textContent = "";
+    box.className = "shared";
+    box.appendChild(el("div", { class: "kicker", style: "margin-bottom:8px" }, ["A shared result"]));
+    box.appendChild(el("p", { class: "who", text: (data.d || "A site") + " scored " + data.s + "/100" }));
+    box.appendChild(el("p", { class: "small", style: "margin:2px 0 0",
+      text: "Grade " + (data.g || "?") + ", computed on " + (data.t || "an unknown date") +
+        " in the browser of whoever shared this. It is a copy of their page, not a live check." }));
+    var bars = el("div", { class: "bars" });
+    data.c.forEach(function (pair, i) {
+      var earned = pair[0], points = pair[1] || 1;
+      bars.appendChild(el("div", { class: "row" }, [
+        el("div", {}, [
+          el("div", { class: "tiny", text: labels[i] || ("Check " + (i + 1)) }),
+          el("div", { class: "bar" }, [el("span", { class: "bg-" + tone(earned, points), style: "width:" + pct(earned, points) + "%" })])
+        ]),
+        el("div", { class: "tiny val", text: earned + "/" + points })
+      ]));
+    });
+    box.appendChild(bars);
+    box.appendChild(el("p", { class: "tiny", style: "margin:0", text:
+      "Score your own page below — it takes about ten seconds and nothing is uploaded." }));
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    $("f").addEventListener("submit", run);
+    $("example").addEventListener("click", loadExample);
+    $("domain").addEventListener("input", fileLinks);
+    $("file").addEventListener("change", function () {
+      var f = this.files && this.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        $("html").value = String(r.result || "");
+        if (!domainValue()) {
+          var guess = f.name.replace(/\.(html?|txt)$/i, "").replace(/[^a-z0-9.-]/gi, "");
+          if (guess) { $("domain").value = guess; fileLinks(); }
+        }
+        $("status").textContent = f.name + " loaded (" + Math.round($("html").value.length / 1024) + " KB)";
+      };
+      r.readAsText(f);
+    });
+    var box = $("html");
+    ["dragenter", "dragover"].forEach(function (ev) {
+      box.addEventListener(ev, function (e) { e.preventDefault(); box.style.borderColor = "#0b5fff"; });
+    });
+    ["dragleave", "drop"].forEach(function (ev) {
+      box.addEventListener(ev, function (e) { e.preventDefault(); box.style.borderColor = ""; });
+    });
+    box.addEventListener("drop", function (e) {
+      var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function () { $("html").value = String(r.result || ""); $("status").textContent = f.name + " loaded"; };
+      r.readAsText(f);
+    });
+    window.addEventListener("hashchange", renderShared);
+    renderShared();
+    fileLinks();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How 34 law-firm websites read to AI assistants — measured 21 Dec 2026</title>
+<meta name="description" content="We scored 34 US law-firm websites with a five-check AI-readiness rubric. Median 63/100. None publish llms.txt, none use FAQPage schema, and every one of them lets the AI crawlers in.">
+<link rel="canonical" href="https://jjdoode.github.io/permit-check/study/">
+<style>
+:root{--ink:#12161c;--muted:#5c6672;--line:#e3e7ec;--bg:#fbfcfd;--accent:#0b5fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+h1{font-size:34px;line-height:1.18;letter-spacing:-.02em;margin:0 0 14px}
+h2{font-size:20px;margin:34px 0 8px;letter-spacing:-.01em}
+p{margin:0 0 14px}
+.lede{font-size:18px;color:var(--muted);margin-bottom:30px}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 6px}
+th,td{text-align:left;padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.big{display:flex;gap:26px;flex-wrap:wrap;margin:22px 0 8px}
+.big div{flex:1 1 150px}
+.big b{display:block;font-size:30px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big span{color:var(--muted);font-size:13.5px}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:22px 0}
+.box p:last-child{margin-bottom:0}
+a{color:var(--accent)}
+code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:13.5px}
+footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+.bar{height:8px;background:#eef1f5;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Answer Ready · measured study</div>
+  <h1>How 34 law-firm websites read to an AI assistant</h1>
+  <p class="lede">We ran the same five-check rubric the free checker uses against 34 US law-firm websites on 21 December 2026. The interesting result is not the score. It is that the crawler door is wide open and there is almost nothing behind it.</p>
+
+  <div class="big">
+    <div><b>63</b><span>median score out of 100</span></div>
+    <div><b>0 / 34</b><span>block an AI crawler</span></div>
+    <div><b>0 / 34</b><span>publish llms.txt</span></div>
+    <div><b>2 / 34</b><span>use LocalBusiness schema</span></div>
+  </div>
+
+  <h2>The headline</h2>
+  <p>Every one of the 34 sites allows GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and the rest. The 25-point crawler check was earned in full by all 34 — which means the widely repeated fear that “AI can’t get into your site” is, for this sample, simply false.</p>
+  <p>The points are lost somewhere else. On average these sites earned <strong>11.9 of 25</strong> for machine-readable business facts and <strong>7.1 of 20</strong> for content shaped like an answer. An assistant that reaches the page finds prose written for a human skimmer and no structured claim it can safely repeat.</p>
+
+  <h2>Where the points went</h2>
+  <table>
+    <tr><th>Check</th><th class="num">Points</th><th class="num">Average earned</th><th style="width:26%">Share</th></tr>
+    <tr><td>AI answer engines may crawl the site</td><td class="num">25</td><td class="num">25.0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+    <tr><td>Machine-readable business facts (JSON-LD)</td><td class="num">25</td><td class="num">11.9</td><td><div class="bar"><i style="width:48%"></i></div></td></tr>
+    <tr><td>Sitemap, llms.txt, title and description</td><td class="num">15</td><td class="num">7.5</td><td><div class="bar"><i style="width:50%"></i></div></td></tr>
+    <tr><td>Content shaped like an answer</td><td class="num">20</td><td class="num">7.1</td><td><div class="bar"><i style="width:36%"></i></div></td></tr>
+    <tr><td>Consistent identity across the web</td><td class="num">15</td><td class="num">9.6</td><td><div class="bar"><i style="width:64%"></i></div></td></tr>
+  </table>
+
+  <h2>The distribution</h2>
+  <table>
+    <tr><th>Grade</th><th>Band</th><th class="num">Sites</th></tr>
+    <tr><td>A</td><td>85–100</td><td class="num">0</td></tr>
+    <tr><td>B</td><td>70–84</td><td class="num">12</td></tr>
+    <tr><td>C</td><td>55–69</td><td class="num">14</td></tr>
+    <tr><td>D</td><td>40–54</td><td class="num">5</td></tr>
+    <tr><td>F</td><td>below 40</td><td class="num">3</td></tr>
+  </table>
+  <p>Range 25 to 78. No site reached an A. The best three were <a href="https://staffordtrialteam.com" rel="nofollow">staffordtrialteam.com</a> (78), <a href="https://bickellawfirm.com" rel="nofollow">bickellawfirm.com</a> (76) and <a href="https://maleklawfirm.com" rel="nofollow">maleklawfirm.com</a> (74) — all three earned their points the same way, with a complete <code>LocalBusiness</code> record and a phone number that matches everywhere it appears.</p>
+
+  <h2>Method, exactly</h2>
+  <p>Each site’s homepage and <code>robots.txt</code> were fetched once, with a normal browser user agent, on 21 December 2026. Nothing was submitted, no form was filled, no account was created. The five checks and their weights:</p>
+  <table>
+    <tr><th>Check</th><th class="num">Weight</th><th>What earns it</th></tr>
+    <tr><td>Crawler access</td><td class="num">25</td><td>Each of ten AI agents allowed on <code>/</code>, with Googlebot and Bingbot as the control.</td></tr>
+    <tr><td>Structured data</td><td class="num">25</td><td>Valid JSON-LD naming the business, its address, phone, services, hours and profiles.</td></tr>
+    <tr><td>Discoverability</td><td class="num">15</td><td>A sitemap that resolves, an <code>llms.txt</code>, a title and a meta description.</td></tr>
+    <tr><td>Answer shape</td><td class="num">20</td><td><code>FAQPage</code> markup, question-shaped headings, and enough body text to answer with.</td></tr>
+    <tr><td>Identity</td><td class="num">15</td><td><code>sameAs</code> profile links, one phone number, and the city named above the fold.</td></tr>
+  </table>
+  <p>The sample is 34 firms whose sites appear in the public case-study pages of US legal-marketing agencies. That is a convenience sample, not a random one — firms that already pay for marketing, which if anything biases the scores upward. It is not a ranking of the firms’ quality, their lawyers, or their websites as a whole; it measures one thing, how legible the page is to a machine that answers questions.</p>
+
+  <div class="box">
+    <h2 style="margin-top:0">Check your own site in ten seconds</h2>
+    <p>The checker is free, runs entirely in your browser, and uses the same five checks and the same weights as the study. Nothing you paste is uploaded.</p>
+    <p><a href="../ai/">Score a page →</a> &nbsp;·&nbsp; <a href="../pay/">Have the fix written for you, $399 →</a></p>
+  </div>
+
+  <footer>
+    <p>Published 21 December 2026. If you run one of these sites and want your own score and the specific fix, the checker is free and the method is above. We are not publishing the full list of names; the aggregate is the finding.</p>
+  </footer>
+</div>
+</body>
+</html>

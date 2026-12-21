@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Public records, made readable — free contractor and AI-readiness checkers</title>
+<meta name="description" content="Free tools built from 578,000 building permits and 35,266 contractors in six US metros, plus a free score of how well AI assistants can read your website. No signup, no tracking, nothing uploaded.">
+<link rel="canonical" href="https://jjdoode.github.io/permit-check/">
+<style>
+:root{--ink:#12161c;--muted:#5c6672;--line:#e3e7ec;--bg:#fbfcfd;--accent:#0b5fff;--good:#0a7d4f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+h1{font-size:38px;line-height:1.15;letter-spacing:-.02em;margin:0 0 14px}
+h2{font-size:20px;letter-spacing:-.01em;margin:0 0 6px}
+p{margin:0 0 14px}
+.lede{font-size:19px;color:var(--muted);margin-bottom:34px}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.cards{display:grid;gap:16px;margin:0 0 40px}
+@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+.card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 22px 20px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:#b9c4d2;transform:translateY(-1px)}
+.card p{color:var(--muted);font-size:14.5px;margin:6px 0 0}
+.card .go{color:var(--accent);font-size:14px;font-weight:600;margin-top:12px;display:block}
+.stat{font-variant-numeric:tabular-nums}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:0 0 18px}
+.box p:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0 0}
+th,td{text-align:left;padding:7px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
+footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Open records · free tools</div>
+  <h1>Public records, made readable.</h1>
+  <p class="lede">Two free checkers built from real public data. No signup, no tracking, nothing you paste leaves your browser.</p>
+
+  <div class="cards">
+    <a class="card" href="lookup/">
+      <h2>Did this contractor ever pull a permit?</h2>
+      <p>Search <span class="stat">35,266</span> contractors and <span class="stat">578,000</span> building permits across Chicago, Austin, Dallas, Houston, Atlanta and Phoenix — straight from the city registers.</p>
+      <span class="go">Open the lookup →</span>
+    </a>
+    <a class="card" href="ai/">
+      <h2>How well can AI read your site?</h2>
+      <p>Paste a page and get a score out of 100 on whether ChatGPT, Perplexity and Gemini can crawl it, read your business facts, and find something worth quoting.</p>
+      <span class="go">Score a page →</span>
+    </a>
+  </div>
+
+  <div class="box">
+    <div class="kicker" style="margin-bottom:8px">New · measured 21 Dec 2026</div>
+    <h2>We scored 34 law-firm websites on how AI assistants read them</h2>
+    <p>Median score <strong>63 out of 100</strong>. Every single site lets the AI crawlers in — and almost none gives them anything to quote.</p>
+    <table>
+      <tr><th>What we measured</th><th class="num">Result</th></tr>
+      <tr><td>Sites that block at least one AI crawler</td><td class="num">0 of 34</td></tr>
+      <tr><td>Sites publishing an <code>llms.txt</code></td><td class="num">0 of 34</td></tr>
+      <tr><td>Sites with <code>FAQPage</code> schema</td><td class="num">0 of 34</td></tr>
+      <tr><td>Sites with <code>LocalBusiness</code> schema</td><td class="num">2 of 34</td></tr>
+      <tr><td>Average points earned on “content shaped like an answer”</td><td class="num">7.1 / 20</td></tr>
+    </table>
+    <p style="margin-top:14px"><a href="study/">Read the method and the full table →</a></p>
+  </div>
+
+  <div class="box">
+    <h2>The fix, if you want it done for you</h2>
+    <p>The free checker tells you what is missing. The <strong>$399 pack</strong> is the fix, written from your own page: a valid <code>LocalBusiness</code> schema file, an <code>llms.txt</code>, five answer-shaped blocks for your service pages, and a 90-day publishing order.</p>
+    <p>Paid in USDC on Base. The page verifies your transaction against the chain and generates the pack in your browser — no account, no email, no waiting for a human.</p>
+    <p><a href="pay/">See what is in the pack →</a></p>
+  </div>
+
+  <footer>
+    <p>Data comes from city permit registers published as public record: Chicago, Austin, Dallas, Houston, Atlanta and Phoenix. Every dataset page names its own gaps — the Austin extract carries no owner names, the Dallas extract no contractor or declared value.</p>
+    <p>No analytics, no cookies, no third-party scripts. The lookup is one self-contained file that works offline.</p>
+  </footer>
+</div>
+</body>
+</html>

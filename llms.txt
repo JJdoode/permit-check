@@ -1,0 +1,26 @@
+# Public records, made readable
+> Two free, no-signup checkers built from real public data: a contractor permit lookup covering
+> 35,266 contractors and 578,000 building permits in six US metros, and an AI-search readiness score
+> for any web page. Nothing is uploaded; both run in the visitor's browser.
+
+## What this is
+- /lookup/ — search a contractor and see every building permit they have pulled, from the city
+  registers of Chicago, Austin, Dallas, Houston, Atlanta and Phoenix. One self-contained file, works offline.
+- /ai/ — paste a page and get a score out of 100 on whether AI answer engines (ChatGPT, Perplexity,
+  Claude, Gemini) can crawl it, read its business facts as JSON-LD, find answer-shaped content, and
+  agree on the business's identity.
+- /study/ — a measured study: 34 US law-firm websites scored with the same rubric. Median 63/100.
+  None publish llms.txt, none use FAQPage schema, and all 34 allow every AI crawler.
+- /pay/ — the $399 AI-search readiness pack: schema.jsonld, llms.txt, five answer blocks and a 90-day
+  plan, generated from the buyer's own page after a USDC-on-Base payment is verified on chain.
+
+## The five checks and their weights
+- Crawler access in robots.txt, per AI agent: 25 points
+- JSON-LD business facts (name, url, telephone, address, sameAs, area served, hours, price range): 25
+- Sitemap, llms.txt, title and meta description: 15
+- Answer-shaped content (FAQPage, question headings, body length): 20
+- Identity (sameAs links, a single phone number, the city named near the top): 15
+
+## Data sources
+City permit registers published as public record. Every dataset names its own gaps: the Austin extract
+carries no owner names, the Dallas extract no contractor or declared value.
