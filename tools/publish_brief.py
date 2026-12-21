@@ -46,8 +46,9 @@ LLMS = SITE / "llms.txt"
 INDEXNOW_KEY = "4e5ba90c7cfc583e0cc7aa865fb6cb45"
 GH = "/Users/jackwetenkamp/ghcli/gh_2.108.0_macOS_arm64/bin/gh"
 
-# A week below this many scored rows is published, but labelled thin.
-THIN_ROWS = 15
+# A week below this many scored rows is published, but labelled thin. Chicago runs ~195
+# rows a week and Phoenix ~25, so the bar is set where a page stops being a week's work.
+THIN_ROWS = 40
 
 CSS = """
 :root{--ink:#12161c;--muted:#5c6672;--line:#e3e7ec;--bg:#fbfcfd;--accent:#0b5fff;--pr-max:820px;--open:#0a6b3d}
