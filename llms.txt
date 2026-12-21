@@ -17,6 +17,9 @@
   DNSSEC, MTA-STS and TLS reporting from public DNS over DNS-over-HTTPS, in the browser. States plainly
   whether the domain can be impersonated and what that costs a business. No port scanning, no probing.
   Paid: a $99 records pack and a $299 migration pack generated from the buyer's real records.
+- /email/study/ — a measured study: 34 US law-firm domains scored on the same six email records.
+  74% can be impersonated today (no DMARC, or p=none). Median score 42/100. 0 of 34 sign their DNS
+  zone, 0 announce MTA-STS, 0 publish a TLS reporting address. Every domain and every record is listed.
 - /pay/ — the $399 AI-search readiness pack: schema.jsonld, llms.txt, five answer blocks and a 90-day
   plan, generated from the buyer's own page after a USDC-on-Base payment is verified on chain.
 
