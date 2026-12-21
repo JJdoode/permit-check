@@ -231,7 +231,13 @@ code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:13.5px}
     </div>
     <div class="box">
       <h3>The same 34 firms, checked for email spoofing</h3>
-      <p><strong>74%</strong> of the 34 law-firm domains can be impersonated today — no DMARC, or a policy of <code>p=none</code>. Median score 42/100. None of the 34 signs its DNS zone, announces MTA-STS, or publishes a TLS reporting address. Every domain and every record is listed.</p>
+      <div class="big">
+        <div><b>25 / 34</b><span>can be impersonated today</span></div>
+        <div><b>42</b><span>median score out of 100</span></div>
+        <div><b>11</b><span>publish no DMARC record at all</span></div>
+        <div><b>14</b><span>publish <code>p=none</code>, which enforces nothing</span></div>
+      </div>
+      <p>Twenty-five of the 34 law-firm domains can be impersonated today: eleven publish no DMARC record at all, and fourteen publish <code>p=none</code>, which reports but enforces nothing. Only nine reach <code>quarantine</code> or <code>reject</code>. None of the 34 signs its DNS zone, announces MTA-STS, or publishes a TLS reporting address. Every domain and every record is listed.</p>
       <p><a href="email/study/">See the email study &rarr;</a></p>
     </div>
     <p class="fine">The sample is a convenience sample drawn from the public case-study pages of US legal-marketing agencies — firms that already pay for marketing, which if anything biases scores upward. It is not a ranking of the firms, their lawyers, or their websites as a whole. It measures one thing: how legible the page is to a machine that answers questions.</p>
@@ -239,7 +245,7 @@ code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:13.5px}
 
   <section id="ladder">
     <h2>The ladder</h2>
-    <p class="sub">Six rungs, in the order a visitor should walk them. Each rung names the buyer it is for and why it is the obvious next step from the one before. You only ever walk one track.</p>
+    <p class="sub">Eight rungs, in the order a visitor should walk them. Each rung names the buyer it is for and why it is the obvious next step from the one before. You only ever walk one track.</p>
     <ol class="ladder">
       <li class="hot">
         <div class="rung-n">1</div>
@@ -264,6 +270,26 @@ code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:13.5px}
       <li>
         <div class="rung-n">3</div>
         <div class="rung-body">
+          <div class="rung-head"><h3>Email records pack</h3><span class="price">$99</span><span class="tag">Readability</span></div>
+          <p>The exact DNS records to paste, built from your real records rather than a template: which record can break your mail and which cannot, the staged order from <code>p=none</code> to <code>quarantine</code> to <code>reject</code> with dates, and a re-check link.</p>
+          <p><b>Who:</b> an owner whose domain can be impersonated and who has someone to paste records.</p>
+          <p><b>Why this is next:</b> the free email check names the missing record and stops. The $99 pack writes the records, in the order that will not break your mail.</p>
+          <p class="go"><a href="https://spoofcheck.surge.sh/">See the records pack &rarr;</a></p>
+        </div>
+      </li>
+      <li>
+        <div class="rung-n">4</div>
+        <div class="rung-body">
+          <div class="rung-head"><h3>Email migration pack</h3><span class="price">$299</span><span class="tag">Readability</span></div>
+          <p>Everything in the records pack, plus click-by-click steps for your DNS host and mail provider, the 14-day calendar with exact dates, what to look for in the DMARC reports week by week, a one-line rollback if mail breaks, and a printable report to hand to an IT person.</p>
+          <p><b>Who:</b> an owner who wants the whole thing written out, or who has no IT person to hand it to.</p>
+          <p><b>Why this is next:</b> the records pack gives you the records. The migration pack gives you the sequence, the dates, the rollback and the report — the difference between a list and a plan.</p>
+          <p class="go"><a href="https://spoofcheck.surge.sh/">See the migration pack &rarr;</a></p>
+        </div>
+      </li>
+      <li>
+        <div class="rung-n">5</div>
+        <div class="rung-body">
           <div class="rung-head"><h3>Opportunity Monitor</h3><span class="price">$149 / month</span><span class="tag">Market data</span></div>
           <p>A weekly brief for one trade in one metro: every project entering construction, what the package is worth, whether a contractor is already named, and which general contractor to call. One real week in Chicago electrical, 6&ndash;20 December 2026: 195 opportunities scored, 118 projects over $250k, $325M of published value, and 18 packages with no electrical contractor named.</p>
           <p><b>Who:</b> a trade contractor who wants work, not a website fix.</p>
@@ -272,7 +298,7 @@ code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:13.5px}
         </div>
       </li>
       <li>
-        <div class="rung-n">4</div>
+        <div class="rung-n">6</div>
         <div class="rung-body">
           <div class="rung-head"><h3>Permit data file</h3><span class="price">$249 / $399 / $599</span><span class="tag">Market data</span></div>
           <p>Every residential permit a city issued in 90 days, joined to the county owner record, deduped to one row per property and sorted so the best calls are at the top. 20,467 properties across six metros. One metro $249, two $399, all six $599. Phoenix is $149 because the extract is thin.</p>
@@ -282,7 +308,7 @@ code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:13.5px}
         </div>
       </li>
       <li>
-        <div class="rung-n">5</div>
+        <div class="rung-n">7</div>
         <div class="rung-body">
           <div class="rung-head"><h3>AI-readiness audit</h3><span class="price">$399</span><span class="tag">Readability</span></div>
           <p>The same five checks, run across the pages that matter, with the fixes written from your real name, address and phone number: <code>schema.jsonld</code>, <code>faq-block.html</code>, <code>llms.txt</code>, <code>plan-90d.md</code> and a scored report. Not placeholders.</p>
@@ -292,7 +318,7 @@ code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:13.5px}
         </div>
       </li>
       <li>
-        <div class="rung-n">6</div>
+        <div class="rung-n">8</div>
         <div class="rung-body">
           <div class="rung-head"><h3>White-label audits</h3><span class="price">$149 / site</span><span class="tag">Reseller</span></div>
           <p>The same audit, delivered under your logo, for your clients. Ten audits of real agency client sites have already been run and published — scores from 88 down to 48, every one produced by fetching the public page and reading it the way an answer engine does.</p>
@@ -302,7 +328,7 @@ code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:13.5px}
         </div>
       </li>
     </ol>
-    <p class="note"><b>Two doors, one ladder.</b> Rungs 1, 2, 5 and 6 are the readability track: can machines read you? Rungs 1, 3 and 4 are the market-data track: who is building, and who do I call? Nobody walks both. The free check at rung 1 is what tells you which door you are standing in front of.</p>
+    <p class="note"><b>Two doors, one ladder.</b> Rungs 1&ndash;4 and 7&ndash;8 are the readability track: can machines read you? Rungs 1, 5 and 6 are the market-data track: who is building, and who do I call? Nobody walks both. The free check at rung 1 is what tells you which door you are standing in front of.</p>
   </section>
 
   <section id="honest">
