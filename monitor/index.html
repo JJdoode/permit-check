@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Opportunity Monitor — a weekly brief for one trade in one metro</title>
+<meta name="description" content="Every project entering construction this week in your trade and metro, what the package is worth, whether a contractor is already named, and which general contractor to call. $149/month.">
+<link rel="canonical" href="https://jjdoode.github.io/permit-check/monitor/">
+<style>
+:root{--ink:#12161c;--muted:#5c6672;--line:#e3e7ec;--bg:#fbfcfd;--accent:#0b5fff;--pr-max:820px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:48px 24px 20px}
+h1{font-size:clamp(30px,4.6vw,40px);line-height:1.12;letter-spacing:-.028em;margin:0 0 16px;font-weight:760}
+h2{font-size:22px;letter-spacing:-.02em;margin:40px 0 10px;font-weight:720}
+h3{font-size:16.5px;margin:22px 0 6px;font-weight:680}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+.lede{font-size:19px;color:#39424d;margin:0 0 26px;max-width:66ch}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:650}
+.box{background:#fff;border:1px solid var(--line);border-radius:13px;padding:22px;margin:0 0 16px}
+.box p:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0 0}
+th,td{text-align:left;padding:9px 18px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:650;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:22px}
+.big{display:flex;gap:24px;flex-wrap:wrap;margin:18px 0 6px}
+.big div{flex:1 1 140px}
+.big b{display:block;font-size:29px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.big span{color:var(--muted);font-size:13px}
+ul{margin:10px 0 0;padding-left:20px}
+li{margin:7px 0}
+code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:13.5px}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:12px 20px;border-radius:9px;font-weight:650;font-size:15px;margin:4px 8px 4px 0}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #ccd3da}
+.note{background:#f4f7fb;border-left:3px solid var(--accent);border-radius:0 9px 9px 0;padding:14px 18px;font-size:14.5px;color:#39424d;margin:20px 0}
+.warn{background:#fffaf0;border-left:3px solid #8a5300;border-radius:0 9px 9px 0;padding:14px 18px;font-size:14.5px;color:#4a3a1a;margin:20px 0}
+
+.pr-bar{background:#12161c;color:#fff;font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.pr-bar .pr-in{max-width:var(--pr-max,820px);margin:0 auto;padding:9px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.pr-bar a{color:#c9d2db;text-decoration:none}
+.pr-bar a:hover{color:#fff}
+.pr-bar .pr-mark{font-weight:750;letter-spacing:-.01em;font-size:14px;color:#fff;display:inline-flex;align-items:center;gap:8px}
+.pr-bar .pr-mark i{width:9px;height:9px;border-radius:2px;background:#4d8dff;display:inline-block}
+.pr-bar .pr-sec{color:#8b97a5;font-size:12.5px;border-left:1px solid #39424d;padding-left:14px;margin-left:-4px}
+@media(max-width:560px){.pr-bar .pr-sec{display:none}}
+.pr-bar .pr-nav{margin-left:auto;display:flex;gap:15px;flex-wrap:wrap}
+.pr-bar .pr-nav a.pr-cta{color:#fff;font-weight:650}
+@media(max-width:720px){.pr-bar .pr-nav a.pr-hide{display:none}}
+.pr-foot{background:#fff;border-top:1px solid #e3e7ec;margin-top:60px;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#5c6672}
+.pr-foot .pr-in{max-width:var(--pr-max,820px);margin:0 auto;padding:30px 24px 44px}
+.pr-foot p{margin:0 0 12px}
+.pr-foot .pr-desc{font-size:13.5px;max-width:70ch}
+.pr-foot .pr-links{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:13.5px;margin:16px 0 0}
+.pr-foot .pr-links a{color:#0b5fff;text-decoration:none}
+.pr-foot .pr-links a:hover{text-decoration:underline}
+.pr-foot .pr-note{font-size:12.5px;color:#6b7683;margin-top:18px}
+.pr-foot .pr-fine{font-size:12.5px;color:#7a8492;border-top:1px solid #eef1f5;padding-top:14px;margin:16px 0 0}
+</style>
+</head>
+<body>
+<div class="pr-bar"><div class="pr-in"><a class="pr-mark" href="../"><i></i>Plain Record</a><nav class="pr-nav"><a href="../">All tools</a><a class="pr-hide" href="../lookup/">Permit lookup</a><a class="pr-hide" href="../ai/">AI readiness</a><a class="pr-hide" href="../email/">Email check</a><a class="pr-hide" href="../study/">Study</a><a class="pr-cta" href="../#ladder">Pricing</a></nav></div></div>
+<main class="wrap">
+
+<p class="kicker">Opportunity Monitor &middot; built and running</p>
+<h1>A weekly brief for one trade in one metro.</h1>
+<p class="lede">Every project entering construction this week, what the package is worth, whether a contractor is already named, and which general contractor to call. Built from the permit layer, because the bid portals are nearly empty.</p>
+
+<div class="big">
+  <div><b>195</b><span>opportunities scored</span></div>
+  <div><b>118</b><span>projects over $250k entering construction</span></div>
+  <div><b>$325M</b><span>published construction value</span></div>
+  <div><b>18</b><span>packages with no electrical contractor named</span></div>
+</div>
+<p style="color:#5c6672;font-size:14px">One real week: Chicago electrical, 6&ndash;20 December 2026, pulled live from the City of Chicago permit register, business licences, SAM.gov and USAspending. Every row carries the URL of the record it came from.</p>
+
+<h2>What the top of the brief looks like</h2>
+<div class="box">
+<table>
+<tr><th>Project</th><th>Package</th><th>Status</th><th>Call</th></tr>
+<tr><td>7-story, 80-unit residential, 220 W Chestnut St, Ward 27</td><td class="num">$3.5M</td><td>Awarded to Shamrock Electric</td><td>Encore Construction</td></tr>
+<tr><td>VIP-area tenant buildout, 34th floor, 705 W Chicago Ave, Ward 27</td><td class="num">$128k</td><td>Open &mdash; no electrical contractor named</td><td>Gilbane</td></tr>
+<tr><td>Interior renovation, levels 95&ndash;96, 875 N Michigan Ave, Ward 2</td><td class="num">$2.1M</td><td>Awarded to Live Wire Electrical Systems</td><td>Norcon</td></tr>
+<tr><td>5-story hospital, full building phase, 8000 S Lake Shore Dr, Ward 7</td><td class="num">$13.1M</td><td>Awarded to Connelly Electric</td><td>Power Construction</td></tr>
+</table>
+<p style="margin-top:14px;font-size:14px;color:#5c6672">Median package $55,000 &middot; mean $275,394 &middot; 11 over $250k &middot; 4 over $1M. All figures are public record.</p>
+</div>
+
+<h2>Download the real week</h2>
+<p>The whole brief, exactly as a subscriber would receive it, plus the full CSV behind it. Free, no account.</p>
+<p><a class="btn" href="opportunity-monitor-chicago-electrical-week-of-dec-20-2026.pdf">The brief (PDF)</a><a class="btn ghost" href="opportunity-monitor-chicago-electrical-week-of-dec-20-2026.csv">The full CSV</a></p>
+
+<h2>The finding that makes it worth $149</h2>
+<p>For electrical work in Chicago, the formal bid portals are nearly empty. Three open federal notices across Illinois, Indiana and Wisconsin, one closing inside fourteen days. Every municipal portal that matters &mdash; the city's iSupplier, the CTA, CPS, the CHA, Metra, the state's BidBuy, the Capital Development Board &mdash; sits behind a vendor account.</p>
+<p>The work is in the permit layer: 118 projects over $250k entered construction in the same fortnight. That is the product's whole argument, and it is the honest answer to &ldquo;what do I get that I could not get watching the portals?&rdquo;</p>
+<p>The moat is one field. Chicago's permit record names the general contractor <em>and</em> the electrical contractor on each permit. That is what turns a list of addresses into a call list: the brief can say either &ldquo;the package is still open&rdquo; or &ldquo;Shamrock already has it &mdash; call Encore for the next one.&rdquo; No bid portal publishes that.</p>
+
+<h2>Price</h2>
+<div class="box">
+<table>
+<tr><th>What</th><th class="num">Price</th></tr>
+<tr><td>One trade, one metro, weekly</td><td class="num">$149 / month</td></tr>
+<tr><td>One-off week</td><td class="num">$249</td></tr>
+<tr><td>Founder rate, first ten subscribers</td><td class="num">$99 / month</td></tr>
+<tr><td>Three metros</td><td class="num">$399 / month</td></tr>
+</table>
+<p style="margin-top:14px">For scale: at a 20% gross margin, one median $55,000 package is $11,000 of margin. One $250,000 package is $50,000.</p>
+</div>
+
+<div class="warn">
+<p><b>Status: built and running, not yet on sale.</b> The monitor is the one product here that needs a conversation &mdash; your trade, your metro, and where to send the brief. We do not have a mailbox yet, so we are not going to take money for it. The sample week above is free and complete. When the mailbox exists, this page will say so.</p>
+</div>
+
+<h2>Sources</h2>
+<p>Four in use, all open, no account and no key: Chicago building permits (Socrata <code>ydr8-5enu</code>), Chicago business licences (Socrata <code>r5kz-chrr</code>), SAM.gov contract opportunities, and USAspending awards. Ten sources were tested and dropped, with the reason recorded so nobody re-litigates it: BidBuy, the Bonfire portals for CTA, CPS, CHA, Metra and City Colleges, BidNet Direct, the Illinois Capital Development Board, Chicago iSupplier, the Chicago weekly bid PDF, the Illinois Higher Ed Bulletin, Chicago Legistar and Metra.</p>
+
+</main>
+<footer class="pr-foot"><div class="pr-in"><p class="pr-desc">Plain Record is an independent studio that reads public records and turns them into files a local business can use: free checkers for contractor permits, AI readability and email spoofing, and paid files from $19 to $599. No accounts, no tracking, nothing you paste leaves your browser. New since December 2026.</p><p class="pr-links"><a href="../">Home</a><a href="../lookup/">Permit lookup</a><a href="../ai/">AI readiness</a><a href="../email/">Email check</a><a href="../study/">Study</a><a href="../#ladder">Pricing</a><a href="https://permit-pulse.surge.sh/">Permit files</a><a href="https://aeo-pack.surge.sh/">$19 AI pack</a><a href="https://agency-audits.surge.sh/">Agency audits</a></p><p class="pr-fine">No client logos, testimonials or case studies appear on this site because there are none yet. Every number here comes from a public record we read, and every dataset names its own gaps.</p></div></footer>
+</body>
+</html>

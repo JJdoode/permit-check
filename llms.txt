@@ -1,27 +1,50 @@
-# Public records, made readable
-> Three free, no-signup checkers built from real public data: a contractor permit lookup covering
-> 35,266 contractors and 578,000 building permits in six US metros, an AI-search readiness score
-> for any web page, and an email-spoofing check for any domain. Nothing is uploaded; all three run
-> in the visitor's browser.
+# Plain Record — public records, made plain
+> Plain Record is an independent studio that reads public records and turns them into files a local
+> business can use: free checkers for contractor permits, AI readability and email spoofing, and paid
+> files from $19 to $599. No accounts, no tracking, nothing you paste leaves your browser. New since
+> December 2026.
 
 ## What this is
-- /lookup/ — search a contractor and see every building permit they have pulled, from the city
-  registers of Chicago, Austin, Dallas, Houston, Atlanta and Phoenix. One self-contained file, works offline.
+Plain Record reads three public records — city building permits, public DNS, and the public HTML of
+web pages — and sells the cleaned version. The free checkers are the reading. The paid files are the
+cleaning. The company is new and says so: there are no client logos, testimonials or case studies on
+this site because there are none yet.
+
+## Free checkers
+- /lookup/ — search 35,266 contractors and 578,000 building permits across Chicago, Austin, Dallas,
+  Houston, Atlanta and Phoenix, straight from the city registers. One self-contained file, works offline.
 - /ai/ — paste a page and get a score out of 100 on whether AI answer engines (ChatGPT, Perplexity,
   Claude, Gemini) can crawl it, read its business facts as JSON-LD, find answer-shaped content, and
-  agree on the business's identity.
-- /study/ — a measured study: 34 US law-firm websites scored with the same rubric. Median 63/100.
-  None publish llms.txt, none use FAQPage schema, and all 34 allow every AI crawler.
+  agree on the business's identity. Runs in the browser; nothing is uploaded.
 - /email/ — type a domain and see in ten seconds whether anyone can send email that appears to come
-  from it. Reads SPF (and its DNS lookup cost), DMARC (and its policy), DKIM on 36 common selectors,
-  DNSSEC, MTA-STS and TLS reporting from public DNS over DNS-over-HTTPS, in the browser. States plainly
-  whether the domain can be impersonated and what that costs a business. No port scanning, no probing.
-  Paid: a $99 records pack and a $299 migration pack generated from the buyer's real records.
-- /email/study/ — a measured study: 34 US law-firm domains scored on the same six email records.
-  74% can be impersonated today (no DMARC, or p=none). Median score 42/100. 0 of 34 sign their DNS
-  zone, 0 announce MTA-STS, 0 publish a TLS reporting address. Every domain and every record is listed.
-- /pay/ — the $399 AI-search readiness pack: schema.jsonld, llms.txt, five answer blocks and a 90-day
-  plan, generated from the buyer's own page after a USDC-on-Base payment is verified on chain.
+  from it. Reads SPF, DMARC, DKIM on 36 common selectors, DNSSEC, MTA-STS and TLS reporting from public
+  DNS over DNS-over-HTTPS, in the browser.
+
+## Studies
+- /study/ — 34 US law-firm websites scored with the same five-check rubric. Median 63/100. All 34 allow
+  every AI crawler; none publishes an llms.txt; none uses FAQPage schema; two use LocalBusiness schema.
+  Average 11.9/25 on structured data and 7.1/20 on answer-shaped content. Method, weights and the full
+  distribution are on the page.
+- /email/study/ — 34 US law-firm domains scored on the same six email records. 74% can be impersonated
+  today (no DMARC, or p=none). Median 42/100. 0 of 34 sign their DNS zone, 0 announce MTA-STS, 0 publish
+  a TLS reporting address. Every domain and every record is listed.
+
+## The offer ladder, in order
+1. Free check — $0. /lookup/, /ai/, /email/. For anyone with a suspicion and no budget yet.
+2. The AI pack — $19. https://aeo-pack.surge.sh/ — six files generated from your own page in the
+   browser: schema.jsonld, llms.txt, faq-block.html, plan-90d.md, report.html, prompts.md.
+3. Opportunity Monitor — $149/month. /monitor/ — a weekly brief for one trade in one metro: every
+   project entering construction, the package value, whether a contractor is named, and which general
+   contractor to call. Built and running; not yet on sale because it needs a conversation and there is
+   no mailbox yet. A real week is published free.
+4. Permit data file — $249 one metro, $399 two, $599 all six (Phoenix $149). https://permit-pulse.surge.sh/
+   — every residential permit a city issued in 90 days, joined to the county owner record, deduped to
+   one row per property. 20,467 properties across six metros.
+5. AI-readiness audit — $399. /pay/ — the same five checks run across the pages that matter, with the
+   fixes written from the buyer's real name, address and phone number, plus a 90-day plan.
+6. White-label audits — $149/site. https://agency-audits.surge.sh/ — the same audit under an agency's
+   logo, for agencies and consultants with ten or more client sites. Ten audits of real agency client
+   sites are already published, scoring 88 down to 48.
 
 ## The five checks and their weights
 - Crawler access in robots.txt, per AI agent: 25 points
@@ -30,6 +53,12 @@
 - Answer-shaped content (FAQPage, question headings, body length): 20
 - Identity (sameAs links, a single phone number, the city named near the top): 15
 
-## Data sources
+## Data sources and gaps
 City permit registers published as public record. Every dataset names its own gaps: the Austin extract
-carries no owner names, the Dallas extract no contractor or declared value.
+carries no owner names, the Dallas extract no contractor or declared value, the Houston extract no
+declared value, and Phoenix is thin (solar and battery permits only).
+
+## What is not here
+No client logos, testimonials or case studies, because there are none yet. No analytics, no cookies,
+no third-party scripts. Every number on this site comes from a public record that was read and can be
+shown.

@@ -49,7 +49,7 @@ section:first-of-type{border-top:0;margin-top:0}
 table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0 0}
 th,td{text-align:left;padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:650;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
-td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:18px}
 .big{display:flex;gap:24px;flex-wrap:wrap;margin:18px 0 6px}
 .big div{flex:1 1 140px}
 .big b{display:block;font-size:30px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
@@ -76,6 +76,28 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .faq summary{font-weight:650;cursor:pointer;font-size:15.5px}
 .faq p{margin:10px 0 0;font-size:14.5px;color:#39424d}
 code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:13.5px}
+
+.pr-bar{background:#12161c;color:#fff;font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.pr-bar .pr-in{max-width:var(--pr-max,820px);margin:0 auto;padding:9px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.pr-bar a{color:#c9d2db;text-decoration:none}
+.pr-bar a:hover{color:#fff}
+.pr-bar .pr-mark{font-weight:750;letter-spacing:-.01em;font-size:14px;color:#fff;display:inline-flex;align-items:center;gap:8px}
+.pr-bar .pr-mark i{width:9px;height:9px;border-radius:2px;background:#4d8dff;display:inline-block}
+.pr-bar .pr-sec{color:#8b97a5;font-size:12.5px;border-left:1px solid #39424d;padding-left:14px;margin-left:-4px}
+@media(max-width:560px){.pr-bar .pr-sec{display:none}}
+.pr-bar .pr-nav{margin-left:auto;display:flex;gap:15px;flex-wrap:wrap}
+.pr-bar .pr-nav a.pr-cta{color:#fff;font-weight:650}
+@media(max-width:720px){.pr-bar .pr-nav a.pr-hide{display:none}}
+.pr-foot{background:#fff;border-top:1px solid #e3e7ec;margin-top:60px;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#5c6672}
+.pr-foot .pr-in{max-width:var(--pr-max,820px);margin:0 auto;padding:30px 24px 44px}
+.pr-foot p{margin:0 0 12px}
+.pr-foot .pr-desc{font-size:13.5px;max-width:70ch}
+.pr-foot .pr-links{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:13.5px;margin:16px 0 0}
+.pr-foot .pr-links a{color:#0b5fff;text-decoration:none}
+.pr-foot .pr-links a:hover{text-decoration:underline}
+.pr-foot .pr-note{font-size:12.5px;color:#6b7683;margin-top:18px}
+.pr-foot .pr-fine{font-size:12.5px;color:#7a8492;border-top:1px solid #eef1f5;padding-top:14px;margin:16px 0 0}
+
 </style>
 <script type="application/ld+json">
 {
@@ -246,7 +268,7 @@ code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:13.5px}
           <p>A weekly brief for one trade in one metro: every project entering construction, what the package is worth, whether a contractor is already named, and which general contractor to call. One real week in Chicago electrical, 6&ndash;20 December 2026: 195 opportunities scored, 118 projects over $250k, $325M of published value, and 18 packages with no electrical contractor named.</p>
           <p><b>Who:</b> a trade contractor who wants work, not a website fix.</p>
           <p><b>Why this is next:</b> the free lookup shows one contractor's history after the fact. The monitor shows this week's work before it is awarded, with the phone number attached.</p>
-          <p class="go"><a href="https://permit-pulse.surge.sh/">Ask for a sample brief &rarr;</a></p>
+          <p class="go"><a href="monitor/">See a real week's brief &rarr;</a></p>
         </div>
       </li>
       <li>

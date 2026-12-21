@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Can someone send email as your domain? — free 10-second check</title>
+<title>Can someone send email as your domain? — free 10-second check — Plain Record</title>
 <meta name="description" content="Type your domain and find out in ten seconds whether anyone can send email that appears to come from you. Free, no signup, reads public DNS only. Shows the exact record that is missing and the fix.">
 <meta property="og:title" content="Can someone send email as your domain?">
 <meta property="og:description" content="A free ten-second check of your SPF, DMARC, DKIM, DNSSEC, MTA-STS and TLS reporting records. No signup, no scanning, public DNS only.">
@@ -138,8 +138,30 @@ footer{border-top:1px solid var(--line);margin:44px 0 0;padding:22px 0 46px;colo
 @keyframes sp{to{transform:rotate(360deg)}}
 [hidden]{display:none!important}
 </style>
-</head>
-<body>
+<style>:root{--pr-max:820px}
+
+.pr-bar{background:#12161c;color:#fff;font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.pr-bar .pr-in{max-width:var(--pr-max,820px);margin:0 auto;padding:9px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.pr-bar a{color:#c9d2db;text-decoration:none}
+.pr-bar a:hover{color:#fff}
+.pr-bar .pr-mark{font-weight:750;letter-spacing:-.01em;font-size:14px;color:#fff;display:inline-flex;align-items:center;gap:8px}
+.pr-bar .pr-mark i{width:9px;height:9px;border-radius:2px;background:#4d8dff;display:inline-block}
+.pr-bar .pr-sec{color:#8b97a5;font-size:12.5px;border-left:1px solid #39424d;padding-left:14px;margin-left:-4px}
+@media(max-width:560px){.pr-bar .pr-sec{display:none}}
+.pr-bar .pr-nav{margin-left:auto;display:flex;gap:15px;flex-wrap:wrap}
+.pr-bar .pr-nav a.pr-cta{color:#fff;font-weight:650}
+@media(max-width:720px){.pr-bar .pr-nav a.pr-hide{display:none}}
+.pr-foot{background:#fff;border-top:1px solid #e3e7ec;margin-top:60px;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#5c6672}
+.pr-foot .pr-in{max-width:var(--pr-max,820px);margin:0 auto;padding:30px 24px 44px}
+.pr-foot p{margin:0 0 12px}
+.pr-foot .pr-desc{font-size:13.5px;max-width:70ch}
+.pr-foot .pr-links{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:13.5px;margin:16px 0 0}
+.pr-foot .pr-links a{color:#0b5fff;text-decoration:none}
+.pr-foot .pr-links a:hover{text-decoration:underline}
+.pr-foot .pr-note{font-size:12.5px;color:#6b7683;margin-top:18px}
+.pr-foot .pr-fine{font-size:12.5px;color:#7a8492;border-top:1px solid #eef1f5;padding-top:14px;margin:16px 0 0}
+</style></head>
+<body><div class="pr-bar"><div class="pr-in"><a class="pr-mark" href="../"><i></i>Plain Record</a><span class="pr-sec">Email check</span><nav class="pr-nav"><a href="../">All tools</a><a class="pr-hide" href="../lookup/">Permit lookup</a><a class="pr-hide" href="../ai/">AI readiness</a><a class="pr-hide" href="../email/">Email check</a><a class="pr-hide" href="../study/">Study</a><a class="pr-cta" href="../#ladder">Pricing</a></nav></div></div>
 
 <header><div class="wrap">
   <a class="brand" href="/">SpoofCheck</a>
@@ -1849,5 +1871,5 @@ if (qd) {
 
 })();
 </script>
-</body>
+<footer class="pr-foot"><div class="pr-in"><p class="pr-desc">Plain Record is an independent studio that reads public records and turns them into files a local business can use: free checkers for contractor permits, AI readability and email spoofing, and paid files from $19 to $599. No accounts, no tracking, nothing you paste leaves your browser. New since December 2026.</p><p class="pr-links"><a href="../">Home</a><a href="../lookup/">Permit lookup</a><a href="../ai/">AI readiness</a><a href="../email/">Email check</a><a href="../study/">Study</a><a href="../#ladder">Pricing</a><a href="https://permit-pulse.surge.sh/">Permit files</a><a href="https://aeo-pack.surge.sh/">$19 AI pack</a><a href="https://agency-audits.surge.sh/">Agency audits</a></p><p class="pr-note">Reads public DNS over DNS-over-HTTPS. No port scanning, no probing, nothing stored.</p><p class="pr-fine">No client logos, testimonials or case studies appear on this site because there are none yet. Every number here comes from a public record we read, and every dataset names its own gaps.</p></div></footer></body>
 </html>
