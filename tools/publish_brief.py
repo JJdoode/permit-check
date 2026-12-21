@@ -337,8 +337,9 @@ def render_week(brief: dict, d: dict, metro_key: str, vertical_key: str,
         parts.append(
             '<div class="warn"><p><b>A thin week, and the page says so.</b> '
             f"Only {s['total']} records cleared the bar in this window — "
-            f"{s['pipeline']} permits over $250,000, {s['bids']} federal notices and "
-            f"{s['preopening']} new business licences. We publish the week as it came back rather "
+            f"{s['pipeline']} permits over $250,000, {s['bids']} federal "
+            f"notice{'s' if s['bids'] != 1 else ''} and {s['preopening']} new business "
+            f"licence{'s' if s['preopening'] != 1 else ''}. We publish the week as it came back rather "
             "than padding it. Nothing below is estimated except the package values, which are "
             "labelled as estimates.</p></div>"
         )
