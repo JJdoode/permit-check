@@ -1,0 +1,1816 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can someone send email as your domain? — free 10-second check</title>
+<meta name="description" content="Type your domain and find out in ten seconds whether anyone can send email that appears to come from you. Free, no signup, reads public DNS only. Shows the exact record that is missing and the fix.">
+<meta property="og:title" content="Can someone send email as your domain?">
+<meta property="og:description" content="A free ten-second check of your SPF, DMARC, DKIM, DNSSEC, MTA-STS and TLS reporting records. No signup, no scanning, public DNS only.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jjdoode.github.io/permit-check/email/">
+<link rel="canonical" href="https://jjdoode.github.io/permit-check/email/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312171d'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9z' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Cpath d='M12 16.5l3 3 5.5-6' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{
+  --ink:#12171d; --muted:#5f6b78; --line:#e3e8ed; --bg:#ffffff; --soft:#f6f8fa;
+  --critical:#b3261e; --high:#c2410c; --medium:#a16207; --low:#0a7a3f;
+  --btn:#12171d;
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:0 22px}
+a{color:inherit}
+code,.mono{font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-word}
+
+header{border-bottom:1px solid var(--line);padding:14px 0}
+header .wrap{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:-.02em;font-size:17px;text-decoration:none}
+.tag{color:var(--muted);font-size:13px}
+
+.hero{padding:52px 0 34px}
+h1{font-size:clamp(30px,5.4vw,46px);line-height:1.1;letter-spacing:-.028em;margin:0 0 16px;font-weight:760}
+.sub{font-size:18px;color:#39424d;margin:0 0 26px;max-width:640px}
+form{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+input[type=text]{flex:1 1 300px;min-width:0;padding:15px 16px;font-size:17px;border:1.5px solid #c9d2db;
+  border-radius:9px;background:#fff;color:var(--ink);outline:none}
+input[type=text]:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(18,23,29,.08)}
+button{font:inherit;font-weight:640;cursor:pointer;border:0;border-radius:9px;padding:15px 24px;
+  background:var(--btn);color:#fff;font-size:16px;transition:opacity .15s}
+button:hover{opacity:.88}
+button:disabled{opacity:.45;cursor:default}
+button.ghost{background:#fff;color:var(--ink);border:1.5px solid #c9d2db}
+.hint{color:var(--muted);font-size:13.5px;margin:0}
+
+.verdict{border-radius:12px;padding:24px 26px;margin:0 0 20px;border:1px solid}
+.verdict .label{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin:0 0 10px}
+.verdict h2{font-size:clamp(21px,3.4vw,28px);line-height:1.22;letter-spacing:-.02em;margin:0 0 12px;font-weight:720}
+.verdict p{margin:0;font-size:16.5px;line-height:1.6}
+.v-critical{background:#fdf4f3;border-color:#f0c9c5}
+.v-critical .label{color:var(--critical)}
+.v-high{background:#fdf6f1;border-color:#f2d6c2}
+.v-high .label{color:var(--high)}
+.v-medium{background:#fdfaef;border-color:#eee0b8}
+.v-medium .label{color:var(--medium)}
+.v-low{background:#f2faf5;border-color:#c2e5d0}
+.v-low .label{color:var(--low)}
+
+.cost{background:var(--soft);border-radius:11px;padding:20px 24px;margin:0 0 20px}
+.cost h3{margin:0 0 10px;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.cost ul{margin:0;padding-left:20px}
+.cost li{margin:0 0 8px}
+.cost li:last-child{margin:0}
+
+.caveat{border-left:3px solid #d9a406;background:#fffdf5;padding:12px 16px;margin:0 0 10px;font-size:14.5px;border-radius:0 8px 8px 0}
+
+.scorebar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:16px 0 6px;border-top:1px solid var(--line);margin-top:8px}
+.scorebar .num{font-size:34px;font-weight:740;letter-spacing:-.03em;line-height:1}
+.scorebar .num small{font-size:15px;color:var(--muted);font-weight:500;letter-spacing:0}
+.scorebar .meta{color:var(--muted);font-size:13.5px;line-height:1.5}
+
+h2.sect{font-size:22px;letter-spacing:-.02em;margin:44px 0 6px;font-weight:720}
+p.sectsub{color:var(--muted);margin:0 0 20px;font-size:15px}
+
+.check{border:1px solid var(--line);border-radius:11px;padding:18px 20px;margin:0 0 12px;background:#fff}
+.check .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 12px;flex-wrap:wrap}
+.check .name{font-weight:680;font-size:16.5px}
+.pill{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.p-pass{background:#e6f6ec;color:var(--low)}
+.p-warn{background:#fdf3d8;color:var(--medium)}
+.p-fail{background:#fbe9e7;color:var(--critical)}
+.pts{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;margin-left:auto}
+.row{display:grid;grid-template-columns:132px 1fr;gap:4px 14px;font-size:14.5px;margin:0 0 8px}
+.row:last-child{margin:0}
+.row .k{color:var(--muted);font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;font-weight:650;padding-top:2px}
+.row .v{min-width:0}
+.row .v code{background:var(--soft);padding:2px 6px;border-radius:4px;display:inline-block}
+
+details{margin:18px 0 0;border:1px solid var(--line);border-radius:11px;padding:0 20px;background:var(--soft)}
+details summary{cursor:pointer;padding:15px 0;font-weight:640;font-size:14.5px}
+details .body{padding:0 0 18px;font-size:13.5px}
+details .body div{margin:0 0 6px}
+details .body .lbl{color:var(--muted);display:inline-block;min-width:190px}
+
+.offer{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 8px}
+@media(max-width:680px){.offer{grid-template-columns:1fr}}
+.tier{border:1.5px solid var(--line);border-radius:13px;padding:24px;display:flex;flex-direction:column}
+.tier.primary{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.tier h3{margin:0 0 4px;font-size:17px;letter-spacing:-.01em}
+.tier .price{font-size:32px;font-weight:750;letter-spacing:-.03em;margin:6px 0 2px}
+.tier .price span{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0}
+.tier ul{margin:14px 0 18px;padding-left:19px;font-size:14.5px;flex:1}
+.tier li{margin:0 0 7px}
+.tier .note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.tier button{width:100%}
+
+.paybox{border:1px solid var(--line);border-radius:13px;padding:24px;margin:22px 0 0;background:var(--soft)}
+.paybox h3{margin:0 0 4px;font-size:17px}
+.paybox .amt{font-size:26px;font-weight:740;letter-spacing:-.02em;margin:8px 0 14px}
+.paygrid{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+.paygrid .qr{width:150px;height:150px;border-radius:8px;background:#fff;padding:6px;border:1px solid var(--line)}
+.paygrid .detail{flex:1 1 260px;min-width:0;font-size:14px}
+.paygrid .detail div{margin:0 0 8px}
+.paygrid .detail .lbl{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em;font-weight:650;display:block}
+input[type=text].hash{width:100%;font:13px ui-monospace,Menlo,monospace;padding:11px 12px;border:1.5px solid #c9d2db;border-radius:8px;margin:6px 0 10px}
+.status{font-size:14px;margin:10px 0 0;min-height:20px}
+.status.err{color:var(--critical)}
+.status.ok{color:var(--low);font-weight:600}
+
+.files{display:grid;gap:10px;margin:18px 0 0}
+.file{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line);
+  border-radius:10px;padding:13px 16px;background:#fff;flex-wrap:wrap}
+.file .nm{font-weight:640;font-size:14.5px}
+.file .ds{color:var(--muted);font-size:12.5px}
+.file a{font-size:13.5px;font-weight:640;text-decoration:none;border-bottom:1.5px solid var(--ink);padding-bottom:1px}
+
+.method{border-top:1px solid var(--line);margin:52px 0 0;padding:30px 0 0}
+.method h2{font-size:18px;margin:0 0 12px;letter-spacing:-.01em}
+.method p,.method li{font-size:14.5px;color:#39424d}
+.method ul{padding-left:20px;margin:0 0 16px}
+.method li{margin:0 0 7px}
+.method .legal{background:var(--soft);border-radius:10px;padding:18px 20px;font-size:14px;margin:18px 0 0}
+footer{border-top:1px solid var(--line);margin:44px 0 0;padding:22px 0 46px;color:var(--muted);font-size:13px}
+.spin{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;
+  border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="brand" href="/">SpoofCheck</a>
+  <span class="tag">Free · no signup · reads public DNS only</span>
+</div></header>
+
+<main class="wrap">
+
+<section class="hero">
+  <h1>Can someone send email as your domain?</h1>
+  <p class="sub">Type your domain. In about ten seconds you will know whether anyone can send email that appears to come from you — and exactly which DNS record is missing.</p>
+  <form id="checkForm" autocomplete="off">
+    <input type="text" id="domainInput" placeholder="yourbusiness.com" aria-label="Your domain" spellcheck="false" autocapitalize="none">
+    <button type="submit" id="checkBtn">Check my domain</button>
+  </form>
+  <p class="hint">We read the public DNS records anyone can read. Nothing is scanned, nothing is probed, nothing is stored.</p>
+</section>
+
+<section id="result" hidden>
+  <div id="verdict" class="verdict"></div>
+  <div id="costBlock"></div>
+  <div id="caveats"></div>
+  <div class="scorebar">
+    <div class="num"><span id="scoreNum">0</span><small>/100</small></div>
+    <div class="meta" id="scoreMeta"></div>
+  </div>
+
+  <h2 class="sect">What we found, record by record</h2>
+  <p class="sectsub">Every check shows what is published right now, what good looks like, why it matters, and the fix.</p>
+  <div id="checks"></div>
+
+  <details>
+    <summary>The raw records we read</summary>
+    <div class="body" id="raw"></div>
+  </details>
+</section>
+
+<section id="nothingToFix" hidden>
+  <h2 class="sect">Nothing to sell you</h2>
+  <p class="sectsub">Every record this check looks at is already correct on this domain. There is no pack to buy, because there is nothing to fix. Keep the <code>rua</code> address on your DMARC record monitored — that is the one thing that needs a person.</p>
+</section>
+
+<section id="offer" hidden>
+  <h2 class="sect">The fix, written out for your domain</h2>
+  <p class="sectsub" id="offerSub"></p>
+  <div class="offer">
+    <div class="tier primary">
+      <h3>Records pack</h3>
+      <div class="price">$99 <span>one payment</span></div>
+      <ul>
+        <li>The exact DNS records to paste, built from your real records — not a template</li>
+        <li>Which record can break your mail, and which cannot</li>
+        <li>The staged order: p=none → quarantine → reject, with dates</li>
+        <li>Your re-check link</li>
+      </ul>
+      <button data-tier="records">Get the records — $99</button>
+      <p class="note">For an owner who has someone to paste records.</p>
+    </div>
+    <div class="tier">
+      <h3>Migration pack</h3>
+      <div class="price">$299 <span>one payment</span></div>
+      <ul>
+        <li>Everything in the Records pack</li>
+        <li>Click-by-click steps for your DNS host and your mail provider</li>
+        <li>The 14-day calendar with the exact dates</li>
+        <li>What to look for in the DMARC reports, week by week</li>
+        <li>The one-line rollback if mail breaks</li>
+        <li>A printable report to hand to your IT person</li>
+      </ul>
+      <button class="ghost" data-tier="full">Get the migration — $299</button>
+      <p class="note">For an owner who wants the whole thing written out.</p>
+    </div>
+  </div>
+  <p class="hint" style="margin-top:14px">Both packs are generated in your browser from your domain's real records. No human writes them, and we say so plainly. What you pay for is the work of turning a failing check into a correct set of records and a schedule that does not break your mail.</p>
+</section>
+
+<section id="pay" hidden>
+  <div class="paybox">
+    <h3 id="payTitle">Pay</h3>
+    <div class="amt" id="payAmt"></div>
+    <div class="paygrid">
+      <img class="qr" id="qr" alt="USDC payment QR code" width="150" height="150">
+      <div class="detail">
+        <div><span class="lbl">Send to</span><code id="payAddr"></code></div>
+        <div><span class="lbl">Network</span>Base only (chain id 8453). USDC contract <code>0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code></div>
+        <div><span class="lbl">Then paste the transaction hash</span>
+          <input type="text" class="hash" id="txHash" placeholder="0x…" spellcheck="false" autocapitalize="none">
+          <button id="verifyBtn">Unlock my pack</button>
+        </div>
+        <p class="status" id="payStatus"></p>
+      </div>
+    </div>
+    <div id="cardBlock" hidden style="margin-top:20px;border-top:1px solid var(--line);padding-top:18px">
+      <h3 style="font-size:15px;margin:0 0 6px">Pay by card</h3>
+      <p style="font-size:14px;margin:0 0 10px">Buy on Gumroad, then paste the license key from your receipt.</p>
+      <p style="margin:0 0 10px"><a id="cardLink" href="#" target="_blank" rel="noopener" style="font-weight:640">Open the card checkout →</a> <span id="cardPrice" style="color:var(--muted);font-size:13px"></span></p>
+      <input type="text" class="hash" id="licenseKey" placeholder="License key from your Gumroad receipt" spellcheck="false" autocapitalize="none">
+      <button class="ghost" id="licenseBtn">Unlock with license key</button>
+      <p class="status" id="cardStatus"></p>
+    </div>
+    <p class="hint" id="railNote" style="margin-top:16px"></p>
+  </div>
+</section>
+
+<section id="pack" hidden>
+  <h2 class="sect">Your pack</h2>
+  <p class="sectsub" id="packSub"></p>
+  <div class="files" id="files"></div>
+  <p class="hint" style="margin-top:16px">Every value in these files was read from your domain's public DNS a moment ago. Nothing is a placeholder except where a file says so.</p>
+</section>
+
+<section class="method">
+  <h2>How this works, and what it does not do</h2>
+  <p>This page asks two public DNS resolvers — Cloudflare's and Google's — for the records your domain publishes, over DNS-over-HTTPS. Everything runs in your browser. There is no server behind this page, no account, no cookie, and no analytics.</p>
+  <ul>
+    <li><b>What we check:</b> SPF (and how many DNS lookups it costs), DMARC (and at what policy), DKIM on 36 common selectors, DNSSEC, MTA-STS and TLS reporting, plus your MX and nameservers.</li>
+    <li><b>DKIM has a limit.</b> A provider that signs with a custom selector will not be found by a list of common ones. If we report no key, that means no key on those 36 selectors — not proof that your mail is unsigned.</li>
+    <li><b>MTA-STS has a limit.</b> We can read the TXT record that announces a policy. We cannot read the policy file itself, because it is served from another host and browsers block that read. So we report that the policy is announced, not what it says.</li>
+    <li><b>We cannot tell you whether you have been spoofed.</b> That information lives in mail logs and DMARC reports, not in public DNS. No public check can see it, including this one.</li>
+  </ul>
+  <div class="legal">
+    <b>What we do, and do not do.</b> We look up public DNS records for the domain you type. That is the same lookup any mail server performs when it receives a message from you. We do not scan ports, probe servers, send test email, attempt logins, or test any system belonging to anyone. We make no claim about a vulnerability we have not observed in a public record. Every finding on this page is a record we read and can show you.
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  SpoofCheck · a free check of the records that decide whether your domain can be impersonated. No account, no tracking, no server.
+</div></footer>
+
+<script>
+/* SpoofCheck engine — public DNS only, no server, no probing.
+   Works in the browser and in Node (for the test harness). */
+(function (root) {
+"use strict";
+
+var CF = "https://cloudflare-dns.com/dns-query";
+var GOOGLE = "https://dns.google/resolve";
+var TYPE = {A: 1, NS: 2, CNAME: 5, SOA: 6, MX: 15, TXT: 16, AAAA: 28, DS: 43, DNSKEY: 48, CAA: 257};
+
+/* Selectors worth trying. A provider that uses a custom selector will not be found
+   by this list, and the page says so rather than claiming there is no DKIM. */
+var DKIM_SELECTORS = [
+  "google", "selector1", "selector2", "default", "k1", "s1", "s2", "mail", "dkim",
+  "smtp", "mandrill", "amazonses", "everlytics", "cm", "sendgrid", "mta", "dk1",
+  "dk2", "sig1", "mailchimp", "k2", "zoho", "zmail", "klaviyo", "hubspot", "resend",
+  "postmark", "sparkpost", "pm", "pro", "mx", "dk", "key1", "key2", "s1024", "s2048"
+];
+
+var MULTI_TLD = {};
+("co.uk org.uk ac.uk gov.uk me.uk net.uk ltd.uk plc.uk co.nz org.nz net.nz co.au com.au net.au org.au " +
+ "co.za org.za com.br com.mx com.ar co.jp or.jp ne.jp co.in net.in org.in com.sg com.hk com.tw co.kr " +
+ "com.tr com.cn com.es com.it co.il com.pl com.ua co.id com.my com.ph com.vn co.th com.pk com.eg com.sa " +
+ "com.ng co.ke com.co com.pe com.ve com.uy com.ec com.py com.bo com.gt com.cr com.pa com.do com.pr")
+  .split(" ").forEach(function (t) { MULTI_TLD[t] = true; });
+
+var cache = {};
+var stats = {queries: 0, failures: 0, sources: {}};
+
+function resetStats() { stats = {queries: 0, failures: 0, sources: {}}; }
+
+function unquote(data) {
+  var parts = String(data).match(/"((?:[^"\\]|\\.)*)"/g);
+  if (!parts) return String(data);
+  return parts.map(function (p) {
+    return p.slice(1, -1).replace(/\\(.)/g, "$1");
+  }).join("");
+}
+
+function dohOnce(base, name, type) {
+  var url = base === CF
+    ? CF + "?name=" + encodeURIComponent(name) + "&type=" + type
+    : GOOGLE + "?name=" + encodeURIComponent(name) + "&type=" + type;
+  return fetch(url, {headers: {accept: "application/dns-json"}}).then(function (r) {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  });
+}
+
+function resolve(name, type) {
+  var key = name.toLowerCase() + "|" + type;
+  if (cache[key]) return cache[key];
+  var p = (function () {
+    var bases = [CF, GOOGLE];
+    function attempt(i) {
+      if (i >= bases.length) {
+        stats.failures++;
+        return Promise.reject(new Error("DNS lookup failed for " + name));
+      }
+      return dohOnce(bases[i], name, type).then(function (j) {
+        stats.queries++;
+        var src = bases[i] === CF ? "cloudflare" : "google";
+        stats.sources[src] = (stats.sources[src] || 0) + 1;
+        return {
+          status: j.Status,
+          ad: !!j.AD,
+          answers: (j.Answer || []).map(function (a) {
+            return {name: a.name, type: a.type, ttl: a.TTL, data: a.data};
+          }),
+          source: src
+        };
+      }).catch(function () { return attempt(i + 1); });
+    }
+    return attempt(0);
+  })();
+  cache[key] = p;
+  return p;
+}
+
+function txt(name) {
+  return resolve(name, TYPE.TXT).then(function (r) {
+    return r.answers.filter(function (a) { return a.type === TYPE.TXT; })
+      .map(function (a) { return unquote(a.data); });
+  });
+}
+
+function mx(name) {
+  return resolve(name, TYPE.MX).then(function (r) {
+    return r.answers.filter(function (a) { return a.type === TYPE.MX; }).map(function (a) {
+      var bits = String(a.data).split(/\s+/);
+      return {pref: parseInt(bits[0], 10), host: (bits[1] || "").replace(/\.$/, "")};
+    }).sort(function (x, y) { return x.pref - y.pref; });
+  });
+}
+
+function ns(name) {
+  return resolve(name, TYPE.NS).then(function (r) {
+    return r.answers.filter(function (a) { return a.type === TYPE.NS; })
+      .map(function (a) { return String(a.data).replace(/\.$/, ""); });
+  });
+}
+
+function orgDomain(d) {
+  var labels = d.split(".");
+  if (labels.length <= 2) return d;
+  var last2 = labels.slice(-2).join(".");
+  if (MULTI_TLD[last2]) return labels.slice(-3).join(".");
+  return last2;
+}
+
+/* ---------------------------------------------------------------- SPF */
+
+var SPF_LOOKUP_MECHS = /^(include|a|mx|ptr|exists)(:|$)/;
+
+function parseSpf(record) {
+  var terms = String(record).trim().split(/\s+/).slice(1);
+  var out = {terms: terms, all: null, includes: [], redirect: null, lookups: 0, invalid: []};
+  terms.forEach(function (raw) {
+    var t = raw;
+    if (!t) return;
+    if (/^redirect=/i.test(t)) { out.redirect = t.slice(9); return; }
+    if (/^exp=/i.test(t)) return;
+    if (/^[+\-~?]?all$/i.test(t)) {
+      out.all = /^[+\-~?]/.test(t) ? t.charAt(0) : "+";
+      return;
+    }
+    var q = t.replace(/^[+\-~?]/, "");
+    if (/^include:/i.test(q)) { out.includes.push(q.slice(8)); return; }
+    if (/^(a|mx|ptr|exists)(:|\/|$)/i.test(q)) return;
+    if (/^(ip4|ip6):/i.test(q)) return;
+    out.invalid.push(t);
+  });
+  return out;
+}
+
+function countSpfLookups(domain, spfRecord, depth, seen, acc) {
+  depth = depth || 0;
+  seen = seen || {};
+  acc = acc || {lookups: 0, chain: [], voidLookups: 0};
+  if (depth > 8) return Promise.resolve(acc);
+  var parsed = parseSpf(spfRecord);
+  var targets = [];
+  parsed.terms.forEach(function (raw) {
+    var q = raw.replace(/^[+\-~?]/, "");
+    if (/^include:/i.test(q)) { acc.lookups++; targets.push(q.slice(8)); }
+    else if (/^(a|mx|ptr|exists)(:|\/|$)/i.test(q)) acc.lookups++;
+  });
+  if (parsed.redirect) { acc.lookups++; targets.push(parsed.redirect); }
+  acc.chain.push({domain: domain, lookups: acc.lookups, record: spfRecord});
+  var next = targets.filter(function (t) { return !seen[t.toLowerCase()]; });
+  if (!next.length) return Promise.resolve(acc);
+  return Promise.all(next.map(function (t) {
+    seen[t.toLowerCase()] = true;
+    return txt(t).then(function (recs) {
+      var spf = recs.filter(function (r) { return /^v=spf1/i.test(r.trim()); });
+      if (!spf.length) { acc.voidLookups++; return; }
+      return countSpfLookups(t, spf[0], depth + 1, seen, acc);
+    }).catch(function () { acc.voidLookups++; });
+  })).then(function () { return acc; });
+}
+
+/* ---------------------------------------------------------------- providers */
+
+var MAIL_PROVIDERS = [
+  [/\.google\.com$|^google\.com$|googlemail/i, "Google Workspace"],
+  [/\.outlook\.com$|^outlook\.com$|protection\.outlook/i, "Microsoft 365"],
+  [/ppe-hosted\.com/i, "Proofpoint Essentials"],
+  [/mimecast/i, "Mimecast"],
+  [/barracudanetworks/i, "Barracuda"],
+  [/messagelabs|symanteccloud/i, "Symantec Email Security"],
+  [/zoho/i, "Zoho Mail"],
+  [/yahoodns|yahoo\.com/i, "Yahoo Mail"],
+  [/secureserver\.net/i, "GoDaddy Email"],
+  [/improvmx/i, "ImprovMX"],
+  [/forwardemail/i, "Forward Email"],
+  [/mailgun|mailgun\.org/i, "Mailgun"],
+  [/pphosted/i, "Proofpoint"],
+  [/hornetsecurity|spamexperts/i, "Hornetsecurity"],
+  [/amazonaws|amazonses/i, "Amazon SES"],
+  [/yandex/i, "Yandex Mail"],
+  [/qq\.com|tencent/i, "Tencent Exmail"],
+  [/netvigator|1and1|ionos|kundenserver/i, "IONOS Mail"],
+  [/registrar-servers/i, "Namecheap Private Email"],
+  [/hostinger/i, "Hostinger Email"],
+  [/titan\.email/i, "Titan Email"],
+  [/fastmail/i, "Fastmail"],
+  [/protonmail|proton\.me/i, "Proton Mail"],
+  [/mail\.ru|mailru/i, "Mail.ru"]
+];
+
+var DNS_HOSTS = [
+  [/\.ns\.cloudflare\.com$/i, "Cloudflare"],
+  [/\.awsdns-/i, "Amazon Route 53"],
+  [/\.domaincontrol\.com$/i, "GoDaddy"],
+  [/\.registrar-servers\.com$/i, "Namecheap"],
+  [/\.nsone\.net$/i, "NS1"],
+  [/\.dnsimple\.com$/i, "DNSimple"],
+  [/\.azure-dns\.(com|info|net|org)$/i, "Azure DNS"],
+  [/\.googledomains\.com$|\.google\.com$/i, "Google Cloud DNS"],
+  [/\.hover\.com$/i, "Hover"],
+  [/\.digitalocean\.com$/i, "DigitalOcean"],
+  [/\.linode\.com$/i, "Linode"],
+  [/\.vultr\.com$/i, "Vultr"],
+  [/\.dnsmadeeasy\.com$/i, "DNS Made Easy"],
+  [/\.ultradns\.(net|com|org)$/i, "UltraDNS"],
+  [/\.worldnic\.com$/i, "Network Solutions"],
+  [/\.bluehost\.com$|\.hostmonster\.com$/i, "Bluehost"],
+  [/\.siteground\.net$/i, "SiteGround"],
+  [/\.wpengine\.com$/i, "WP Engine"],
+  [/\.squarespace\.com$/i, "Squarespace"],
+  [/\.wixdns\.net$/i, "Wix"],
+  [/\.shopify\.com$|\.shopify\.ca$/i, "Shopify"],
+  [/\.dnsowl\.com$/i, "NameSilo"],
+  [/\.porkbun\.com$/i, "Porkbun"],
+  [/\.dyn\.com$/i, "Dyn"],
+  [/\.ns\.hetzner/i, "Hetzner"],
+  [/\.gandi\.net$/i, "Gandi"],
+  [/\.ovh\.net$/i, "OVH"],
+  [/\.one\.com$/i, "IONOS"],
+  [/\.dns\.parkingcrew|parkingcrew/i, "Parking crew"],
+  [/hostway/i, "Hostway"],
+  [/namecheaphosting/i, "Namecheap"],
+  [/jellyfish\.systems/i, "Jellyfish Hosting"],
+  [/hostgator/i, "HostGator"],
+  [/liquidweb/i, "Liquid Web"],
+  [/kinsta/i, "Kinsta"],
+  [/cloudflare\.com$/i, "Cloudflare"]
+];
+
+function matchProvider(list, values) {
+  for (var i = 0; i < values.length; i++) {
+    for (var j = 0; j < list.length; j++) {
+      if (list[j][0].test(values[i])) return list[j][1];
+    }
+  }
+  return null;
+}
+
+/* ---------------------------------------------------------------- checks */
+
+function checkDmarc(domain, recs, status) {
+  var dmarcRecs = recs.filter(function (r) { return /^v=DMARC1\s*;/i.test(r.trim()); });
+  var out = {id: "dmarc", title: "DMARC policy", weight: 40, present: false, policy: null,
+             pct: 100, sp: null, rua: [], record: null, multiple: dmarcRecs.length > 1,
+             status: status, earned: 0, level: "fail"};
+
+  if (!dmarcRecs.length) {
+    out.found = status === 3
+      ? "No record at _dmarc." + domain + " — the name does not exist."
+      : "No DMARC record at _dmarc." + domain + ".";
+    out.good = "A TXT record at _dmarc." + domain + " starting v=DMARC1 with p=reject.";
+    out.why = "DMARC is the only instruction that tells Gmail, Outlook and every other mailbox what to do when a message claims to be from your domain but was not sent by your mail provider. Without it they have nothing to check against, so a forged message is delivered like any other.";
+    out.fix = "Publish a TXT record at _dmarc." + domain + " with v=DMARC1; p=none; rua=mailto:… first, watch the reports for two weeks, then move to quarantine and reject.";
+    return Promise.resolve(out);
+  }
+
+  out.present = true;
+  out.record = dmarcRecs[0];
+  var tags = {};
+  dmarcRecs[0].split(";").forEach(function (part) {
+    var m = part.match(/^\s*([a-zA-Z]+)\s*=\s*(.*?)\s*$/);
+    if (m) tags[m[1].toLowerCase()] = m[2];
+  });
+  out.policy = (tags.p || "").toLowerCase() || null;
+  out.sp = tags.sp ? tags.sp.toLowerCase() : null;
+  out.pct = tags.pct ? parseInt(tags.pct, 10) : 100;
+  if (isNaN(out.pct)) out.pct = 100;
+  out.rua = (tags.rua || "").split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+  out.adkim = tags.adkim || "r";
+  out.aspf = tags.aspf || "r";
+
+  if (out.multiple) {
+    out.earned = 0; out.level = "fail";
+    out.found = dmarcRecs.length + " DMARC records at _dmarc." + domain + ". Receivers treat more than one as a permanent error and apply no policy at all.";
+    out.good = "Exactly one DMARC record.";
+    out.why = "Two DMARC records is worse than none: the receiver cannot choose, so it discards both and your domain is unprotected while looking protected.";
+    out.fix = "Delete every DMARC record except one.";
+    return Promise.resolve(out);
+  }
+
+  if (out.policy === "reject") { out.earned = 40; out.level = "pass"; }
+  else if (out.policy === "quarantine") { out.earned = 26; out.level = "warn"; }
+  else if (out.policy === "none") { out.earned = 10; out.level = "fail"; }
+  else { out.earned = 4; out.level = "fail"; }
+
+  if (out.pct < 100 && out.earned > 0) {
+    out.earned = Math.round(out.earned * (0.4 + 0.6 * out.pct / 100));
+    if (out.level === "pass") out.level = "warn";
+  }
+  if (out.sp && out.policy && rank(out.sp) < rank(out.policy)) {
+    out.earned = Math.max(0, out.earned - 6);
+    if (out.level === "pass") out.level = "warn";
+  }
+
+  out.found = "v=DMARC1; p=" + out.policy + (out.pct < 100 ? "; pct=" + out.pct : "") +
+    (out.sp ? "; sp=" + out.sp : "") + (out.rua.length ? "; rua=" + out.rua.join(",") : "");
+  out.good = "v=DMARC1; p=reject; rua=mailto:dmarc@yourdomain (pct=100, sp=reject)";
+  out.why = "p=reject is the setting that actually stops forgery. p=quarantine asks receivers to filter it. p=none asks them to do nothing — it only sends you reports.";
+  out.fix = out.policy === "reject"
+    ? "Nothing to change. Keep the rua address monitored so you notice if your own mail starts failing."
+    : "Move p to quarantine, watch the reports for a week, then move to reject. Keep rua so you see what is still failing.";
+  return Promise.resolve(out);
+}
+
+function rank(p) { return p === "reject" ? 3 : p === "quarantine" ? 2 : p === "none" ? 1 : 0; }
+
+function checkSpf(domain, recs, status) {
+  var spfRecs = recs.filter(function (r) { return /^v=spf1(\s|$)/i.test(r.trim()); });
+  var out = {id: "spf", title: "SPF record", weight: 25, present: false, record: null,
+             all: null, lookups: 0, multiple: spfRecs.length > 1, invalid: [],
+             status: status, earned: 0, level: "fail"};
+
+  if (!spfRecs.length) {
+    out.found = status === 3
+      ? "No TXT record at " + domain + " — the name does not exist."
+      : "No SPF record at " + domain + ".";
+    out.good = "v=spf1 include:your-provider … -all";
+    out.why = "SPF lists the servers allowed to send mail for your domain. Without it, a receiver has no list to compare against, and DMARC has nothing to align to on the SPF side.";
+    out.fix = "Publish one TXT record at " + domain + " listing your mail provider, ending in -all.";
+    return Promise.resolve(out);
+  }
+
+  out.present = true;
+  out.record = spfRecs[0];
+
+  if (out.multiple) {
+    out.earned = 0; out.level = "fail";
+    out.found = spfRecs.length + " SPF records at " + domain + ". Receivers treat more than one as a permanent error, so SPF does nothing.";
+    out.good = "Exactly one SPF record.";
+    out.why = "RFC 7208 says a domain with two SPF records has a permanent error. Both are ignored, which means your mail has no SPF protection at all.";
+    out.fix = "Merge them into one record.";
+    return Promise.resolve(out);
+  }
+
+  var parsed = parseSpf(spfRecs[0]);
+  out.all = parsed.all;
+  out.invalid = parsed.invalid;
+
+  return countSpfLookups(domain, spfRecs[0], 0, {}, {lookups: 0, chain: [], voidLookups: 0}).then(function (acc) {
+    out.lookups = acc.lookups;
+    out.chain = acc.chain;
+    out.voidLookups = acc.voidLookups;
+
+    if (out.all === "+") { out.earned = 3; out.level = "fail"; }
+    else if (out.all === null) { out.earned = 8; out.level = "fail"; }
+    else if (out.all === "?") { out.earned = 8; out.level = "fail"; }
+    else if (out.all === "~") { out.earned = 17; out.level = "warn"; }
+    else { out.earned = 25; out.level = "pass"; }
+
+    if (out.lookups > 10) {
+      out.earned = Math.min(out.earned, 6);
+      out.level = "fail";
+    }
+    if (out.invalid.length) {
+      out.earned = Math.max(0, out.earned - 8);
+      if (out.level === "pass") out.level = "warn";
+    }
+
+    out.found = spfRecs[0] + "  (" + out.lookups + " DNS lookup" + (out.lookups === 1 ? "" : "s") + ")";
+    out.good = "One record, under 10 DNS lookups, ending -all.";
+    out.why = "The ending is the whole point. -all means mail from anywhere else is rejected. ~all means it is marked but usually still delivered. ?all and +all mean anything goes.";
+    if (out.lookups > 10) {
+      out.why += " This record costs " + out.lookups + " lookups and the limit is 10, so receivers return a permanent error and SPF stops working entirely.";
+    }
+    out.fix = out.all === "-"
+      ? (out.lookups > 10 ? "Flatten the include chain so it costs 10 lookups or fewer." : "Nothing to change.")
+      : "Change the ending to -all once you are sure every legitimate sender is listed.";
+    if (out.invalid.length) {
+      out.fix += " Remove or correct the unrecognised term" + (out.invalid.length > 1 ? "s" : "") + ": " + out.invalid.join("; ") + ".";
+    }
+    return out;
+  });
+}
+
+function checkDkim(domain) {
+  var out = {id: "dkim", title: "DKIM signing key", weight: 15, present: false,
+             selectors: [], tried: DKIM_SELECTORS.length, earned: 0, level: "fail"};
+
+  return Promise.all(DKIM_SELECTORS.map(function (sel) {
+    var name = sel + "._domainkey." + domain;
+    return txt(name).then(function (recs) {
+      var keys = recs.filter(function (r) { return /(^|;)\s*(v=DKIM1|k=|p=)/i.test(r); });
+      if (keys.length) return {selector: sel, record: keys[0]};
+      return null;
+    }).catch(function () { return null; });
+  })).then(function (results) {
+    out.selectors = results.filter(Boolean);
+    if (out.selectors.length) {
+      out.present = true;
+      out.earned = 15;
+      out.level = "pass";
+      out.found = out.selectors.map(function (s) {
+        return s.selector + "._domainkey." + domain + " → " + shorten(s.record, 90);
+      }).join(" · ");
+      out.good = "At least one published key on the selector your provider signs with.";
+      out.why = "DKIM puts a signature on every message your provider sends. It is the half of DMARC that survives forwarding, and it is what lets a receiver prove a message really came from you.";
+      out.fix = "Nothing to change — but note which selector is live, because rotating the key means publishing the new one before the old one is removed.";
+    } else {
+      out.found = "No key found at any of " + DKIM_SELECTORS.length + " common selectors (" +
+        DKIM_SELECTORS.slice(0, 6).join(", ") + ", …).";
+      out.good = "A TXT record at <selector>._domainkey." + domain + " containing p=…";
+      out.why = "Without a published key, nothing your provider sends can be signed in a way receivers can verify, so DMARC can only rely on SPF — and SPF breaks the moment a message is forwarded.";
+      out.fix = "Turn on DKIM signing in your mail provider's admin console, then publish the key it gives you. If your provider already signs with a custom selector, this check cannot see it — ask them for the selector name.";
+    }
+    return out;
+  });
+}
+
+function checkDnssec(domain) {
+  return resolve(domain, TYPE.DNSKEY).then(function (r) {
+    var keys = r.answers.filter(function (a) { return a.type === TYPE.DNSKEY; });
+    var out = {id: "dnssec", title: "DNSSEC", weight: 10, present: keys.length > 0,
+               validated: r.ad, earned: 0, level: "fail"};
+    if (keys.length && r.ad) {
+      out.earned = 10; out.level = "pass";
+      out.found = "The zone is signed and the resolver validated the answer (AD flag set, " + keys.length + " DNSKEY records).";
+      out.good = "A signed zone with a valid chain of trust.";
+      out.why = "DNSSEC stops an attacker from answering DNS queries for your domain with forged records — including forged DMARC records. Without it, someone who can interfere with DNS can tell a receiver your DMARC policy is p=none.";
+      out.fix = "Nothing to change.";
+    } else if (keys.length) {
+      out.earned = 5; out.level = "warn";
+      out.found = "DNSKEY records exist but the resolver did not validate the answer, so the chain of trust is broken somewhere above you.";
+      out.good = "A signed zone the resolver can validate.";
+      out.why = "A broken chain is the same as no DNSSEC: receivers cannot trust the answer.";
+      out.fix = "Ask your DNS host to check the DS record at your registrar matches the DNSKEY in the zone.";
+    } else {
+      out.found = "No DNSKEY record — the zone is not signed.";
+      out.good = "A signed zone (one click at most DNS hosts).";
+      out.why = "DNSSEC is the lock on the DNS answer itself. Without it, a forged DMARC record is possible for an attacker who can interfere with DNS resolution.";
+      out.fix = "Turn on DNSSEC at your DNS host, then add the DS record it gives you at your registrar.";
+    }
+    return out;
+  }).catch(function () {
+    return {id: "dnssec", title: "DNSSEC", weight: 10, present: false, validated: false,
+            earned: 0, level: "fail", found: "The lookup did not complete.",
+            good: "A signed zone.", why: "DNSSEC stops forged DNS answers.",
+            fix: "Re-run the check."};
+  });
+}
+
+function checkMtaSts(domain) {
+  return txt("_mta-sts." + domain).then(function (recs) {
+    var sts = recs.filter(function (r) { return /^v=STSv1/i.test(r.trim()); });
+    var out = {id: "mta-sts", title: "MTA-STS", weight: 5, present: sts.length > 0,
+               record: sts[0] || null, earned: 0, level: "fail"};
+    if (sts.length) {
+      out.earned = 5; out.level = "pass";
+      out.found = sts[0];
+      out.good = "v=STSv1; id=<a value you change when the policy changes>";
+      out.why = "MTA-STS tells other mail servers to refuse to deliver your inbound mail over an unencrypted connection, which closes the window where a message in transit can be read or altered.";
+      out.fix = "Nothing to change. Remember to change the id value whenever you edit the policy file.";
+    } else {
+      out.found = "No TXT record at _mta-sts." + domain + ".";
+      out.good = "A TXT record at _mta-sts." + domain + " plus a policy file at https://mta-sts." + domain + "/.well-known/mta-sts.txt";
+      out.why = "Without MTA-STS, a server delivering mail to you can be talked into using an unencrypted connection, and the message can be read or changed in transit.";
+      out.fix = "Publish the TXT record and the policy file. This is inbound protection only — it does not affect whether your outbound mail is delivered.";
+    }
+    return out;
+  }).catch(function () {
+    return {id: "mta-sts", title: "MTA-STS", weight: 5, present: false, earned: 0, level: "fail",
+            found: "No TXT record at _mta-sts." + domain + ".",
+            good: "A TXT record at _mta-sts." + domain + " plus a policy file.",
+            why: "MTA-STS forces encrypted delivery of mail sent to you.",
+            fix: "Publish the TXT record and the policy file."};
+  });
+}
+
+function checkTlsRpt(domain) {
+  return txt("_smtp._tls." + domain).then(function (recs) {
+    var rpt = recs.filter(function (r) { return /^v=TLSRPTv1/i.test(r.trim()); });
+    var out = {id: "tls-rpt", title: "TLS reporting", weight: 5, present: rpt.length > 0,
+               record: rpt[0] || null, earned: 0, level: "fail"};
+    if (rpt.length) {
+      out.earned = 5; out.level = "pass";
+      out.found = rpt[0];
+      out.good = "v=TLSRPTv1; rua=mailto:tls@yourdomain";
+      out.why = "TLS reporting sends you a daily summary of every server that failed to deliver mail to you over TLS — the early warning that someone is trying to intercept it.";
+      out.fix = "Nothing to change.";
+    } else {
+      out.found = "No TXT record at _smtp._tls." + domain + ".";
+      out.good = "v=TLSRPTv1; rua=mailto:tls@yourdomain";
+      out.why = "Without it you never learn that a server is downgrading delivery to your domain to plain text.";
+      out.fix = "Publish a TXT record at _smtp._tls." + domain + " pointing at an address you read.";
+    }
+    return out;
+  }).catch(function () {
+    return {id: "tls-rpt", title: "TLS reporting", weight: 5, present: false, earned: 0, level: "fail",
+            found: "No TXT record at _smtp._tls." + domain + ".",
+            good: "v=TLSRPTv1; rua=mailto:tls@yourdomain",
+            why: "TLS reporting warns you when delivery to you is downgraded.",
+            fix: "Publish the TXT record."};
+  });
+}
+
+function shorten(s, n) {
+  s = String(s);
+  return s.length > n ? s.slice(0, n - 1) + "…" : s;
+}
+
+/* ---------------------------------------------------------------- verdict */
+
+function verdict(r) {
+  var d = r.domain;
+  var dm = r.checks.dmarc;
+  var v = {level: "critical", label: "Spoofable", headline: "", plain: "", cost: [], actions: []};
+
+  if (!dm.present) {
+    v.level = "critical";
+    v.label = "Anyone can send as this domain";
+    v.headline = "Anyone can send email that appears to come from " + d + ".";
+    v.plain = "There is no DMARC record on " + d + ". That record is the only thing that tells Gmail, Outlook and every other mailbox to check whether a message claiming to be from you was really sent by your mail provider. With it missing, a forged message is delivered like any other.";
+    v.cost = [
+      "A supplier or customer receives an invoice from your address, with your logo, asking for a bank change.",
+      "Your staff receive a password-reset email that looks like it came from inside the company.",
+      "Your domain appears in the From line of a phishing campaign, and your real mail starts landing in spam because receivers lose trust in the name."
+    ];
+    v.actions = ["Publish a DMARC record at p=none today — it is one line and it cannot break your mail.",
+                 "Add SPF if it is missing, so receivers have a list to check.",
+                 "Move to quarantine, then reject, once the reports are clean."];
+  } else if (dm.policy === "none") {
+    v.level = "high";
+    v.label = "Monitoring only — forgery still delivered";
+    v.headline = "A forged email from " + d + " will still land in the inbox.";
+    v.plain = "You have a DMARC record, but it says p=none. That means receivers are told to take no action on a message that fails the check — they only send you a report about it. The record is doing its job as a monitoring tool and none of its job as a defence.";
+    v.cost = [
+      "A spoofed invoice from your domain reaches the recipient's inbox, not their spam folder.",
+      "The reports tell you it happened after the fact, which is useful for the next one and not for this one.",
+      "Anyone who looks up your DNS can see p=none and knows the domain is worth impersonating."
+    ];
+    v.actions = ["Move p to quarantine once two weeks of reports show only your real senders.",
+                 "Then move to reject — that is the setting that stops forgery.",
+                 "Keep rua pointed at an address someone actually reads."];
+  } else if (dm.policy === "quarantine") {
+    v.level = "medium";
+    v.label = "Partly protected";
+    v.headline = "Most forged email from " + d + " is filtered, but not all of it.";
+    v.plain = "Your DMARC policy is p=quarantine, so receivers are asked to put a message that fails the check in spam. That is real protection, and it is not the same as refusal: some receivers apply quarantine loosely, and a well-crafted forgery still reaches an inbox on some of them.";
+    v.cost = [
+      "A forged message lands in spam, where a busy person still sometimes finds it.",
+      "Receivers that treat quarantine as a suggestion deliver it.",
+      "The gap closes completely at p=reject."
+    ];
+    v.actions = ["Move p to reject once the reports are clean for two weeks.",
+                 "Check that every legitimate sender is covered by SPF or DKIM first, or your own mail will start bouncing."];
+  } else if (dm.policy === "reject") {
+    v.level = "low";
+    v.label = "Spoofing blocked";
+    v.headline = "Forged email from " + d + " is refused at the door.";
+    v.plain = "Your DMARC policy is p=reject, so a receiver is told to refuse any message that claims to be from " + d + " and fails the check. That is the strongest setting available, and it is the one most businesses never get to.";
+    v.cost = [];
+    v.actions = ["Keep the rua address monitored — if your own mail starts failing, you want to know the same day.",
+                 "Add MTA-STS and TLS reporting if they are missing; they protect mail coming in to you."];
+  } else {
+    v.level = "high";
+    v.label = "DMARC record is malformed";
+    v.headline = "Your DMARC record exists but does not set a policy.";
+    v.plain = "There is a DMARC record at _dmarc." + d + " but it has no usable p= value, so receivers cannot tell what to do with a message that fails the check. In practice that is the same as having no policy.";
+    v.cost = ["Forged mail is delivered.", "The record gives a false sense of protection."];
+    v.actions = ["Rewrite the record with an explicit p= value."];
+  }
+
+  if (dm.present && dm.pct < 100) {
+    v.caveats = v.caveats || [];
+    v.caveats.push("Your policy applies to only " + dm.pct + "% of mail (pct=" + dm.pct + "). The rest is unprotected.");
+  }
+  if (dm.present && dm.sp && rank(dm.sp) < rank(dm.policy)) {
+    v.caveats = v.caveats || [];
+    v.caveats.push("Subdomains are set to sp=" + dm.sp + ", which is weaker than the policy on the domain itself. A spoofer can use billing." + d + " instead of " + d + ".");
+  }
+  if (dm.policy === "reject" && !r.checks.dkim.present) {
+    v.caveats = v.caveats || [];
+    v.caveats.push("You are at p=reject with no DKIM key we could find. If your provider signs with a custom selector, this is fine; if it does not sign at all, some of your own mail may already be failing.");
+  }
+  if (r.checks.spf.present && r.checks.spf.lookups > 10) {
+    v.caveats = v.caveats || [];
+    v.caveats.push("Your SPF record costs " + r.checks.spf.lookups + " DNS lookups and the limit is 10, so receivers return a permanent error and SPF is not protecting you at all.");
+  }
+  if (r.checks.spf.present && r.checks.spf.multiple) {
+    v.caveats = v.caveats || [];
+    v.caveats.push("You have more than one SPF record. Receivers ignore all of them.");
+  }
+  if (!r.mx.length) {
+    v.caveats = v.caveats || [];
+    v.caveats.push("This domain has no MX record, so it does not receive mail. It can still be used in the From line of a forged message — that is what makes a domain with no mail worth impersonating.");
+  }
+  return v;
+}
+
+/* ---------------------------------------------------------------- run */
+
+function normalizeDomain(input) {
+  var d = String(input || "").trim().toLowerCase();
+  d = d.replace(/^https?:\/\//, "").replace(/^www\./, "");
+  d = d.split("/")[0].split("?")[0].split("#")[0].split("@").pop();
+  d = d.replace(/:\d+$/, "").replace(/\.$/, "");
+  if (!/^[a-z0-9]([a-z0-9\-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9\-]*[a-z0-9])?)+$/.test(d)) return null;
+  if (d.length > 253) return null;
+  return d;
+}
+
+function run(input) {
+  var domain = normalizeDomain(input);
+  if (!domain) return Promise.reject(new Error("That does not look like a domain. Try something like yourbusiness.com."));
+  resetStats();
+  cache = {};
+
+  var apexTxt = txt(domain).catch(function () { return {err: true}; });
+
+  return Promise.all([
+    apexTxt,
+    resolve("_dmarc." + domain, TYPE.TXT).catch(function () { return {status: -1, answers: []}; }),
+    mx(domain).catch(function () { return []; }),
+    ns(domain).catch(function () { return []; })
+  ]).then(function (res) {
+    var apex = res[0];
+    var dmarcRes = res[1];
+    var mxRecs = res[2];
+    var nsRecs = res[3];
+
+    if (apex && apex.err) {
+      throw new Error("The DNS lookup for " + domain + " did not complete. Check the spelling, or try again in a moment.");
+    }
+    if (!nsRecs.length) {
+      throw new Error(domain + " has no nameservers in public DNS, so there is no zone to read. Check the spelling — a domain that is registered but not yet pointed anywhere will look like this.");
+    }
+
+    var apexRecords = Array.isArray(apex) ? apex : [];
+    var dmarcRecords = dmarcRes.answers.filter(function (a) { return a.type === TYPE.TXT; })
+      .map(function (a) { return unquote(a.data); });
+
+    var mailProvider = matchProvider(MAIL_PROVIDERS, mxRecs.map(function (m) { return m.host; }));
+    var dnsHost = matchProvider(DNS_HOSTS, nsRecs);
+
+    return Promise.all([
+      checkDmarc(domain, dmarcRecords, dmarcRes.status),
+      checkSpf(domain, apexRecords, apexRecords.length ? 0 : 3),
+      checkDkim(domain),
+      checkDnssec(domain),
+      checkMtaSts(domain),
+      checkTlsRpt(domain)
+    ]).then(function (list) {
+      var checks = {};
+      var score = 0;
+      list.forEach(function (c) { checks[c.id] = c; score += c.earned; });
+
+      var result = {
+        domain: domain,
+        orgDomain: orgDomain(domain),
+        score: Math.max(0, Math.min(100, Math.round(score))),
+        checks: checks,
+        order: ["dmarc", "spf", "dkim", "dnssec", "mta-sts", "tls-rpt"],
+        mx: mxRecs,
+        ns: nsRecs,
+        mailProvider: mailProvider,
+        dnsHost: dnsHost,
+        apexRecords: apexRecords,
+        dmarcStatus: dmarcRes.status,
+        stats: stats,
+        checkedAt: new Date().toISOString()
+      };
+      result.verdict = verdict(result);
+      result.grade = result.score >= 90 ? "A" : result.score >= 75 ? "B" : result.score >= 60 ? "C" : result.score >= 40 ? "D" : "F";
+      return result;
+    });
+  });
+}
+
+var api = {run: run, normalizeDomain: normalizeDomain, parseSpf: parseSpf, TYPE: TYPE,
+           DKIM_SELECTORS: DKIM_SELECTORS, orgDomain: orgDomain, unquote: unquote};
+
+if (typeof module !== "undefined" && module.exports) module.exports = api;
+else root.SpoofCheck = api;
+
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/* SpoofCheck fix pack — generated from the records we actually read.
+   Nothing here is a template with blanks: every value comes from the result. */
+(function (root) {
+"use strict";
+
+var PROVIDER_SPF = {
+  "Google Workspace": "v=spf1 include:_spf.google.com ~all",
+  "Microsoft 365": "v=spf1 include:spf.protection.outlook.com -all",
+  "Zoho Mail": "v=spf1 include:zoho.com ~all",
+  "Fastmail": "v=spf1 include:spf.messagingengine.com ~all",
+  "Proton Mail": "v=spf1 include:_spf.protonmail.ch ~all",
+  "Amazon SES": "v=spf1 include:amazonses.com ~all",
+  "Mailgun": "v=spf1 include:mailgun.org ~all",
+  "Yahoo Mail": "v=spf1 include:_spf.mail.yahoo.com ~all",
+  "IONOS Mail": "v=spf1 include:_spf.kundenserver.de ~all",
+  "Namecheap Private Email": "v=spf1 include:spf.privateemail.com ~all",
+  "Hostinger Email": "v=spf1 include:_spf.mail.hostinger.com ~all",
+  "Titan Email": "v=spf1 include:spf.titan.email ~all",
+  "GoDaddy Email": "v=spf1 include:secureserver.net ~all",
+  "Mimecast": "v=spf1 include:_netblocks.mimecast.com ~all",
+  "Barracuda": "v=spf1 include:_spf.barracudanetworks.com ~all",
+  "Proofpoint Essentials": "v=spf1 include:spf.protection.outlook.com ~all",
+  "Proofpoint": "v=spf1 include:spf.protection.outlook.com ~all",
+  "Symantec Email Security": "v=spf1 include:spf.protection.outlook.com ~all",
+  "Forward Email": "v=spf1 include:spf.forwardemail.net ~all",
+  "ImprovMX": "v=spf1 include:spf.improvmx.com ~all"
+};
+
+var DKIM_STEPS = {
+  "Google Workspace": [
+    "Sign in to the Google Admin console as a super admin.",
+    "Go to Apps → Google Workspace → Gmail → Authenticate email.",
+    "Select the domain, choose 2048-bit key length, and click Generate new record.",
+    "Copy the TXT value it shows you and publish it at google._domainkey." + "{domain}" + " with TTL 3600.",
+    "Wait for the record to resolve (usually a few minutes), then return to the same page and click Start authentication."
+  ],
+  "Microsoft 365": [
+    "Sign in to the Microsoft 365 Defender portal as a global admin.",
+    "Go to Email & collaboration → Policies & rules → Threat policies → Email authentication settings → DKIM.",
+    "Select the domain and click Enable next to it.",
+    "Microsoft publishes selector1._domainkey and selector2._domainkey itself if the domain's DNS is hosted at Microsoft. If your DNS is elsewhere, it gives you two CNAME targets to publish — publish both.",
+    "Rotate the keys once a year from the same page."
+  ],
+  "Zoho Mail": [
+    "Sign in to the Zoho Mail admin console.",
+    "Go to Domains → your domain → Email Authentication → DKIM.",
+    "Add a selector (zoho is the default), copy the public key, and publish it as a TXT record at <selector>._domainkey." + "{domain}" + ".",
+    "Return to the console and click Verify."
+  ]
+};
+
+var DNS_HOST_STEPS = {
+  "Cloudflare": "Cloudflare dashboard → your domain → DNS → Records → Add record. Set Type to TXT, put the Name exactly as written below (Cloudflare adds the domain for you), paste the Value, leave TTL on Auto, and save. If the record is grey-clouded or proxied, TXT records are never proxied, so nothing else to change.",
+  "GoDaddy": "GoDaddy → My Products → your domain → DNS → Add New Record. Choose TXT, put the Name exactly as written, paste the Value, set TTL to 1 hour, and save.",
+  "Namecheap": "Namecheap → Domain List → your domain → Manage → Advanced DNS → Add New Record. Choose TXT Record, put the Host exactly as written, paste the Value, set TTL to Automatic, and save with the green check.",
+  "Amazon Route 53": "Route 53 → Hosted zones → your domain → Create record. Choose type TXT, put the record name exactly as written, and paste the value inside double quotes — Route 53 requires the quotes and will reject the record without them.",
+  "Azure DNS": "Azure portal → DNS zones → your domain → + Record set. Type TXT, name exactly as written, value pasted as-is, TTL 3600.",
+  "Google Cloud DNS": "Cloud console → Network services → Cloud DNS → your zone → Add record set. Resource type TXT, DNS name exactly as written, TTL 3600, and put the value in double quotes.",
+  "Wix": "Wix dashboard → Domains → your domain → DNS Records → Add Record. Type TXT, Host name exactly as written, Value pasted as-is, then Save.",
+  "Squarespace": "Squarespace → Domains → your domain → DNS Settings → Add Record. Type TXT, Host exactly as written, Data pasted as-is.",
+  "Hover": "Hover → your domain → DNS → Add a record. Type TXT, Hostname exactly as written, Value pasted as-is.",
+  "Gandi": "Gandi → Domain → DNS Records → Add. Type TXT, Name exactly as written, Value pasted as-is.",
+  "DigitalOcean": "DigitalOcean → Networking → Domains → your domain → Add Record. Type TXT, Hostname exactly as written, Value pasted as-is.",
+  "NS1": "NS1 portal → Zones → your zone → Add Answer. Type TXT, name exactly as written, answer pasted as-is.",
+  "DNSimple": "DNSimple → your domain → DNS → Add a record. Type TXT, Name exactly as written, Content pasted as-is.",
+  "IONOS": "IONOS → Domains & SSL → your domain → DNS → Add record. Type TXT, Host name exactly as written, Value pasted as-is.",
+  "Hostway": "Hostway control panel → your domain → DNS Management → Add Record. Type TXT, Host exactly as written, Value pasted as-is.",
+  "Jellyfish Hosting": "Jellyfish Hosting control panel → your domain → DNS Zone Editor → Add Record. Type TXT, Name exactly as written, Value pasted as-is.",
+  "SiteGround": "SiteGround → Site Tools → Domain → DNS Zone Editor → Create New Record. Type TXT, Name exactly as written, Value pasted as-is.",
+  "Bluehost": "Bluehost → Domains → your domain → DNS → Manage. Add a TXT record with the name and value exactly as written.",
+  "WP Engine": "WP Engine User Portal → your site → Domains → DNS → Add record. Type TXT, name exactly as written, value pasted as-is.",
+  "Shopify": "Shopify admin → Settings → Domains → your domain → DNS settings → Add custom record. Type TXT, name exactly as written, value pasted as-is.",
+  "Porkbun": "Porkbun → Domain Management → your domain → DNS Records → Add. Type TXT, Host exactly as written, Answer pasted as-is.",
+  "NameSilo": "NameSilo → Domain Manager → your domain → DNS Manager → Add Record. Type TXT, Hostname exactly as written, Record pasted as-is.",
+  "Hetzner": "Hetzner DNS console → your zone → Add record. Type TXT, name exactly as written, value pasted as-is.",
+  "OVH": "OVH manager → Web Cloud → Domains → your domain → DNS zone → Add an entry. Type TXT, sub-domain exactly as written, value pasted as-is.",
+  "Dyn": "Dyn portal → Zones → your zone → Add. Type TXT, name exactly as written, data pasted as-is.",
+  "UltraDNS": "UltraDNS portal → your zone → Add Record. Type TXT, owner name exactly as written, data pasted as-is.",
+  "DNS Made Easy": "DNS Made Easy → DNS → your domain → Add Record. Type TXT, Name exactly as written, Value pasted as-is.",
+  "Linode": "Linode Cloud Manager → Domains → your domain → Add a TXT record with the name and value exactly as written.",
+  "Vultr": "Vultr → DNS → your domain → Add Record. Type TXT, name exactly as written, data pasted as-is.",
+  "Network Solutions": "Network Solutions → Account Manager → Domain Names → Manage → Edit DNS. Add a TXT record with the name and value exactly as written.",
+  "HostGator": "HostGator cPanel → Zone Editor → Manage → Add Record. Type TXT, name exactly as written, record pasted as-is.",
+  "Liquid Web": "Liquid Web portal → DNS → your zone → Add Record. Type TXT, name exactly as written, value pasted as-is.",
+  "Kinsta": "Kinsta MyKinsta → DNS → your domain → Add record. Type TXT, name exactly as written, value pasted as-is.",
+  "Hostinger": "Hostinger hPanel → Domains → DNS / Nameservers → Manage. Add a TXT record with the name and value exactly as written.",
+  "Fastmail": "Fastmail → Settings → Domains → your domain → DNS. Add the TXT record with the name and value exactly as written.",
+  "Parking crew": "Your DNS is served by a parking service. Move the domain's nameservers to a real DNS host first, or the records below cannot be published."
+};
+
+var RECHECK = "https://spoofcheck.surge.sh/?d=";
+var RECHECK_MIRROR = "https://jjdoode.github.io/permit-check/email/?d=";
+
+function pad(n) { return n < 10 ? "0" + n : String(n); }
+function isoDate(d) { return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()); }
+function addDays(d, n) { var x = new Date(d.getTime()); x.setUTCDate(x.getUTCDate() + n); return x; }
+
+function dmarcRua(domain) { return "dmarc@" + domain; }
+
+function buildRecords(r) {
+  var d = r.domain;
+  var out = [];
+  var dm = r.checks.dmarc;
+  var spf = r.checks.spf;
+
+  if (!dm.present) {
+    out.push({
+      step: 1, type: "TXT", name: "_dmarc." + d,
+      value: "v=DMARC1; p=none; rua=mailto:" + dmarcRua(d) + "; fo=1",
+      ttl: 3600, breaks: false,
+      why: "Start at p=none. This record cannot reject or quarantine anything, so it cannot break your mail. It only asks receivers to send you reports, which is how you learn who really sends as you before you enforce."
+    });
+  } else if (dm.policy === "none") {
+    out.push({
+      step: 1, type: "TXT", name: "_dmarc." + d,
+      value: dm.record.replace(/p\s*=\s*none/i, "p=quarantine"),
+      ttl: 3600, breaks: true,
+      why: "This moves you from watching to filtering. Spoofed mail starts landing in spam instead of the inbox. Keep the rua address — the reports are how you catch a legitimate sender you missed."
+    });
+  } else if (dm.policy === "quarantine") {
+    out.push({
+      step: 1, type: "TXT", name: "_dmarc." + d,
+      value: dm.record.replace(/p\s*=\s*quarantine/i, "p=reject"),
+      ttl: 3600, breaks: true,
+      why: "This is the setting that refuses forged mail outright. Do not apply it until two weeks of reports show every legitimate sender passing SPF or DKIM."
+    });
+  } else if (dm.policy === "reject" && dm.pct < 100) {
+    out.push({
+      step: 1, type: "TXT", name: "_dmarc." + d,
+      value: dm.record.replace(/pct\s*=\s*\d+/i, "pct=100"),
+      ttl: 3600, breaks: true,
+      why: "Your policy is already reject but it only applies to " + dm.pct + "% of mail. This makes it apply to all of it."
+    });
+  }
+
+  if (!spf.present) {
+    var guess = PROVIDER_SPF[r.mailProvider] || "v=spf1 include:YOUR_MAIL_PROVIDER ~all";
+    out.push({
+      step: out.length + 1, type: "TXT", name: d, value: guess, ttl: 3600, breaks: false,
+      why: r.mailProvider
+        ? "There is no SPF record. This one lists " + r.mailProvider + ", which is where your MX records point, and ends in ~all so a mistake marks mail rather than rejecting it."
+        : "There is no SPF record and we could not identify your mail provider from the MX records. Replace YOUR_MAIL_PROVIDER with the host your provider tells you to include — do not publish this line as written."
+    });
+  } else if (spf.all !== "-") {
+    var fixed = spf.record.replace(/[+\-~?]?all\s*$/i, "-all");
+    if (!/[+\-~?]?all\s*$/i.test(spf.record)) fixed = spf.record + " -all";
+    out.push({
+      step: out.length + 1, type: "TXT", name: d, value: fixed, ttl: 3600, breaks: true,
+      why: "Your record ends in " + (spf.all === "~" ? "~all, which marks but still delivers" : spf.all === "?" ? "?all, which is neutral" : "+all, which allows anyone") + ". Changing it to -all is what makes SPF refuse mail from anywhere else. Only do this after you are sure every legitimate sender is listed above."
+    });
+  }
+
+  if (spf.present && spf.lookups > 10) {
+    out.push({
+      step: out.length + 1, type: "NOTE", name: d, value: "SPF costs " + spf.lookups + " DNS lookups; the limit is 10",
+      ttl: 0, breaks: true,
+      why: "Receivers return a permanent error when an SPF record exceeds 10 lookups, so SPF is doing nothing right now. The fix is to flatten the include chain: replace the nested includes with the ip4/ip6 ranges they resolve to. Your mail provider or DNS host can do this, and some DNS hosts offer a flattening feature."
+    });
+  }
+
+  if (!r.checks["mta-sts"].present && r.mx.length) {
+    out.push({
+      step: out.length + 1, type: "TXT", name: "_mta-sts." + d,
+      value: "v=STSv1; id=" + isoDate(new Date()).replace(/-/g, "") + "01",
+      ttl: 3600, breaks: false,
+      why: "This announces an MTA-STS policy. It does nothing on its own — the policy file below has to be served at https://mta-sts." + d + "/.well-known/mta-sts.txt. It affects mail sent TO you, never mail you send."
+    });
+  }
+
+  if (!r.checks["tls-rpt"].present) {
+    out.push({
+      step: out.length + 1, type: "TXT", name: "_smtp._tls." + d,
+      value: "v=TLSRPTv1; rua=mailto:tls@" + d,
+      ttl: 3600, breaks: false,
+      why: "This asks other mail servers to tell you when they could not deliver to you over TLS. It is the early warning that someone is trying to intercept your inbound mail."
+    });
+  }
+
+  return out;
+}
+
+function mtaStsPolicy(r) {
+  var hosts = r.mx.map(function (m) { return m.host; });
+  if (!hosts.length) return null;
+  return "version: STSv1\nmode: testing\n" + hosts.map(function (h) { return "mx: " + h; }).join("\n") +
+    "\nmax_age: 604800\n";
+}
+
+function dnsRecordsFile(r) {
+  var recs = buildRecords(r);
+  var lines = [];
+  lines.push("# DNS records for " + r.domain);
+  lines.push("# Generated " + isoDate(new Date()) + " from the records this domain actually publishes.");
+  lines.push("# Checked with SpoofCheck — https://spoofcheck.surge.sh/?d=" + r.domain);
+  lines.push("");
+  lines.push("# Current state: " + r.verdict.label + " (score " + r.score + "/100, grade " + r.grade + ")");
+  lines.push("# Mail provider: " + (r.mailProvider || "not identified from MX"));
+  lines.push("# DNS host: " + (r.dnsHost || "not identified from NS"));
+  lines.push("");
+  lines.push("# Apply these in order. Records marked BREAKS MAIL can reject legitimate");
+  lines.push("# messages if a real sender is missing from SPF or DKIM — apply them last,");
+  lines.push("# and only after the reports are clean.");
+  lines.push("");
+
+  if (!recs.length) {
+    lines.push("# Nothing to change. Every record this check looks at is already correct.");
+    lines.push("# Keep the rua address on your DMARC record monitored.");
+  }
+
+  recs.forEach(function (rec) {
+    lines.push("## Step " + rec.step + (rec.breaks ? "  [BREAKS MAIL IF A SENDER IS MISSING]" : "  [safe]"));
+    lines.push("# " + rec.why);
+    if (rec.type === "NOTE") {
+      lines.push("# ACTION: " + rec.value);
+    } else {
+      lines.push("# Type:  " + rec.type);
+      lines.push("# Name:  " + rec.name);
+      lines.push("# Value: " + rec.value);
+      lines.push("# TTL:   " + rec.ttl);
+    }
+    lines.push("");
+  });
+
+  var policy = mtaStsPolicy(r);
+  if (policy) {
+    lines.push("## MTA-STS policy file");
+    lines.push("# Serve this at https://mta-sts." + r.domain + "/.well-known/mta-sts.txt");
+    lines.push("# with Content-Type: text/plain. Start in mode: testing, then change to");
+    lines.push("# mode: enforce once a week of reports shows no failures.");
+    lines.push("");
+    lines.push(policy);
+  }
+
+  lines.push("## Re-check");
+  lines.push("# After the records resolve (usually under an hour, at most the TTL), open:");
+  lines.push(RECHECK + r.domain);
+  lines.push("# Mirror, if the first one is ever down:");
+  lines.push(RECHECK_MIRROR + r.domain);
+  lines.push("");
+  return lines.join("\n");
+}
+
+function rolloutFile(r) {
+  var today = new Date();
+  var recs = buildRecords(r);
+  var breaking = recs.filter(function (x) { return x.breaks; });
+  var L = [];
+  L.push("# Staged rollout for " + r.domain);
+  L.push("");
+  L.push("The reason this is staged: a DMARC policy that rejects mail will also reject");
+  L.push("your own mail if a legitimate sender is not covered by SPF or DKIM. Every");
+  L.push("business that breaks its own email doing this skipped a stage.");
+  L.push("");
+  L.push("## Day 0 — " + isoDate(today));
+  L.push("");
+  if (!r.checks.dmarc.present) {
+    L.push("Publish the DMARC record at p=none with a rua address you read.");
+  } else {
+    L.push("Your DMARC record already exists at p=" + r.checks.dmarc.policy + ". Nothing to publish today.");
+  }
+  if (!r.checks.spf.present) L.push("Publish the SPF record.");
+  if (!r.checks.dkim.present) L.push("Turn on DKIM signing at your mail provider and publish the key.");
+  L.push("Publish the TLS reporting record. It is safe and it starts the data flowing.");
+  L.push("");
+  L.push("## Days 1–14 — watch");
+  L.push("");
+  L.push("Open the aggregate reports you are now receiving. For every sending source you");
+  L.push("see, decide one thing: is it legitimate?");
+  L.push("");
+  L.push("  - A source you recognise (your mail provider, your website's contact form,");
+  L.push("    your invoicing tool, your CRM) must be covered by SPF or DKIM before you");
+  L.push("    enforce. If it is not, add it to SPF or turn on DKIM for it.");
+  L.push("  - A source you do not recognise is someone sending as your domain. You do");
+  L.push("    not need to do anything about it — enforcement is the fix.");
+  L.push("");
+  L.push("Do not advance until two consecutive weeks show no legitimate source failing.");
+  L.push("");
+  L.push("## Day 15 — " + isoDate(addDays(today, 15)) + " — move to quarantine");
+  L.push("");
+  L.push("Change p=none to p=quarantine. Spoofed mail now lands in spam instead of the");
+  L.push("inbox. Legitimate mail that fails the check also lands in spam, which is why");
+  L.push("you watched for two weeks first.");
+  L.push("");
+  L.push("## Day 22 — " + isoDate(addDays(today, 22)) + " — move to reject");
+  L.push("");
+  L.push("Change p=quarantine to p=reject. This is the setting that refuses forged mail.");
+  L.push("If a legitimate sender turns out to be missing, you will see it in the reports");
+  L.push("and in complaints — fix the sender, do not go back to p=none.");
+  L.push("");
+  L.push("## Day 30 — " + isoDate(addDays(today, 30)) + " — finish");
+  L.push("");
+  L.push("Add MTA-STS in enforce mode, turn on DNSSEC if it is still off, and re-check:");
+  L.push(RECHECK + r.domain);
+  L.push("");
+  if (breaking.length) {
+    L.push("## The records that can break your mail");
+    L.push("");
+    breaking.forEach(function (b) {
+      L.push("  - " + b.name + "  →  " + b.value);
+    });
+    L.push("");
+  }
+  return L.join("\n");
+}
+
+function providerFile(r) {
+  var L = [];
+  L.push("# Where to paste the records for " + r.domain);
+  L.push("");
+  L.push("## Your DNS host: " + (r.dnsHost || "not identified"));
+  L.push("");
+  var hostSteps = DNS_HOST_STEPS[r.dnsHost];
+  if (hostSteps) {
+    L.push(hostSteps);
+  } else {
+    L.push("Your nameservers are " + (r.ns.join(", ") || "not readable") + ", which this pack does not");
+    L.push("recognise. Every DNS host has the same shape: find the DNS or DNS zone editor");
+    L.push("for the domain, add a record, choose type TXT, paste the Name and Value exactly");
+    L.push("as written in dns-records.txt, and save.");
+  }
+  L.push("");
+  L.push("Two things that go wrong most often:");
+  L.push("");
+  L.push("  1. The Name field. Some hosts want the full name (_dmarc." + r.domain + "),");
+  L.push("     some want only the part before the domain (_dmarc). If the host shows the");
+  L.push("     domain greyed out after the field, enter only _dmarc.");
+  L.push("  2. Quotes. Route 53 and Google Cloud DNS require the value in double quotes.");
+  L.push("     Most others reject the record if you include them. The value in");
+  L.push("     dns-records.txt has no quotes — add them only if your host demands it.");
+  L.push("");
+  L.push("## Your mail provider: " + (r.mailProvider || "not identified"));
+  L.push("");
+  L.push("MX records point at: " + (r.mx.map(function (m) { return m.pref + " " + m.host; }).join(", ") || "none"));
+  L.push("");
+  var dkimSteps = DKIM_STEPS[r.mailProvider];
+  if (dkimSteps) {
+    L.push("### Turning on DKIM");
+    L.push("");
+    dkimSteps.forEach(function (s, i) {
+      L.push((i + 1) + ". " + s.replace("{domain}", r.domain));
+    });
+  } else {
+    L.push("### Turning on DKIM");
+    L.push("");
+    L.push("Ask your mail provider for the DKIM selector and public key for " + r.domain + ",");
+    L.push("or look for \"DKIM\" or \"email authentication\" in their admin console. Publish");
+    L.push("the key as a TXT record at <selector>._domainkey." + r.domain + ".");
+    L.push("");
+    L.push("If your provider already signs your mail, they can tell you the selector name.");
+    L.push("This check tried " + r.checks.dkim.tried + " common selectors and found " +
+      (r.checks.dkim.present ? "a key at " + r.checks.dkim.selectors.map(function (s) { return s.selector; }).join(", ") : "none") + ".");
+  }
+  L.push("");
+  L.push("## DNSSEC");
+  L.push("");
+  if (r.checks.dnssec.earned === 10) {
+    L.push("Already on and validating. Nothing to do.");
+  } else {
+    L.push("Turn DNSSEC on at your DNS host (" + (r.dnsHost || "your host") + "). It gives you a DS");
+    L.push("record; add that DS record at your registrar, where the domain is registered.");
+    L.push("Both halves are required — DNSSEC with no DS record at the registrar does nothing.");
+    L.push("");
+    L.push("Do this after the DMARC work, not before. A DNSSEC mistake takes the whole");
+    L.push("domain offline, including your website.");
+  }
+  L.push("");
+  return L.join("\n");
+}
+
+function monitoringFile(r) {
+  var L = [];
+  L.push("# Monitoring plan for " + r.domain);
+  L.push("");
+  L.push("## What arrives");
+  L.push("");
+  L.push("Once your DMARC record has a rua address, receivers send you a compressed XML");
+  L.push("report once a day. It is not readable by hand. Two ways to read it:");
+  L.push("");
+  L.push("  - Your DNS host may do it for you. Cloudflare's DMARC Management is free and");
+  L.push("    publishes a rua address it owns, then shows you the sources in a dashboard.");
+  L.push("  - Or use any DMARC report reader and point it at the mailbox.");
+  L.push("");
+  L.push("## What to look for, in order");
+  L.push("");
+  L.push("1. Every source that sends as " + r.domain + ". Each one has an IP and usually a");
+  L.push("   hostname. You are looking for the ones you recognise.");
+  L.push("2. For each recognised source: does it pass SPF, DKIM, or both? A source that");
+  L.push("   passes neither will be rejected once you enforce. That is the list you fix");
+  L.push("   first.");
+  L.push("3. For each unrecognised source: that is someone sending as your domain. Note");
+  L.push("   the volume. It is the number that tells you whether this was worth doing.");
+  L.push("");
+  L.push("## The weekly check, five minutes");
+  L.push("");
+  L.push("  - Any new source appear? Recognise it or not?");
+  L.push("  - Any recognised source that stopped passing?");
+  L.push("  - Re-run " + RECHECK + r.domain + " and confirm the score has not");
+  L.push("    gone backwards — a record edited by someone else is the most common way");
+  L.push("    this breaks.");
+  L.push("");
+  L.push("## What you are not being told");
+  L.push("");
+  L.push("DMARC reports tell you about mail that reached a receiver. They do not tell you");
+  L.push("about mail that was already blocked before the report, and they do not tell you");
+  L.push("whether a specific person was fooled. No public DNS check can tell you that,");
+  L.push("including this one.");
+  L.push("");
+  return L.join("\n");
+}
+
+function rollbackFile(r) {
+  var L = [];
+  L.push("# If mail breaks after you enforce");
+  L.push("");
+  L.push("Symptom: your own mail starts bouncing, or lands in spam, or a customer says");
+  L.push("they did not get an invoice.");
+  L.push("");
+  L.push("## The one-line rollback");
+  L.push("");
+  L.push("Change your DMARC record back to p=none. Nothing else. Leave SPF and DKIM alone.");
+  L.push("");
+  L.push("  _dmarc." + r.domain + "  TXT  \"v=DMARC1; p=none; rua=mailto:" + dmarcRua(r.domain) + "; fo=1\"");
+  L.push("");
+  L.push("That takes effect within the record's TTL, usually an hour. Mail flows again.");
+  L.push("");
+  L.push("## Then find the sender, do not stay at p=none");
+  L.push("");
+  L.push("Open the reports for the days around the change. The source that started");
+  L.push("failing is the one you missed. Two fixes, in order of preference:");
+  L.push("");
+  L.push("  1. Turn on DKIM for that sender. DKIM survives forwarding, so it is the more");
+  L.push("     reliable of the two.");
+  L.push("  2. Add the sender's include to SPF. Watch the lookup count — it must stay at");
+  L.push("     10 or below or SPF stops working entirely.");
+  L.push("");
+  L.push("Then go back to quarantine, wait a week, and go to reject again.");
+  L.push("");
+  L.push("## What not to do");
+  L.push("");
+  L.push("Do not delete the DMARC record to \"fix\" a delivery problem. A missing record");
+  L.push("is the state you started in: anyone can send as you, and nothing tells you");
+  L.push("when they do.");
+  L.push("");
+  return L.join("\n");
+}
+
+function reportHtml(r) {
+  var recs = buildRecords(r);
+  var rows = recs.map(function (rec) {
+    if (rec.type === "NOTE") {
+      return "<tr><td>" + rec.step + "</td><td colspan=3><b>Action:</b> " + esc(rec.value) +
+        "<br><span class=muted>" + esc(rec.why) + "</span></td></tr>";
+    }
+    return "<tr><td>" + rec.step + "</td><td><code>" + esc(rec.type) + "</code></td><td><code>" +
+      esc(rec.name) + "</code></td><td><code>" + esc(rec.value) + "</code><br><span class=muted>" +
+      esc(rec.why) + "</span></td></tr>";
+  }).join("");
+
+  var checks = r.order.map(function (id) {
+    var c = r.checks[id];
+    return "<tr><td>" + esc(c.title) + "</td><td class=" + c.level + ">" + c.earned + " / " + c.weight +
+      "</td><td><code>" + esc(c.found) + "</code></td></tr>";
+  }).join("");
+
+  return "<!doctype html><html lang=en><meta charset=utf-8><title>Email authentication report — " +
+    esc(r.domain) + "</title><style>" +
+    "body{font:15px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:860px;margin:40px auto;padding:0 20px;color:#1a1f26}" +
+    "h1{font-size:26px;margin:0 0 4px}h2{font-size:17px;margin:32px 0 8px;border-bottom:1px solid #e3e7ec;padding-bottom:6px}" +
+    "table{width:100%;border-collapse:collapse;margin:8px 0}td,th{text-align:left;padding:7px 8px;border-bottom:1px solid #eef1f4;vertical-align:top;font-size:13px}" +
+    "th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#6b7683}" +
+    "code{font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#f4f6f8;padding:1px 4px;border-radius:3px;word-break:break-all}" +
+    ".muted{color:#6b7683;font-size:12px}.pass{color:#0a7a3f;font-weight:600}.warn{color:#9a6200;font-weight:600}.fail{color:#b3261e;font-weight:600}" +
+    ".banner{border-left:4px solid #b3261e;background:#fdf3f2;padding:14px 16px;margin:16px 0}" +
+    "@media print{body{margin:0}h2{page-break-after:avoid}}" +
+    "</style><h1>Email authentication report</h1><p class=muted>" + esc(r.domain) +
+    " · checked " + isoDate(new Date()) + " · score " + r.score + "/100</p>" +
+    "<div class=banner><b>" + esc(r.verdict.headline) + "</b><br>" + esc(r.verdict.plain) + "</div>" +
+    "<h2>What the records say today</h2><table><tr><th>Check</th><th>Points</th><th>Found</th></tr>" +
+    checks + "</table>" +
+    "<h2>What to publish</h2><table><tr><th>#</th><th>Type</th><th>Name</th><th>Value</th></tr>" +
+    rows + "</table>" +
+    "<h2>Method</h2><p class=muted>Every value above was read from public DNS for " + esc(r.domain) +
+    " on " + isoDate(new Date()) + " using DNS-over-HTTPS. No port scanning, no probing, no access to any system. " +
+    "Re-check any time at https://spoofcheck.surge.sh/?d=" + esc(r.domain) + "</p></html>";
+}
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+    return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c];
+  });
+}
+
+function generate(r, tier) {
+  var files = [];
+  files.push({name: "dns-records.txt", content: dnsRecordsFile(r), mime: "text/plain"});
+  files.push({name: "recheck.txt", content:
+    "Re-check " + r.domain + " after the records resolve:\n\n" +
+    RECHECK + r.domain + "\n" +
+    RECHECK_MIRROR + r.domain + "\n\n" +
+    "This link re-runs the same checks against live DNS. It is the only proof that\n" +
+    "matters — a record that is not published is not protection.\n", mime: "text/plain"});
+
+  if (tier === "full") {
+    files.push({name: "rollout-plan.md", content: rolloutFile(r), mime: "text/markdown"});
+    files.push({name: "provider-steps.md", content: providerFile(r), mime: "text/markdown"});
+    files.push({name: "monitoring.md", content: monitoringFile(r), mime: "text/markdown"});
+    files.push({name: "rollback.md", content: rollbackFile(r), mime: "text/markdown"});
+    files.push({name: "report.html", content: reportHtml(r), mime: "text/html"});
+  } else {
+    files.push({name: "rollout-plan.md", content: rolloutFile(r), mime: "text/markdown"});
+  }
+  return files;
+}
+
+var api = {generate: generate, buildRecords: buildRecords, mtaStsPolicy: mtaStsPolicy,
+           dnsRecordsFile: dnsRecordsFile, reportHtml: reportHtml};
+if (typeof module !== "undefined" && module.exports) module.exports = api;
+else root.SpoofPack = api;
+
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+
+<script>
+(function () {
+"use strict";
+
+var OUR_ADDRESS = "0xBb112f5e6197F227e4C79AC732a9CA69c07310f6";
+var USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
+var TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+var PRICES = {records: 99, full: 299};
+var PRICE_UNITS = {records: 99000000n, full: 299000000n};
+var QRS = {records: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAT4AAAE+AQAAAAA8Q0GdAAAC6ElEQVR42u1bUWolMQwzmwPMkXL1OVIOEPDGkpw+Fhb6W9FhKK8z70e1LctyGvm9a8fvF3/+F1eca+Sb+e4n64553sTz5prnrtcx95/45vUTvhgFLbNQA2PDf8d5WJDPkzzP/VAXNGA/YE+It/4UL+M+Vgxb1PUZGf6ez4SPD+mNmvE9Nwu5ajmKHlxRCxp+VnBR5hXuwEPPugaHr/m/25PDeS1AI3WDvSur0cjU4gzrOpTST+op2CzXfeuHOrbYG127lEvxGPmNlG7IZoDJPgXiQqUjsQf4vP4mhnWNZEYtAym0SnWu6top4JYcDm120rgUOINeeEugLjUvvwwfSPKkJEOUi8QgTcHqkKZ2qMnhTdoIfSrnOXmFZV0jzzVtgdlY0T15WbJZ3gJHqgfaFkQ4Qs+092MzDR2QKCSxhlzyLGg1OPZr8nbARWGsQ5N1w3ecPiTMmOSPhk0webKjGU6aizNXgM3i+kgAHpBthqiHjEMWuHwk1nhbK4Yz12iblF37mgm0U6jcLBXpFZ8bpqh6NIqat59KaQ6nGY4ax2fyGOrdUpGStZJ46ZuR0sl1jnUdn3W941or9JFM65pi7JEI74Y16SOB3V9THT45YA7JEvkJNJfkHNp1rq2BusI6vhY9k94R3SRLDifk6s6PVgCbkqymD9OZqyfK7H1uav2RnQymey7ENz93fF3X2nn5ZTjNE6544BZ+bbQlU9OyczWV5T/ekfqX5cwlWxh9qmLdm3qyNyjdEvW4upR2yiMdrj7uuOeCdZbZi/u2VlKLAE8//MW+Y/YKYNI/ZL+WCPfcc2X2eos6vDcggm/pFso2eSRL7sxF7KYzl84qaL8j76hfLSZ8ep5L6W01I8slyP3V9mwhY7ri81Th1qHKMD2Xcs8WdnpTqq2Zrl7KXe5o1VXqdMtIea+D6nu2MPqccHCpR2tlP54nrzRNi7g0aWbP11p1mZ4tZFaPD2naQX9tzxb+/tOA/xf/ArqfyqIw3bFQAAAAAElFTkSuQmCC", full: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAT4AAAE+AQAAAAA8Q0GdAAAC10lEQVR42u1bQW7kMAwTNg/wk/x1PykPMKC1SMrTwx56LbdBMEhcXxhLFEW7kd+7dvxO/PkT3zjXU4/xvDPfuWugxhOveJv7T3zz+gkTAS3zyUWMz4sPVmDPM37x6oeaAGvlxwJ8foq1xwmA+g6PLeoDLQ7MAzbGwVu/HPFGjQiPreEaPM8V/KaoCa2QjsruB2leyw2WM81rcHjx2L9vTw7ndbAP/IK0ibfYbHSJM8zrUEiP1CjYjGSuam4X4WStoutTtiRegvy2weSGbJYsypAoKNZcdEqXM2HX7Yd64UYuc6GLvSuwz0MKuCGHP12UibSe+SkgUFm8/CK8xFhM0njRGimuBoMatcjcMq+BHWD5qpjXoGNet0JbV5VlPzD4HdlMNfoDEPW6m68gufmxGWn8rvjXjvtkdEChOaoUdZrqsrXWJHaZKpaKlMKMiQwzoQQ5yQ2ekqNK6WKdKls35lnOlqUihVU4yV0U5Gyuk6sPR8UQtWzS4u34YibQTqGr5li52gGWROkShqTm7eilSG+Tx9iG7OYxesWG3cfbIlymWTLa81qIjvWa1hkV6Y5rrdBHcs3rxbVW2WqRRh8JDffy1OFU2je720+guSTn0M8PF2N/1Dg9JXpHdJMsHaQWZvM6KpuSbHQk+HUfhTHbSJm0Rnt3T5sjpn64OsoIdRxsOTHF00vhWkuNYx9kd8CnZKplXnOh2WZSn2iPT/XLtOfiwYwPZO53kL0hzv3yWkIUuRwxu9nUOY3w3OeiMMt7MKOtldRGgKcfvihKe6On1SnqtUS4pR8+tIV9g5yBfeFb9tdMammViNtzEburl3IXOrTrkZ8/ddZ7nkth1VbnNdl53YW2PVv4dkcp/x9Ix/Jd63l9s7ipjeN2cpZiOp+ygy5tk4FGyiJq43OkZDM2XMHGk9vZw/PklXar5Qlrt4sKTdHue7aQCpzV6h4etvVSfv9p4H+Z+BdwANSevJfEmQAAAABJRU5ErkJggg=="};
+// Card rail. Empty productId = USDC only, which is what ships today. Fill both from the
+// Gumroad product (the product id is shown in the License key block while editing) and
+// the card block appears; nothing else changes.
+var GUMROAD = Object.assign({productId: "", url: "", price: ""}, window.__GUMROAD_OVERRIDE || {});
+var RPCS = ["https://mainnet.base.org", "https://base-rpc.publicnode.com", "https://1rpc.io/base"];
+
+var $ = function (id) { return document.getElementById(id); };
+var esc = function (s) {
+  return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+    return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c];
+  });
+};
+
+var current = null;
+var tier = "records";
+var paid = false;
+
+/* ------------------------------------------------------------ render */
+
+function render(r) {
+  current = r;
+  var v = r.verdict;
+
+  var vb = $("verdict");
+  vb.className = "verdict v-" + v.level;
+  vb.innerHTML = '<p class="label">' + esc(v.label) + '</p>' +
+    '<h2>' + esc(v.headline) + '</h2>' +
+    '<p>' + esc(v.plain) + '</p>';
+
+  var cb = $("costBlock");
+  if (v.cost && v.cost.length) {
+    cb.innerHTML = '<div class="cost"><h3>What that costs a business</h3><ul>' +
+      v.cost.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul></div>";
+  } else {
+    cb.innerHTML = "";
+  }
+
+  var cav = $("caveats");
+  cav.innerHTML = (v.caveats || []).map(function (c) {
+    return '<div class="caveat">' + esc(c) + "</div>";
+  }).join("");
+
+  $("scoreNum").textContent = r.score;
+  $("scoreMeta").innerHTML = "Record health, grade " + r.grade + " · " +
+    esc(r.domain) + " · " +
+    (r.mailProvider ? "mail via " + esc(r.mailProvider) : "no mail provider identified") +
+    (r.dnsHost ? " · DNS at " + esc(r.dnsHost) : "") +
+    "<br>Checked " + new Date(r.checkedAt).toLocaleString() + " · " + r.stats.queries + " DNS lookups";
+
+  $("checks").innerHTML = r.order.map(function (id) {
+    var c = r.checks[id];
+    return '<div class="check">' +
+      '<div class="top"><span class="name">' + esc(c.title) + '</span>' +
+      '<span class="pill p-' + c.level + '">' +
+        (c.level === "pass" ? "Good" : c.level === "warn" ? "Weak" : "Missing") + '</span>' +
+      '<span class="pts">' + c.earned + " / " + c.weight + '</span></div>' +
+      '<div class="row"><span class="k">Found</span><span class="v"><code>' + esc(c.found) + '</code></span></div>' +
+      '<div class="row"><span class="k">What good looks like</span><span class="v">' + esc(c.good) + '</span></div>' +
+      '<div class="row"><span class="k">Why it matters</span><span class="v">' + esc(c.why) + '</span></div>' +
+      '<div class="row"><span class="k">The fix</span><span class="v">' + esc(c.fix) + '</span></div>' +
+      '</div>';
+  }).join("");
+
+  var raw = [];
+  raw.push('<div><span class="lbl">Nameservers</span>' + esc(r.ns.join(", ") || "none") + "</div>");
+  raw.push('<div><span class="lbl">MX</span>' + esc(r.mx.map(function (m) { return m.pref + " " + m.host; }).join(", ") || "none") + "</div>");
+  raw.push('<div><span class="lbl">Apex TXT</span>' + esc(r.apexRecords.join(" | ") || "none") + "</div>");
+  raw.push('<div><span class="lbl">_dmarc TXT</span>' + esc(r.checks.dmarc.record || "none") + "</div>");
+  raw.push('<div><span class="lbl">DKIM selectors found</span>' + esc(r.checks.dkim.selectors.map(function (s) { return s.selector; }).join(", ") || "none of " + r.checks.dkim.tried) + "</div>");
+  raw.push('<div><span class="lbl">_mta-sts TXT</span>' + esc(r.checks["mta-sts"].record || "none") + "</div>");
+  raw.push('<div><span class="lbl">_smtp._tls TXT</span>' + esc(r.checks["tls-rpt"].record || "none") + "</div>");
+  raw.push('<div><span class="lbl">Resolvers used</span>' + esc(Object.keys(r.stats.sources).map(function (k) { return k + " (" + r.stats.sources[k] + ")"; }).join(", ")) + "</div>");
+  $("raw").innerHTML = raw.join("");
+
+  $("result").hidden = false;
+
+  var todo = SpoofPack.buildRecords(r);
+  if (!todo.length) {
+    $("offer").hidden = true;
+    $("nothingToFix").hidden = false;
+  } else {
+    $("nothingToFix").hidden = true;
+    $("offer").hidden = false;
+    $("offerSub").textContent = "Built from the " + r.stats.queries + " records we just read for " + r.domain + ". " +
+      (r.checks.dmarc.present && r.checks.dmarc.policy === "reject"
+        ? "Your DMARC policy is already the strongest setting — the pack covers what is left."
+        : "The first record in the pack is the one that stops forgery.");
+  }
+
+  var url = new URL(location.href);
+  url.searchParams.set("d", r.domain);
+  history.replaceState(null, "", url.toString());
+
+  document.title = r.domain + " — " + v.label + " · SpoofCheck";
+}
+
+function fail(msg) {
+  var vb = $("verdict");
+  vb.className = "verdict v-high";
+  vb.innerHTML = '<p class="label">Check did not run</p><h2>' + esc(msg) + "</h2>" +
+    '<p>Nothing was changed and nothing was sent. Try the domain again, without https:// or a path.</p>';
+  $("result").hidden = false;
+  $("costBlock").innerHTML = "";
+  $("caveats").innerHTML = "";
+  $("checks").innerHTML = "";
+  $("raw").innerHTML = "";
+  $("scoreNum").textContent = "—";
+  $("scoreMeta").textContent = "";
+  $("offer").hidden = true;
+}
+
+/* ------------------------------------------------------------ check */
+
+function check(domain) {
+  var btn = $("checkBtn");
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span>Reading DNS…';
+  $("result").hidden = true;
+  $("offer").hidden = true;
+  $("pay").hidden = true;
+  $("pack").hidden = true;
+  paid = false;
+
+  SpoofCheck.run(domain).then(function (r) {
+    render(r);
+  }).catch(function (e) {
+    fail(e && e.message ? e.message : "The check did not complete.");
+  }).then(function () {
+    btn.disabled = false;
+    btn.textContent = "Check my domain";
+  });
+}
+
+$("checkForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var d = $("domainInput").value.trim();
+  if (!d) { $("domainInput").focus(); return; }
+  check(d);
+});
+
+/* ------------------------------------------------------------ payment */
+
+function rpc(body) {
+  var i = 0;
+  function attempt() {
+    if (i >= RPCS.length) return Promise.reject(new Error("No Base RPC answered. Check your connection and try again."));
+    var url = RPCS[i++];
+    return fetch(url, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(body)})
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j.error) throw new Error(j.error.message || "rpc error");
+        return j.result;
+      })
+      .catch(function () { return attempt(); });
+  }
+  return attempt();
+}
+
+function padAddr(a) { return "0x" + "0".repeat(24) + a.toLowerCase().slice(2); }
+
+function verifyTx(hash) {
+  var tx = String(hash || "").trim();
+  if (!/^0x[0-9a-fA-F]{64}$/.test(tx)) {
+    return Promise.reject(new Error("That is not a transaction hash — it should be 0x followed by 64 characters."));
+  }
+  return rpc({jsonrpc: "2.0", id: 1, method: "eth_getTransactionReceipt", params: [tx]}).then(function (receipt) {
+    if (!receipt) throw new Error("The chain has no record of that hash yet. If you just sent it, wait a minute and try again.");
+    if (receipt.status !== "0x1") throw new Error("That transaction failed on chain, so nothing was transferred.");
+    var got = 0n;
+    (receipt.logs || []).forEach(function (log) {
+      if (!log.address || log.address.toLowerCase() !== USDC.toLowerCase()) return;
+      if (!log.topics || log.topics[0] !== TRANSFER_TOPIC) return;
+      if (log.topics.length < 3) return;
+      if (log.topics[2].toLowerCase() !== padAddr(OUR_ADDRESS)) return;
+      got += BigInt(log.data);
+    });
+    if (got === 0n) throw new Error("That transaction did not send USDC to the address on this page. Check the address and the network.");
+    if (got < PRICE_UNITS[tier]) {
+      throw new Error("That transaction sent " + (Number(got) / 1e6).toFixed(2) + " USDC; this pack is " +
+        PRICES[tier] + ".00. Send the difference and unlock with the second hash.");
+    }
+    return Number(got) / 1e6;
+  });
+}
+
+function verifyGumroad(key) {
+  var k = String(key || "").trim();
+  if (!k) return Promise.reject(new Error("Paste the license key from your Gumroad receipt."));
+  if (!GUMROAD.productId) return Promise.reject(new Error("Card checkout is not configured on this page yet."));
+  return fetch("https://api.gumroad.com/v2/licenses/verify", {
+    method: "POST",
+    headers: {"content-type": "application/x-www-form-urlencoded"},
+    body: new URLSearchParams({
+      product_id: GUMROAD.productId,
+      license_key: k,
+      increment_uses_count: "false"
+    }).toString()
+  }).then(function (res) { return res.json(); }).catch(function () {
+    throw new Error("Gumroad did not answer. Check your connection and try again.");
+  }).then(function (j) {
+    if (!j || !j.success) throw new Error((j && j.message) || "Gumroad does not recognise that license key.");
+    var p = j.purchase || (j.purchases && j.purchases[0]) || {};
+    if (p.refunded || p.chargebacked || (p.disputed && !p.dispute_won)) {
+      throw new Error("That license was refunded or disputed, so it no longer unlocks the pack.");
+    }
+    if (p.subscription_cancelled_at || p.subscription_ended_at || p.subscription_failed_at) {
+      throw new Error("That membership has ended, so the license no longer unlocks the pack.");
+    }
+    return true;
+  });
+}
+
+function openPay(which) {
+  if (!current) return;
+  tier = which;
+  $("pay").hidden = false;
+  $("payTitle").textContent = which === "full" ? "Migration pack" : "Records pack";
+  $("payAmt").textContent = PRICES[which] + ".00 USDC on Base";
+  $("payAddr").textContent = OUR_ADDRESS;
+  $("qr").src = QRS[which];
+  $("qr").alt = "QR code for " + PRICES[which] + " USDC on Base";
+  $("txHash").value = "";
+  $("payStatus").textContent = "";
+  $("payStatus").className = "status";
+  $("pay").scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+document.querySelectorAll("[data-tier]").forEach(function (b) {
+  b.addEventListener("click", function () { openPay(b.getAttribute("data-tier")); });
+});
+
+$("verifyBtn").addEventListener("click", function () {
+  var st = $("payStatus");
+  st.className = "status";
+  st.textContent = "Checking the chain…";
+  $("verifyBtn").disabled = true;
+  verifyTx($("txHash").value).then(function (amount) {
+    st.className = "status ok";
+    st.textContent = "Paid — " + amount.toFixed(2) + " USDC received. Your pack is below.";
+    unlock("usdc");
+  }).catch(function (e) {
+    st.className = "status err";
+    st.textContent = e.message;
+  }).then(function () { $("verifyBtn").disabled = false; });
+});
+
+$("licenseBtn").addEventListener("click", function () {
+  var st = $("cardStatus");
+  st.className = "status";
+  st.textContent = "Checking the license…";
+  $("licenseBtn").disabled = true;
+  verifyGumroad($("licenseKey").value).then(function () {
+    st.className = "status ok";
+    st.textContent = "License accepted. Your pack is below.";
+    unlock("card");
+  }).catch(function (e) {
+    st.className = "status err";
+    st.textContent = e.message;
+  }).then(function () { $("licenseBtn").disabled = false; });
+});
+
+function unlock(via) {
+  if (!current) return;
+  paid = true;
+  var files = SpoofPack.generate(current, tier);
+  var desc = {
+    "dns-records.txt": "The exact records to paste, in the order to apply them",
+    "recheck.txt": "The link that proves it worked",
+    "rollout-plan.md": "The staged rollout with real dates",
+    "provider-steps.md": "Where to click on your DNS host and mail provider",
+    "monitoring.md": "What to look for in the reports, week by week",
+    "rollback.md": "The one-line rollback if mail breaks",
+    "report.html": "A printable report for your IT person"
+  };
+  $("files").innerHTML = files.map(function (f, i) {
+    return '<div class="file"><div><div class="nm">' + esc(f.name) + '</div><div class="ds">' +
+      esc(desc[f.name] || "") + " · " + f.content.length + " bytes</div></div>" +
+      '<a href="#" data-i="' + i + '">Download</a></div>';
+  }).join("");
+  $("files").querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var f = files[Number(a.getAttribute("data-i"))];
+      download(f.name, f.content, f.mime);
+    });
+  });
+  $("packSub").textContent = (via === "card" ? "Paid by card" : "Paid in USDC") + " · " +
+    (tier === "full" ? "Migration pack" : "Records pack") + " · " + current.domain +
+    " · generated " + new Date().toLocaleDateString();
+  $("pack").hidden = false;
+  $("pack").scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+function download(name, content, mime) {
+  var blob = new Blob([content], {type: mime + ";charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+}
+
+/* ------------------------------------------------------------ card rail */
+
+function initCard() {
+  if (!GUMROAD.productId) return;
+  $("cardBlock").hidden = false;
+  if (GUMROAD.price) $("cardPrice").textContent = GUMROAD.price;
+  if (GUMROAD.url) $("cardLink").href = GUMROAD.url;
+  else $("cardLink").hidden = true;
+  $("railNote").textContent = "Two rails: USDC on Base, verified in your browser against the chain, or a card through Gumroad.";
+}
+
+/* ------------------------------------------------------------ boot */
+
+$("railNote").textContent = "Card payments are not switched on yet. The card rail is built and turns on with one product id; today the only rail that works is USDC on Base. The check itself is free and always will be.";
+initCard();
+
+var qd = new URL(location.href).searchParams.get("d");
+if (qd) {
+  $("domainInput").value = qd;
+  check(qd);
+} else {
+  $("domainInput").focus();
+}
+
+})();
+</script>
+</body>
+</html>

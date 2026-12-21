@@ -1,7 +1,8 @@
 # Public records, made readable
-> Two free, no-signup checkers built from real public data: a contractor permit lookup covering
-> 35,266 contractors and 578,000 building permits in six US metros, and an AI-search readiness score
-> for any web page. Nothing is uploaded; both run in the visitor's browser.
+> Three free, no-signup checkers built from real public data: a contractor permit lookup covering
+> 35,266 contractors and 578,000 building permits in six US metros, an AI-search readiness score
+> for any web page, and an email-spoofing check for any domain. Nothing is uploaded; all three run
+> in the visitor's browser.
 
 ## What this is
 - /lookup/ — search a contractor and see every building permit they have pulled, from the city
@@ -11,6 +12,11 @@
   agree on the business's identity.
 - /study/ — a measured study: 34 US law-firm websites scored with the same rubric. Median 63/100.
   None publish llms.txt, none use FAQPage schema, and all 34 allow every AI crawler.
+- /email/ — type a domain and see in ten seconds whether anyone can send email that appears to come
+  from it. Reads SPF (and its DNS lookup cost), DMARC (and its policy), DKIM on 36 common selectors,
+  DNSSEC, MTA-STS and TLS reporting from public DNS over DNS-over-HTTPS, in the browser. States plainly
+  whether the domain can be impersonated and what that costs a business. No port scanning, no probing.
+  Paid: a $99 records pack and a $299 migration pack generated from the buyer's real records.
 - /pay/ — the $399 AI-search readiness pack: schema.jsonld, llms.txt, five answer blocks and a 90-day
   plan, generated from the buyer's own page after a USDC-on-Base payment is verified on chain.
 
