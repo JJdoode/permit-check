@@ -316,10 +316,15 @@ function dohOnce(base, name, type) {
   var url = base === CF
     ? CF + "?name=" + encodeURIComponent(name) + "&type=" + type
     : GOOGLE + "?name=" + encodeURIComponent(name) + "&type=" + type;
-  return fetch(url, {headers: {accept: "application/dns-json"}}).then(function (r) {
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    return r.json();
-  });
+  var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 5000) : null;
+  function done() { if (timer) clearTimeout(timer); }
+  return fetch(url, {headers: {accept: "application/dns-json"}, signal: ctrl ? ctrl.signal : undefined})
+    .then(function (r) {
+      done();
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }, function (e) { done(); throw e; });
 }
 
 function resolve(name, type) {
@@ -1601,6 +1606,9 @@ function check(domain) {
   var btn = $("checkBtn");
   btn.disabled = true;
   btn.innerHTML = '<span class="spin"></span>Reading DNS…';
+  var slow = setTimeout(function () {
+    if (btn.disabled) btn.innerHTML = '<span class="spin"></span>Still reading — this domain\'s DNS is slow';
+  }, 4500);
   $("result").hidden = true;
   $("offer").hidden = true;
   $("pay").hidden = true;
@@ -1612,6 +1620,7 @@ function check(domain) {
   }).catch(function (e) {
     fail(e && e.message ? e.message : "The check did not complete.");
   }).then(function () {
+    clearTimeout(slow);
     btn.disabled = false;
     btn.textContent = "Check my domain";
   });

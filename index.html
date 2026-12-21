@@ -3,87 +3,309 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Public records, made readable — free contractor and AI-readiness checkers</title>
-<meta name="description" content="Free tools built from 578,000 building permits and 35,266 contractors in six US metros, plus a free score of how well AI assistants can read your website. No signup, no tracking, nothing uploaded.">
+<title>Plain Record — public records, made plain</title>
+<meta name="description" content="Plain Record reads public records and turns them into files a local business can use: free contractor-permit, AI-readiness and email checks, and paid files from $19 to $599.">
 <link rel="canonical" href="https://jjdoode.github.io/permit-check/">
+<meta property="og:title" content="Plain Record — public records, made plain">
+<meta property="og:description" content="Free checkers for contractor permits, AI readability and email spoofing. Paid files from $19 to $599. No accounts, no tracking.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jjdoode.github.io/permit-check/">
 <style>
-:root{--ink:#12161c;--muted:#5c6672;--line:#e3e7ec;--bg:#fbfcfd;--accent:#0b5fff;--good:#0a7d4f}
+:root{--ink:#12161c;--muted:#5c6672;--line:#e3e7ec;--bg:#fbfcfd;--accent:#0b5fff;--good:#0a7d4f;--pr-max:900px}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:760px;margin:0 auto;padding:56px 24px 80px}
-h1{font-size:38px;line-height:1.15;letter-spacing:-.02em;margin:0 0 14px}
-h2{font-size:20px;letter-spacing:-.01em;margin:0 0 6px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+h1{font-size:clamp(32px,5.2vw,46px);line-height:1.1;letter-spacing:-.028em;margin:0 0 16px;font-weight:760}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.2;letter-spacing:-.02em;margin:0 0 8px;font-weight:720}
+h3{font-size:17px;letter-spacing:-.01em;margin:0 0 6px;font-weight:680}
 p{margin:0 0 14px}
-.lede{font-size:19px;color:var(--muted);margin-bottom:34px}
-.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-.cards{display:grid;gap:16px;margin:0 0 40px}
-@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
-.card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 22px 20px;transition:border-color .15s,transform .15s}
+a{color:var(--accent)}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:650}
+.hero{padding:56px 0 20px}
+.lede{font-size:19px;color:#39424d;margin:0 0 24px;max-width:66ch}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:13px 22px;border-radius:9px;font-weight:650;font-size:15.5px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #ccd3da}
+.fine{font-size:13.5px;color:var(--muted);margin:0}
+section{padding:44px 0 8px;border-top:1px solid var(--line);margin-top:40px}
+section:first-of-type{border-top:0;margin-top:0}
+.sub{color:var(--muted);font-size:16.5px;max-width:68ch;margin:0 0 22px}
+.who{display:grid;gap:14px;margin:20px 0 0}
+@media(min-width:720px){.who{grid-template-columns:1fr 1fr 1fr}}
+.who>div{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px}
+.who p{font-size:14.5px;color:var(--muted);margin:0 0 10px}
+.who .go{margin:0;font-size:14px;font-weight:650}
+.who .go a{text-decoration:none}
+.cards{display:grid;gap:14px;margin:0}
+@media(min-width:720px){.cards{grid-template-columns:1fr 1fr 1fr}}
+.card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px;transition:border-color .15s,transform .15s}
 .card:hover{border-color:#b9c4d2;transform:translateY(-1px)}
-.card p{color:var(--muted);font-size:14.5px;margin:6px 0 0}
-.card .go{color:var(--accent);font-size:14px;font-weight:600;margin-top:12px;display:block}
-.stat{font-variant-numeric:tabular-nums}
-.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:0 0 18px}
+.card .n{font-size:26px;font-weight:750;letter-spacing:-.03em;font-variant-numeric:tabular-nums;display:block;margin:0 0 2px}
+.card .l{font-size:12.5px;color:var(--muted);display:block;margin:0 0 12px}
+.card p{font-size:14.5px;color:var(--muted);margin:0 0 10px}
+.card .go{color:var(--accent);font-size:14px;font-weight:650;margin:0}
+.box{background:#fff;border:1px solid var(--line);border-radius:13px;padding:22px;margin:0 0 16px}
 .box p:last-child{margin-bottom:0}
 table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0 0}
-th,td{text-align:left;padding:7px 0;border-bottom:1px solid var(--line)}
-th{font-weight:600;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
-td.num{text-align:right;font-variant-numeric:tabular-nums}
-a{color:var(--accent)}
-footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+th,td{text-align:left;padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:650;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big{display:flex;gap:24px;flex-wrap:wrap;margin:18px 0 6px}
+.big div{flex:1 1 140px}
+.big b{display:block;font-size:30px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.big span{color:var(--muted);font-size:13px}
+.ladder{list-style:none;padding:0;margin:22px 0 0;counter-reset:r}
+.ladder>li{display:grid;grid-template-columns:38px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.ladder>li:first-child{border-top:0;padding-top:4px}
+.rung-n{width:32px;height:32px;border-radius:50%;background:#eef1f5;color:#39424d;font-weight:750;font-size:14px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.ladder>li.hot .rung-n{background:var(--ink);color:#fff}
+.rung-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 4px}
+.rung-head h3{margin:0}
+.price{font-weight:750;font-size:15px;font-variant-numeric:tabular-nums;color:var(--ink);background:#eef1f5;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.rung-body p{font-size:14.5px;margin:0 0 7px;color:#39424d}
+.rung-body p b{color:var(--ink);font-weight:650}
+.rung-body .go{margin:8px 0 0;font-size:14px;font-weight:650}
+.rung-body .go a{text-decoration:none}
+.tag{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:2px 9px;margin-left:2px;vertical-align:middle}
+.note{background:#f4f7fb;border-left:3px solid var(--accent);border-radius:0 9px 9px 0;padding:14px 18px;font-size:14.5px;color:#39424d;margin:22px 0 0}
+.honest{background:#fff;border:1px solid var(--line);border-radius:13px;padding:22px 24px;margin:0}
+.honest ul{margin:10px 0 0;padding-left:20px}
+.honest li{margin:7px 0;font-size:15px;color:#39424d}
+.faq{margin:18px 0 0}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px 18px;margin:0 0 10px}
+.faq summary{font-weight:650;cursor:pointer;font-size:15.5px}
+.faq p{margin:10px 0 0;font-size:14.5px;color:#39424d}
 code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:13.5px}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://jjdoode.github.io/permit-check/#org",
+      "name": "Plain Record",
+      "url": "https://jjdoode.github.io/permit-check/",
+      "description": "An independent studio that reads public records and turns them into files a local business can use: free contractor-permit, AI-readability and email-spoofing checkers, and paid data files and audits from $19 to $599.",
+      "foundingDate": "2026-12",
+      "knowsAbout": ["public records", "building permits", "AI search readiness", "email authentication", "local market data"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://jjdoode.github.io/permit-check/#site",
+      "url": "https://jjdoode.github.io/permit-check/",
+      "name": "Plain Record",
+      "publisher": { "@id": "https://jjdoode.github.io/permit-check/#org" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the free check really free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The contractor permit lookup, the AI-readiness score and the email-spoofing check are free, need no account, and run in your browser. There is no email gate and no trial." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you have customers I can talk to?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Plain Record is new, and there are no client logos, testimonials or case studies on this site because there are none yet. What we can show you is the work: three working checkers, two measured studies of 34 real websites each, and every dataset naming its own gaps." }
+        },
+        {
+          "@type": "Question",
+          "name": "Where does the data come from?",
+          "acceptedAnswer": { "@type": "Answer", "text": "City permit registers published as public record, public DNS, and the public HTML of websites. Every dataset page names its own gaps: the Austin extract carries no owner names, the Dallas extract no contractor or declared value, the Houston extract no declared value, and Phoenix is thin." }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to a page I paste into the checker?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Nothing leaves your browser. There is no server, no API and no analytics on the checker pages. The HTML you paste is read in the tab and nowhere else." }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
-<div class="wrap">
-  <div class="kicker">Open records · free tools</div>
-  <h1>Public records, made readable.</h1>
-  <p class="lede">Three free checkers built from real public data. No signup, no tracking, nothing you paste leaves your browser.</p>
+<div class="pr-bar"><div class="pr-in"><a class="pr-mark" href=""><i></i>Plain Record</a><nav class="pr-nav"><a href="">All tools</a><a class="pr-hide" href="lookup/">Permit lookup</a><a class="pr-hide" href="ai/">AI readiness</a><a class="pr-hide" href="email/">Email check</a><a class="pr-hide" href="study/">Study</a><a class="pr-cta" href="#ladder">Pricing</a></nav></div></div>
+<main class="wrap">
 
-  <div class="cards">
-    <a class="card" href="lookup/">
-      <h2>Did this contractor ever pull a permit?</h2>
-      <p>Search <span class="stat">35,266</span> contractors and <span class="stat">578,000</span> building permits across Chicago, Austin, Dallas, Houston, Atlanta and Phoenix — straight from the city registers.</p>
-      <span class="go">Open the lookup →</span>
-    </a>
-    <a class="card" href="ai/">
-      <h2>How well can AI read your site?</h2>
-      <p>Paste a page and get a score out of 100 on whether ChatGPT, Perplexity and Gemini can crawl it, read your business facts, and find something worth quoting.</p>
-      <span class="go">Score a page →</span>
-    </a>
-    <a class="card" href="email/">
-      <h2>Can someone send email as your domain?</h2>
-      <p>Type a domain and find out in ten seconds whether anyone can send email that appears to come from it. Reads the SPF, DMARC, DKIM, DNSSEC, MTA-STS and TLS-reporting records that decide it.</p>
-      <span class="go">Check a domain →</span>
-    </a>
-  </div>
+  <section class="hero">
+    <p class="kicker">Public records, made plain</p>
+    <h1>What the public record says about your business.</h1>
+    <p class="lede">City permits, DNS records and your own web pages are all public. Almost nobody can read them. Plain Record reads them and turns them into files you can act on — for local business owners, and for the agencies and suppliers who serve them.</p>
+    <p class="cta"><a class="btn" href="#tools">Start with a free check</a><a class="btn ghost" href="#ladder">See the ladder</a></p>
+    <p class="fine">No signup. No tracking. Nothing you paste leaves your browser.</p>
+  </section>
 
-  <div class="box">
-    <div class="kicker" style="margin-bottom:8px">New · measured 21 Dec 2026</div>
-    <h2>We scored 34 law-firm websites on how AI assistants read them</h2>
-    <p>Median score <strong>63 out of 100</strong>. Every single site lets the AI crawlers in — and almost none gives them anything to quote.</p>
-    <table>
-      <tr><th>What we measured</th><th class="num">Result</th></tr>
-      <tr><td>Sites that block at least one AI crawler</td><td class="num">0 of 34</td></tr>
-      <tr><td>Sites publishing an <code>llms.txt</code></td><td class="num">0 of 34</td></tr>
-      <tr><td>Sites with <code>FAQPage</code> schema</td><td class="num">0 of 34</td></tr>
-      <tr><td>Sites with <code>LocalBusiness</code> schema</td><td class="num">2 of 34</td></tr>
-      <tr><td>Average points earned on “content shaped like an answer”</td><td class="num">7.1 / 20</td></tr>
-    </table>
-    <p style="margin-top:14px"><a href="study/">Read the method and the full table →</a></p>
-  </div>
+  <section id="who">
+    <h2>Ten seconds: are you the customer?</h2>
+    <p class="sub">There are three kinds of buyer here. Pick the one that sounds like you.</p>
+    <div class="who">
+      <div>
+        <h3>You own a local business</h3>
+        <p>You want to know what an AI assistant can actually read on your site, and whether anyone can send email that looks like it came from your domain.</p>
+        <p class="go"><a href="ai/">Score your site free &rarr;</a></p>
+      </div>
+      <div>
+        <h3>You are a contractor or trade</h3>
+        <p>You want to know who is building nearby, what the job is worth, and which general contractor to call before someone else does.</p>
+        <p class="go"><a href="lookup/">Look up a contractor free &rarr;</a></p>
+      </div>
+      <div>
+        <h3>You sell to local businesses</h3>
+        <p>You are an agency, marketer or supplier. You want the data itself, or the audit delivered under your own logo.</p>
+        <p class="go"><a href="#ladder">See the reseller rung &rarr;</a></p>
+      </div>
+    </div>
+  </section>
 
-  <div class="box">
-    <h2>The fix, if you want it done for you</h2>
-    <p>The free checker tells you what is missing. The <strong>$399 pack</strong> is the fix, written from your own page: a valid <code>LocalBusiness</code> schema file, an <code>llms.txt</code>, five answer-shaped blocks for your service pages, and a 90-day publishing order.</p>
-    <p>Paid in USDC on Base. The page verifies your transaction against the chain and generates the pack in your browser — no account, no email, no waiting for a human.</p>
-    <p><a href="pay/">See what is in the pack →</a></p>
-  </div>
+  <section id="tools">
+    <h2>Three free checkers. They are the proof, not the pitch.</h2>
+    <p class="sub">Each one reads a public record and shows its work: what it found, what good looks like, and what to change. No account, no upload, no email gate.</p>
+    <div class="cards">
+      <a class="card" href="lookup/">
+        <span class="n">35,266</span><span class="l">contractors &middot; 578,000 permits &middot; six metros</span>
+        <h3>Did this contractor ever pull a permit?</h3>
+        <p>Search Chicago, Austin, Dallas, Houston, Atlanta and Phoenix straight from the city registers. One self-contained file that works offline.</p>
+        <p class="go">Open the lookup &rarr;</p>
+      </a>
+      <a class="card" href="ai/">
+        <span class="n">100</span><span class="l">points &middot; five checks &middot; same rubric as the $399 audit</span>
+        <h3>How well can AI read your site?</h3>
+        <p>Paste a page and see whether ChatGPT, Perplexity, Claude and Gemini can crawl it, read your business facts, and find something worth quoting.</p>
+        <p class="go">Score a page &rarr;</p>
+      </a>
+      <a class="card" href="email/">
+        <span class="n">10 sec</span><span class="l">SPF &middot; DMARC &middot; DKIM &middot; DNSSEC &middot; MTA-STS</span>
+        <h3>Can someone send email as your domain?</h3>
+        <p>Type a domain and find out whether anyone can send mail that appears to come from it, and exactly which record is missing.</p>
+        <p class="go">Check a domain &rarr;</p>
+      </a>
+    </div>
+  </section>
 
-  <footer>
-    <p>Data comes from city permit registers published as public record: Chicago, Austin, Dallas, Houston, Atlanta and Phoenix. Every dataset page names its own gaps — the Austin extract carries no owner names, the Dallas extract no contractor or declared value.</p>
-    <p>No analytics, no cookies, no third-party scripts. The lookup is one self-contained file that works offline.</p>
-  </footer>
-</div>
+  <section id="evidence">
+    <h2>The evidence: we measured 34 real websites</h2>
+    <p class="sub">Not a survey and not a vendor claim. We fetched 34 US law-firm homepages and their <code>robots.txt</code> once each on 21 December 2026 and scored them with the same five-check rubric the free checker uses.</p>
+    <div class="big">
+      <div><b>63</b><span>median score out of 100</span></div>
+      <div><b>0 / 34</b><span>block an AI crawler</span></div>
+      <div><b>0 / 34</b><span>publish an <code>llms.txt</code></span></div>
+      <div><b>2 / 34</b><span>use <code>LocalBusiness</code> schema</span></div>
+    </div>
+    <div class="box">
+      <h3>The door is open and there is almost nothing behind it</h3>
+      <p>Every one of the 34 sites allows GPTBot, OAI-SearchBot, ClaudeBot and PerplexityBot. The 25-point crawler check was earned in full by all 34 — so the common fear that &ldquo;AI cannot get into your site&rdquo; is, for this sample, simply false. The points are lost somewhere else.</p>
+      <table>
+        <tr><th>Where the points went</th><th class="num">Average earned</th></tr>
+        <tr><td>AI answer engines may crawl the site</td><td class="num">25.0 / 25</td></tr>
+        <tr><td>Machine-readable business facts (JSON-LD)</td><td class="num">11.9 / 25</td></tr>
+        <tr><td>Sitemap, <code>llms.txt</code>, title and description</td><td class="num">7.5 / 15</td></tr>
+        <tr><td>Content shaped like an answer</td><td class="num">7.1 / 20</td></tr>
+        <tr><td>Consistent identity across the web</td><td class="num">9.6 / 15</td></tr>
+      </table>
+      <p style="margin-top:14px"><a href="study/">Read the method and the full distribution &rarr;</a></p>
+    </div>
+    <div class="box">
+      <h3>The same 34 firms, checked for email spoofing</h3>
+      <p><strong>74%</strong> of the 34 law-firm domains can be impersonated today — no DMARC, or a policy of <code>p=none</code>. Median score 42/100. None of the 34 signs its DNS zone, announces MTA-STS, or publishes a TLS reporting address. Every domain and every record is listed.</p>
+      <p><a href="email/study/">See the email study &rarr;</a></p>
+    </div>
+    <p class="fine">The sample is a convenience sample drawn from the public case-study pages of US legal-marketing agencies — firms that already pay for marketing, which if anything biases scores upward. It is not a ranking of the firms, their lawyers, or their websites as a whole. It measures one thing: how legible the page is to a machine that answers questions.</p>
+  </section>
+
+  <section id="ladder">
+    <h2>The ladder</h2>
+    <p class="sub">Six rungs, in the order a visitor should walk them. Each rung names the buyer it is for and why it is the obvious next step from the one before. You only ever walk one track.</p>
+    <ol class="ladder">
+      <li class="hot">
+        <div class="rung-n">1</div>
+        <div class="rung-body">
+          <div class="rung-head"><h3>Free check</h3><span class="price">$0</span><span class="tag">Start here</span></div>
+          <p>Look up a contractor's real permit history, score a page for AI readability, or check whether a domain can be impersonated. Ten seconds, no account.</p>
+          <p><b>Who:</b> anyone with a suspicion and no budget yet — a contractor, an owner, an agency doing a first pass on a prospect.</p>
+          <p><b>Why this is next:</b> it is the only rung that costs nothing, and it tells you in one number whether the rest of this page is about you.</p>
+          <p class="go"><a href="lookup/">Permit lookup</a> &middot; <a href="ai/">AI score</a> &middot; <a href="email/">Email check</a></p>
+        </div>
+      </li>
+      <li>
+        <div class="rung-n">2</div>
+        <div class="rung-body">
+          <div class="rung-head"><h3>The AI pack</h3><span class="price">$19</span><span class="tag">Readability</span></div>
+          <p>Six files generated from your own page in about a second: <code>schema.jsonld</code>, <code>llms.txt</code>, <code>faq-block.html</code>, <code>plan-90d.md</code>, <code>report.html</code> and <code>prompts.md</code>. No account, no call, no upload.</p>
+          <p><b>Who:</b> an owner who scored low and will paste the files themselves, or a web person doing it for them.</p>
+          <p><b>Why this is next:</b> the free score names five gaps and stops. The $19 pack writes the files that close them, from what it actually found on your page — for the price of lunch, without waiting for a human.</p>
+          <p class="go"><a href="https://aeo-pack.surge.sh/">See a real pack, generated for that page &rarr;</a></p>
+        </div>
+      </li>
+      <li>
+        <div class="rung-n">3</div>
+        <div class="rung-body">
+          <div class="rung-head"><h3>Opportunity Monitor</h3><span class="price">$149 / month</span><span class="tag">Market data</span></div>
+          <p>A weekly brief for one trade in one metro: every project entering construction, what the package is worth, whether a contractor is already named, and which general contractor to call. One real week in Chicago electrical, 6&ndash;20 December 2026: 195 opportunities scored, 118 projects over $250k, $325M of published value, and 18 packages with no electrical contractor named.</p>
+          <p><b>Who:</b> a trade contractor who wants work, not a website fix.</p>
+          <p><b>Why this is next:</b> the free lookup shows one contractor's history after the fact. The monitor shows this week's work before it is awarded, with the phone number attached.</p>
+          <p class="go"><a href="https://permit-pulse.surge.sh/">Ask for a sample brief &rarr;</a></p>
+        </div>
+      </li>
+      <li>
+        <div class="rung-n">4</div>
+        <div class="rung-body">
+          <div class="rung-head"><h3>Permit data file</h3><span class="price">$249 / $399 / $599</span><span class="tag">Market data</span></div>
+          <p>Every residential permit a city issued in 90 days, joined to the county owner record, deduped to one row per property and sorted so the best calls are at the top. 20,467 properties across six metros. One metro $249, two $399, all six $599. Phoenix is $149 because the extract is thin.</p>
+          <p><b>Who:</b> a supplier, software vendor or marketer who sells to contractors, or a contractor who wants the whole market once instead of weekly.</p>
+          <p><b>Why this is next:</b> the monitor is a weekly slice of one trade. The file is the whole metro, one time, yours to keep, mail and sort — and every file ships with a datasheet that names its own gaps.</p>
+          <p class="go"><a href="https://permit-pulse.surge.sh/">See the metros and the gaps &rarr;</a></p>
+        </div>
+      </li>
+      <li>
+        <div class="rung-n">5</div>
+        <div class="rung-body">
+          <div class="rung-head"><h3>AI-readiness audit</h3><span class="price">$399</span><span class="tag">Readability</span></div>
+          <p>The same five checks, run across the pages that matter, with the fixes written from your real name, address and phone number: <code>schema.jsonld</code>, <code>faq-block.html</code>, <code>llms.txt</code>, <code>plan-90d.md</code> and a scored report. Not placeholders.</p>
+          <p><b>Who:</b> an owner who wants it done rather than pasted.</p>
+          <p><b>Why this is next:</b> the $19 pack is files you place yourself. The audit is the same work done for you, checked against your live pages, with the 90-day order written out.</p>
+          <p class="go"><a href="https://answer-ready.surge.sh/">See what is in the audit &rarr;</a></p>
+        </div>
+      </li>
+      <li>
+        <div class="rung-n">6</div>
+        <div class="rung-body">
+          <div class="rung-head"><h3>White-label audits</h3><span class="price">$149 / site</span><span class="tag">Reseller</span></div>
+          <p>The same audit, delivered under your logo, for your clients. Ten audits of real agency client sites have already been run and published — scores from 88 down to 48, every one produced by fetching the public page and reading it the way an answer engine does.</p>
+          <p><b>Who:</b> an agency, consultant or web shop with ten or more client sites.</p>
+          <p><b>Why this is next:</b> if you are buying $399 audits one at a time for clients, this is the same work at the reseller rate, with your name on it instead of ours.</p>
+          <p class="go"><a href="https://agency-audits.surge.sh/">See the ten published audits &rarr;</a></p>
+        </div>
+      </li>
+    </ol>
+    <p class="note"><b>Two doors, one ladder.</b> Rungs 1, 2, 5 and 6 are the readability track: can machines read you? Rungs 1, 3 and 4 are the market-data track: who is building, and who do I call? Nobody walks both. The free check at rung 1 is what tells you which door you are standing in front of.</p>
+  </section>
+
+  <section id="honest">
+    <h2>What this is not</h2>
+    <div class="honest">
+      <ul>
+        <li><b>Not an established company.</b> Plain Record is new — it started in December 2026. There are no client logos, testimonials or case studies on this site because there are none yet. If you ask for a reference, the honest answer is that we do not have one.</li>
+        <li><b>Not a data broker.</b> We do not sell personal information, and we do not resell the city's records as if they were ours. We clean a public file, name its gaps, and sell the cleaning.</li>
+        <li><b>Not a ranking.</b> The studies measure one thing: how legible a page is to a machine that answers questions. They are not a judgment of any firm's work.</li>
+        <li><b>Not tracking you.</b> No analytics, no cookies, no third-party scripts. The checkers run in your browser and the pages you paste never leave it.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Is the free check really free?</summary><p>Yes. The permit lookup, the AI-readiness score and the email check are free, need no account, and run in your browser. There is no email gate and no trial.</p></details>
+      <details><summary>Do you have customers I can talk to?</summary><p>No. Plain Record is new and there are no client logos, testimonials or case studies here because there are none yet. What we can show you is the work: three working checkers, two measured studies of 34 real websites each, and every dataset naming its own gaps.</p></details>
+      <details><summary>Where does the data come from?</summary><p>City permit registers published as public record, public DNS, and the public HTML of websites. Every dataset page names its own gaps: the Austin extract carries no owner names, the Dallas extract no contractor or declared value, the Houston extract no declared value, and Phoenix is thin.</p></details>
+      <details><summary>What happens to a page I paste into the checker?</summary><p>Nothing leaves your browser. There is no server, no API and no analytics on the checker pages. The HTML you paste is read in the tab and nowhere else.</p></details>
+    </div>
+  </section>
+
+</main>
+<footer class="pr-foot"><div class="pr-in"><p class="pr-desc">Plain Record is an independent studio that reads public records and turns them into files a local business can use: free checkers for contractor permits, AI readability and email spoofing, and paid files from $19 to $599. No accounts, no tracking, nothing you paste leaves your browser. New since December 2026.</p><p class="pr-links"><a href="">Home</a><a href="lookup/">Permit lookup</a><a href="ai/">AI readiness</a><a href="email/">Email check</a><a href="study/">Study</a><a href="#ladder">Pricing</a><a href="https://permit-pulse.surge.sh/">Permit files</a><a href="https://aeo-pack.surge.sh/">$19 AI pack</a><a href="https://agency-audits.surge.sh/">Agency audits</a></p><p class="pr-fine">No client logos, testimonials or case studies appear on this site because there are none yet. Every number here comes from a public record we read, and every dataset names its own gaps.</p></div></footer>
 </body>
 </html>
