@@ -1032,21 +1032,22 @@ def update_llms(manifest: list[dict]) -> None:
 
 
 def indexnow(urls: list[str]) -> int:
-    payload = json.dumps(
-        {
-            "host": "jjdoode.github.io",
-            "key": INDEXNOW_KEY,
-            "keyLocation": f"{BASE}/{INDEXNOW_KEY}.txt",
-            "urlList": urls,
-        }
-    ).encode()
-    req = urllib.request.Request(
+    """Submit the URLs. requests carries its own CA bundle; urllib on this Mac does not."""
+    import requests
+
+    payload = {
+        "host": "jjdoode.github.io",
+        "key": INDEXNOW_KEY,
+        "keyLocation": f"{BASE}/{INDEXNOW_KEY}.txt",
+        "urlList": urls,
+    }
+    r = requests.post(
         "https://api.indexnow.org/indexnow",
-        data=payload,
+        json=payload,
         headers={"Content-Type": "application/json; charset=utf-8"},
+        timeout=60,
     )
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.status
+    return r.status_code
 
 
 def push(message: str) -> None:
