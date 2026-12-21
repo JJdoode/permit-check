@@ -16,7 +16,7 @@
     "permit_types": [
       "PERMIT - NEW CONSTRUCTION",
       "PERMIT - RENOVATION/ALTERATION",
-      "PERMIT \u2013 EXPRESS PERMIT PROGRAM"
+      "PERMIT – EXPRESS PERMIT PROGRAM"
     ],
     "permit_keywords": [
       "electrical",
@@ -139,7 +139,7 @@
     "permit_types": [
       "PERMIT - NEW CONSTRUCTION",
       "PERMIT - RENOVATION/ALTERATION",
-      "PERMIT \u2013 EXPRESS PERMIT PROGRAM"
+      "PERMIT – EXPRESS PERMIT PROGRAM"
     ],
     "permit_keywords": [
       "hvac",
@@ -176,8 +176,124 @@
     "license_note": "Illinois HVAC contractors are licensed by the State of Illinois; this brief does not verify a buyer's licence.",
     "short_display": "HVAC",
     "contact_type_match": [
+      "VENTILATION",
+      "REFRIGERATION",
       "MECHANICAL",
-      "HVAC",
+      "HVAC"
+    ],
+    "contact_note": "Chicago records ventilation and refrigeration contractors, not a generic MECHANICAL type, and records PLUMBING separately; a plumbing contractor is not the mechanical package."
+  },
+  "roofing": {
+    "label": "Roofing contractors",
+    "short": "roofing",
+    "naics": [
+      "238160",
+      "238390"
+    ],
+    "psc": [
+      "Z2JZ",
+      "Y1JZ",
+      "N076",
+      "J076"
+    ],
+    "permit_types": [
+      "PERMIT - NEW CONSTRUCTION",
+      "PERMIT - RENOVATION/ALTERATION",
+      "PERMIT – EXPRESS PERMIT PROGRAM"
+    ],
+    "permit_keywords": [
+      "roof",
+      "roofing",
+      "reroof",
+      "re-roof",
+      "membrane",
+      "tpo",
+      "epdm",
+      "modified bitumen",
+      "shingle",
+      "flashing",
+      "gutter",
+      "downspout",
+      "skylight",
+      "roof deck",
+      "built-up",
+      "waterproofing",
+      "parapet"
+    ],
+    "scope_boost_keywords": [
+      "warehouse",
+      "school",
+      "hospital",
+      "hotel",
+      "high-rise",
+      "apartment",
+      "retail",
+      "manufacturing",
+      "church"
+    ],
+    "share_of_cost": 0.08,
+    "share_note": "Roof replacement typically runs 5-10% of hard construction cost on a new build and most of it on a re-roof; 8% used.",
+    "license_note": "Roofing licensing varies by jurisdiction; this brief does not verify a buyer's licence.",
+    "short_display": "roofing",
+    "contact_type_match": [
+      "ROOFING",
+      "ROOFER"
+    ],
+    "contact_note": "Chicago's permit record carries no roofing contractor type at all, so this brief cannot say a roofing package is open or let; it says that on the page."
+  },
+  "plumbing": {
+    "label": "Plumbing contractors",
+    "short": "plumbing",
+    "naics": [
+      "238220"
+    ],
+    "psc": [
+      "Z2JZ",
+      "Y1JZ",
+      "N045",
+      "J045"
+    ],
+    "permit_types": [
+      "PERMIT - NEW CONSTRUCTION",
+      "PERMIT - RENOVATION/ALTERATION",
+      "PERMIT – EXPRESS PERMIT PROGRAM"
+    ],
+    "permit_keywords": [
+      "plumbing",
+      "plumb",
+      "water service",
+      "water main",
+      "sewer",
+      "drain",
+      "sanitary",
+      "storm",
+      "gas piping",
+      "fixture",
+      "water heater",
+      "backflow",
+      "sump",
+      "grease trap",
+      "hydrant",
+      "sprinkler",
+      "irrigation",
+      "water line"
+    ],
+    "scope_boost_keywords": [
+      "hospital",
+      "school",
+      "restaurant",
+      "hotel",
+      "high-rise",
+      "apartment",
+      "lab",
+      "data center",
+      "warehouse"
+    ],
+    "share_of_cost": 0.12,
+    "share_note": "Plumbing typically runs 10-15% of hard construction cost; 12% used.",
+    "license_note": "Plumbing licensing varies by jurisdiction; this brief does not verify a buyer's licence.",
+    "short_display": "plumbing",
+    "contact_type_match": [
       "PLUMBING"
     ]
   }

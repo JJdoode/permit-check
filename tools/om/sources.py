@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 import time
 from typing import Any
 
@@ -189,6 +190,160 @@ def socrata_permit_count(metro: dict, days: int, end: dt.date | None = None) -> 
         return int(r.json()[0]["count"])
     except (ValueError, KeyError, IndexError):
         return 0
+
+
+# --------------------------------------------------------------------------- #
+# Phoenix issued permits (PDD Online portal, no account, no key)
+# --------------------------------------------------------------------------- #
+
+PHX_TRADES = (
+    ("ELECTRICAL", "ELECTRICAL"),
+    ("PLUMBING", "PLUMBING"),
+    ("MECHANICAL", "MECHANICAL"),
+    ("HVAC", "MECHANICAL"),
+    ("REFRIGERATION", "MECHANICAL"),
+    ("ROOF", "ROOFING"),
+    ("SIGN", "SIGN"),
+    ("FIRE", "FIRE PROTECTION"),
+    ("SPRINKLER", "FIRE PROTECTION"),
+    ("POOL", "POOL"),
+    ("SOLAR", "SOLAR"),
+    ("DEMOLITION", "DEMOLITION"),
+    ("GRADING", "SITEWORK"),
+)
+
+
+PHX_ADMIN_TYPES = ("TEMPORARY CERTIFICATE", "PHASED REVIEW", "PLAN REVIEW", "REVISION")
+
+
+def _phx_trade(permit_type: str) -> str:
+    t = (permit_type or "").upper()
+    for needle, trade in PHX_TRADES:
+        if needle in t:
+            return trade
+    return "CONTRACTOR"
+
+
+def _phx_money(value: str) -> float:
+    try:
+        return float((value or "").replace("$", "").replace(",", "").strip() or 0)
+    except ValueError:
+        return 0.0
+
+
+def _phx_date(value: str) -> str:
+    raw = (value or "").strip()
+    if not raw:
+        return ""
+    for fmt in ("%m/%d/%Y %I:%M:%S %p", "%m/%d/%Y"):
+        try:
+            return dt.datetime.strptime(raw, fmt).date().isoformat()
+        except ValueError:
+            continue
+    return raw[:10]
+
+
+def phoenix_permits(metro: dict, days: int, min_cost: int, end: dt.date | None = None) -> list[dict]:
+    """Phoenix publishes the contractor of record and their phone on each permit,
+    but not the general contractor. The permit type carries the trade."""
+    import csv as _csv
+    import io
+
+    portal = metro.get("portal") or "https://pddonline.phoenix.gov"
+    end = end or dt.date.today()
+    start = end - dt.timedelta(days=days)
+
+    page = _get(f"{portal}/Search/IssuedPermit").text
+    i = page.find('id="ddlPermitType"')
+    j = page.find("</select>", i)
+    types = {}
+    if i != -1 and j != -1:
+        for value, label in re.findall(r'<option[^>]*value="([^"]*)"[^>]*>(.*?)</option>', page[i:j], re.S):
+            if value:
+                types[value] = re.sub(r"\s+", " ", label).strip()
+
+    query = {
+        "PermitType": "",
+        "StructureClass": "",
+        "StartDate": start.strftime("%m/%d/%Y"),
+        "EndDate": end.strftime("%m/%d/%Y"),
+        "SortBy": "PER_ISSUE_DATE",
+    }
+    raw = _get(f"{portal}/Search/IssuedPermit/ExportToCSV", query).text
+    rows = list(_csv.reader(io.StringIO(raw.lstrip("\ufeff"))))[2:]
+
+    out = []
+    for row in rows:
+        if len(row) < 20:
+            continue
+        rec = {
+            "Type": row[0], "Number": row[1], "Issue Date": row[2], "Status": row[3],
+            "Address": row[10], "Valuation": row[17], "Owner": row[18],
+            "Contractor": row[20], "Cont Phone": row[21],
+        }
+        cost = _phx_money(rec["Valuation"])
+        if min_cost and cost < min_cost:
+            continue
+        address = (rec["Address"] or "").strip()
+        if not address:
+            continue
+        permit_type = types.get(rec["Type"], rec["Type"])
+        # A temporary certificate of occupancy and a phased review are administrative
+        # steps on a project that already has a permit, not a second scope of work.
+        if any(skip in permit_type.upper() for skip in PHX_ADMIN_TYPES):
+            continue
+        trade = _phx_trade(permit_type)
+        contacts = []
+        if (rec["Contractor"] or "").strip():
+            contacts.append({
+                "type": trade,
+                "name": rec["Contractor"].strip(),
+                "city": "",
+                "state": "AZ",
+                "phone": (rec["Cont Phone"] or "").strip(),
+            })
+        if (rec["Owner"] or "").strip():
+            contacts.append({
+                "type": "OWNER",
+                "name": rec["Owner"].strip(),
+                "city": "",
+                "state": "AZ",
+                "phone": "",
+            })
+        out.append({
+            "permit_number": (rec["Number"] or "").strip(),
+            "permit_type": permit_type,
+            "work_type": "",
+            "review_type": "",
+            "status": (rec["Status"] or "").strip(),
+            "issue_date": _phx_date(rec["Issue Date"]),
+            "application_date": "",
+            "address": address,
+            "ward": "",
+            "community_area": "",
+            "description": f"{permit_type}. {rec['Type']}".strip(". "),
+            "reported_cost": cost,
+            "contacts": contacts,
+            "contacts_published": True,
+            "latitude": None,
+            "longitude": None,
+            "source_url": f"{portal}/Search/IssuedPermit",
+            "source_human_url": f"{portal}/Search/IssuedPermit",
+        })
+
+    seen = set()
+    unique = []
+    for rec in out:
+        key = (rec["address"], rec["reported_cost"], rec["permit_type"])
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(rec)
+    return unique
+
+
+def phoenix_permit_count(metro: dict, days: int, end: dt.date | None = None) -> int:
+    return len(phoenix_permits(metro, days, 0, end=end))
 
 
 # --------------------------------------------------------------------------- #

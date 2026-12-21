@@ -54,6 +54,42 @@ One command generates a week, writes the page, adds it to the archive, rewrites 
 python3 tools/publish_brief.py --vertical electrical --metro chicago --push
 ```
 
+The whole grid is the same command with `--grid`: every metro that publishes a contractor field,
+crossed with every trade, in one run.
+
+```
+python3 tools/publish_brief.py --grid --push
+```
+
+### The grid, and what it can carry
+
+| Metro | Source | Contractor on the permit? | In the grid |
+|---|---|---|---|
+| Chicago, IL | Socrata `ydr8-5enu` | general contractor **and** trade contractor | yes |
+| Phoenix, AZ | PDD Online issued-permit search | contractor of record **and phone**, plus the owner | yes |
+| Dallas, TX | Socrata `e7gq-4sah` | trade contractor only | no — register frozen at 31 Dec 2025 |
+| Austin, TX | Socrata `3syk-w9eu` | none (27 columns) | no |
+| Seattle, WA | Socrata `76t5-zqzr` | none (31 columns) | no |
+| Houston, TX | weekly spreadsheet | none, and no declared value | no |
+| Atlanta, GA | application log | none | no |
+
+Trades: electrical, HVAC, roofing, plumbing, general. Ten briefs a week, two metros by five trades.
+Each skip reason lives in `tools/om/config/metros.json` as `grid_skip`, so the grid run prints it
+every time rather than quietly dropping a city.
+
+### The cron line
+
+Every Monday at 06:00, for the week that ended the Sunday before:
+
+```
+0 6 * * 1 cd "$HOME/permit-check" && python3 tools/publish_brief.py --grid --as-of "$(date -v-1d +\%Y-\%m-\%d)" --push >> logs/briefs.log 2>&1
+```
+
+`date -v-1d` is BSD (macOS); on GNU use `date -d yesterday +\%Y-\%m-\%d`. The `--as-of` matters:
+without it the window ends on the run day, so a Monday run would straddle two weeks. The run is safe
+to repeat — a week already published is skipped, not overwritten, and a metro whose source is down
+fails on its own without stopping the rest of the grid.
+
 `--as-of YYYY-MM-DD` pins the last day of the window so a run is reproducible. `--rebuild` rewrites
 the archive, the series pages, the sitemap and `llms.txt` from `briefs/manifest.json` without
 touching the network. A dry run is the same command without `--push`.

@@ -35,8 +35,16 @@ this site because there are none yet.
   dated and permanent. A brief scores every building permit over $250,000 issued in a
   city that fortnight for one trade, names the general contractor on each permit, and says
   whether the trade package is still open. A thin week is published with that stated.
-- /briefs/chicago-hvac-2026-12-20/ — Chicago, IL HVAC, week ending 2026-12-20: 195 opportunities, 118 projects entering construction, $325.0M published value, 34 packages with no HVAC contractor named.
+- /briefs/chicago-roofing-2026-12-20/ — Chicago, IL roofing, week ending 2026-12-20: 192 opportunities, 118 projects entering construction, $325.0M published value, 118 packages with no roofing contractor named.
+- /briefs/phoenix-roofing-2026-12-20/ — Phoenix, AZ roofing, week ending 2026-12-20: 23 opportunities, 23 projects entering construction, $71.2M published value, 23 packages with no roofing contractor named.
+- /briefs/chicago-plumbing-2026-12-20/ — Chicago, IL plumbing, week ending 2026-12-20: 195 opportunities, 118 projects entering construction, $325.0M published value, 34 packages with no plumbing contractor named.
+- /briefs/phoenix-plumbing-2026-12-20/ — Phoenix, AZ plumbing, week ending 2026-12-20: 28 opportunities, 23 projects entering construction, $71.2M published value, 21 packages with no plumbing contractor named.
+- /briefs/chicago-hvac-2026-12-20/ — Chicago, IL HVAC, week ending 2026-12-20: 195 opportunities, 118 projects entering construction, $325.0M published value, 42 packages with no HVAC contractor named.
+- /briefs/phoenix-hvac-2026-12-20/ — Phoenix, AZ HVAC, week ending 2026-12-20: 28 opportunities, 23 projects entering construction, $71.2M published value, 22 packages with no HVAC contractor named.
+- /briefs/chicago-general-2026-12-20/ — Chicago, IL general, week ending 2026-12-20: 195 opportunities, 118 projects entering construction, $325.0M published value, 10 packages with no general contractor named.
+- /briefs/phoenix-general-2026-12-20/ — Phoenix, AZ general, week ending 2026-12-20: 30 opportunities, 23 projects entering construction, $71.2M published value, 23 packages with no general contractor named.
 - /briefs/chicago-electrical-2026-12-20/ — Chicago, IL electrical, week ending 2026-12-20: 195 opportunities, 118 projects entering construction, $325.0M published value, 18 packages with no electrical contractor named.
+- /briefs/phoenix-electrical-2026-12-20/ — Phoenix, AZ electrical, week ending 2026-12-20: 24 opportunities, 23 projects entering construction, $71.2M published value, 17 packages with no electrical contractor named.
 
 ## The offer ladder, in order (eight rungs)
 1. Free check — $0. /lookup/, /ai/, /email/. For anyone with a suspicion and no budget yet.

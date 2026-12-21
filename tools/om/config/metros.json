@@ -45,7 +45,8 @@
       ],
       "contacts": true,
       "link_field": ""
-    }
+    },
+    "closed_portals": "the city's iSupplier, the CTA, CPS, the CHA, Metra, the state's BidBuy and the Capital Development Board"
   },
   "milwaukee": {
     "label": "Milwaukee, WI",
@@ -68,7 +69,8 @@
     "sam_states": [
       "WI",
       "IL"
-    ]
+    ],
+    "grid_skip": "no open-data permit register"
   },
   "indianapolis": {
     "label": "Indianapolis, IN",
@@ -91,7 +93,8 @@
     "sam_states": [
       "IN",
       "IL"
-    ]
+    ],
+    "grid_skip": "no open-data permit register"
   },
   "austin": {
     "label": "Austin, TX",
@@ -128,7 +131,8 @@
       "contacts": false,
       "link_field": "link"
     },
-    "permits_terms": "City of Austin open data portal; published as public data"
+    "permits_terms": "City of Austin open data portal; published as public data",
+    "grid_skip": "the register publishes no contractor field (27 columns, none of them a contractor)"
   },
   "seattle": {
     "label": "Seattle, WA",
@@ -164,6 +168,110 @@
       "contacts": false,
       "link_field": "link"
     },
-    "permits_terms": "City of Seattle open data portal; published as public data"
+    "permits_terms": "City of Seattle open data portal; published as public data",
+    "grid_skip": "the register publishes no contractor field (31 columns, none of them a contractor)"
+  },
+  "phoenix": {
+    "label": "Phoenix, AZ",
+    "city": "Phoenix",
+    "state": "AZ",
+    "counties": [
+      "Maricopa"
+    ],
+    "source": "phoenix_portal",
+    "portal": "https://pddonline.phoenix.gov",
+    "permits_attribution": "City of Phoenix, PDD Online issued permit search (pddonline.phoenix.gov)",
+    "permits_terms": "City of Phoenix public permit records, published as a public search; no account, no key",
+    "sam_state": "AZ",
+    "usaspending_place": {
+      "country": "USA",
+      "state": "AZ",
+      "city": "PHOENIX"
+    },
+    "usaspending_label": "Phoenix, AZ",
+    "sam_states": [
+      "AZ",
+      "NM",
+      "NV"
+    ],
+    "sam_states_note": "Phoenix contractors routinely work across the AZ/NM/NV line; adjacent states are included and each row shows its state.",
+    "permit_map": {
+      "date_field": "Issue Date",
+      "cost_field": "Valuation",
+      "type_field": "Type",
+      "desc_field": "Use",
+      "status_field": "Status",
+      "id_field": "Number",
+      "address_field": "Address",
+      "contacts": true,
+      "contact_style": "single",
+      "owner_field": "Owner",
+      "contractor_field": "Contractor",
+      "phone_field": "Cont Phone"
+    },
+    "closed_portals": "the city's own procurement portal, Maricopa County and the state bid systems"
+  },
+  "dallas": {
+    "label": "Dallas, TX",
+    "city": "Dallas",
+    "state": "TX",
+    "counties": [
+      "Dallas"
+    ],
+    "source": "socrata",
+    "socrata_domain": "www.dallasopendata.com",
+    "permits_dataset": "e7gq-4sah",
+    "sam_state": "TX",
+    "usaspending_place": {
+      "country": "USA",
+      "state": "TX",
+      "city": "DALLAS"
+    },
+    "usaspending_label": "Dallas, TX",
+    "sam_states": [
+      "TX"
+    ],
+    "grid_skip": "the register names the trade contractor but is frozen at 31 December 2025, so it cannot carry a current week"
+  },
+  "houston": {
+    "label": "Houston, TX",
+    "city": "Houston",
+    "state": "TX",
+    "counties": [
+      "Harris"
+    ],
+    "source": "none",
+    "sam_state": "TX",
+    "usaspending_place": {
+      "country": "USA",
+      "state": "TX",
+      "city": "HOUSTON"
+    },
+    "usaspending_label": "Houston, TX",
+    "sam_states": [
+      "TX"
+    ],
+    "grid_skip": "the city publishes a weekly spreadsheet with no contractor column and no declared value"
+  },
+  "atlanta": {
+    "label": "Atlanta, GA",
+    "city": "Atlanta",
+    "state": "GA",
+    "counties": [
+      "Fulton",
+      "DeKalb"
+    ],
+    "source": "none",
+    "sam_state": "GA",
+    "usaspending_place": {
+      "country": "USA",
+      "state": "GA",
+      "city": "ATLANTA"
+    },
+    "usaspending_label": "Atlanta, GA",
+    "sam_states": [
+      "GA"
+    ],
+    "grid_skip": "the register is an application log with no contractor field"
   }
 }

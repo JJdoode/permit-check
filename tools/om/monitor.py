@@ -37,6 +37,11 @@ USASPENDING_NOTE = (
 def permit_note(metro: dict) -> str:
     pm = metro.get("permit_map") or {}
     terms = metro.get("permits_terms", "published as open data")
+    if metro.get("source") == "phoenix_portal":
+        return (
+            f"Building permits: {metro['label']} PDD Online issued-permit search "
+            f"(pddonline.phoenix.gov), no account, no key, {terms}."
+        )
     return (
         f"Building permits: {metro['label']} open data (dataset {pm.get('dataset')}), "
         f"no key, {terms}."
@@ -81,8 +86,12 @@ def build_brief(
     metro = metros[metro_key]
 
     print(f"[1/4] {metro['label']} building permits, last {days} days over ${min_cost:,} …", flush=True)
-    permits = sources.socrata_permits(metro, days, min_cost, end=as_of)
-    permit_total = sources.socrata_permit_count(metro, days, end=as_of)
+    if metro.get("source") == "phoenix_portal":
+        permits = sources.phoenix_permits(metro, days, min_cost, end=as_of)
+        permit_total = sources.phoenix_permit_count(metro, days, end=as_of)
+    else:
+        permits = sources.socrata_permits(metro, days, min_cost, end=as_of)
+        permit_total = sources.socrata_permit_count(metro, days, end=as_of)
     print(f"      {len(permits)} permits over ${min_cost:,} of {permit_total} issued", flush=True)
 
     print(f"[2/4] {metro['label']} business licences, last {days} days …", flush=True)

@@ -24,6 +24,30 @@
   }
  },
  {
+  "slug": "chicago-general-2026-12-20",
+  "metro": "chicago",
+  "vertical": "general",
+  "metro_label": "Chicago, IL",
+  "vertical_label": "General contractors",
+  "trade": "general",
+  "week_end": "2026-12-20",
+  "window_label": "Dec 6\u2013Dec 20, 2026",
+  "generated": "2026-12-20",
+  "title": "Chicago general permits, week of December 20, 2026: 195 opportunities, $325.0M entering construction",
+  "description": "Every Chicago building permit over $250,000 issued in the fortnight to December 20, 2026, scored for general contractors: 118 projects entering construction, $178.7M of estimated general package value, 10 packages with no general contractor named, and the general contractor to call on each. Free, from the city's own records.",
+  "thin": false,
+  "stats": {
+   "permit_total": 1165,
+   "total": 195,
+   "pipeline": 118,
+   "bids": 3,
+   "preopening": 74,
+   "open_packages": 10,
+   "construction_value": 324964479.0,
+   "package_value": 178730465
+  }
+ },
+ {
   "slug": "chicago-hvac-2026-12-20",
   "metro": "chicago",
   "vertical": "hvac",
@@ -34,7 +58,31 @@
   "window_label": "Dec 6\u2013Dec 20, 2026",
   "generated": "2026-12-20",
   "title": "Chicago HVAC permits, week of December 20, 2026: 195 opportunities, $325.0M entering construction",
-  "description": "Every Chicago building permit over $250,000 issued in the fortnight to December 20, 2026, scored for HVAC contractors: 118 projects entering construction, $45.5M of estimated HVAC package value, 34 packages with no HVAC contractor named, and the general contractor to call on each. Free, from the city's own records.",
+  "description": "Every Chicago building permit over $250,000 issued in the fortnight to December 20, 2026, scored for HVAC contractors: 118 projects entering construction, $45.5M of estimated HVAC package value, 42 packages with no HVAC contractor named, and the general contractor to call on each. Free, from the city's own records.",
+  "thin": false,
+  "stats": {
+   "permit_total": 1165,
+   "total": 195,
+   "pipeline": 118,
+   "bids": 3,
+   "preopening": 74,
+   "open_packages": 42,
+   "construction_value": 324964479.0,
+   "package_value": 45495026
+  }
+ },
+ {
+  "slug": "chicago-plumbing-2026-12-20",
+  "metro": "chicago",
+  "vertical": "plumbing",
+  "metro_label": "Chicago, IL",
+  "vertical_label": "Plumbing contractors",
+  "trade": "plumbing",
+  "week_end": "2026-12-20",
+  "window_label": "Dec 6\u2013Dec 20, 2026",
+  "generated": "2026-12-20",
+  "title": "Chicago plumbing permits, week of December 20, 2026: 195 opportunities, $325.0M entering construction",
+  "description": "Every Chicago building permit over $250,000 issued in the fortnight to December 20, 2026, scored for plumbing contractors: 118 projects entering construction, $39.0M of estimated plumbing package value, 34 packages with no plumbing contractor named, and the general contractor to call on each. Free, from the city's own records.",
   "thin": false,
   "stats": {
    "permit_total": 1165,
@@ -44,7 +92,151 @@
    "preopening": 74,
    "open_packages": 34,
    "construction_value": 324964479.0,
-   "package_value": 45495026
+   "package_value": 38995735
+  }
+ },
+ {
+  "slug": "chicago-roofing-2026-12-20",
+  "metro": "chicago",
+  "vertical": "roofing",
+  "metro_label": "Chicago, IL",
+  "vertical_label": "Roofing contractors",
+  "trade": "roofing",
+  "week_end": "2026-12-20",
+  "window_label": "Dec 6\u2013Dec 20, 2026",
+  "generated": "2026-12-20",
+  "title": "Chicago roofing permits, week of December 20, 2026: 192 opportunities, $325.0M entering construction",
+  "description": "Every Chicago building permit over $250,000 issued in the fortnight to December 20, 2026, scored for roofing contractors: 118 projects entering construction, $26.0M of estimated roofing package value, 118 packages with no roofing contractor named, and the general contractor to call on each. Free, from the city's own records.",
+  "thin": false,
+  "stats": {
+   "permit_total": 1165,
+   "total": 192,
+   "pipeline": 118,
+   "bids": 0,
+   "preopening": 74,
+   "open_packages": 118,
+   "construction_value": 324964479.0,
+   "package_value": 25997158
+  }
+ },
+ {
+  "slug": "phoenix-electrical-2026-12-20",
+  "metro": "phoenix",
+  "vertical": "electrical",
+  "metro_label": "Phoenix, AZ",
+  "vertical_label": "Electrical contractors",
+  "trade": "electrical",
+  "week_end": "2026-12-20",
+  "window_label": "Dec 6\u2013Dec 20, 2026",
+  "generated": "2026-12-20",
+  "title": "Phoenix electrical permits, week of December 20, 2026: 24 opportunities, $71.2M entering construction",
+  "description": "Every Phoenix building permit over $250,000 issued in the fortnight to December 20, 2026, scored for electrical contractors: 23 projects entering construction, $7.1M of estimated electrical package value, 17 packages with no electrical contractor named, and the general contractor to call on each. Free, from the city's own records.",
+  "thin": false,
+  "stats": {
+   "permit_total": 270,
+   "total": 24,
+   "pipeline": 23,
+   "bids": 1,
+   "preopening": 0,
+   "open_packages": 17,
+   "construction_value": 71154381.67,
+   "package_value": 7115439
+  }
+ },
+ {
+  "slug": "phoenix-general-2026-12-20",
+  "metro": "phoenix",
+  "vertical": "general",
+  "metro_label": "Phoenix, AZ",
+  "vertical_label": "General contractors",
+  "trade": "general",
+  "week_end": "2026-12-20",
+  "window_label": "Dec 6\u2013Dec 20, 2026",
+  "generated": "2026-12-20",
+  "title": "Phoenix general permits, week of December 20, 2026: 30 opportunities, $71.2M entering construction",
+  "description": "Every Phoenix building permit over $250,000 issued in the fortnight to December 20, 2026, scored for general contractors: 23 projects entering construction, $39.1M of estimated general package value, 23 packages with no general contractor named, and the general contractor to call on each. Free, from the city's own records.",
+  "thin": false,
+  "stats": {
+   "permit_total": 270,
+   "total": 30,
+   "pipeline": 23,
+   "bids": 7,
+   "preopening": 0,
+   "open_packages": 23,
+   "construction_value": 71154381.67,
+   "package_value": 39134909
+  }
+ },
+ {
+  "slug": "phoenix-hvac-2026-12-20",
+  "metro": "phoenix",
+  "vertical": "hvac",
+  "metro_label": "Phoenix, AZ",
+  "vertical_label": "Mechanical / HVAC contractors",
+  "trade": "HVAC",
+  "week_end": "2026-12-20",
+  "window_label": "Dec 6\u2013Dec 20, 2026",
+  "generated": "2026-12-20",
+  "title": "Phoenix HVAC permits, week of December 20, 2026: 28 opportunities, $71.2M entering construction",
+  "description": "Every Phoenix building permit over $250,000 issued in the fortnight to December 20, 2026, scored for HVAC contractors: 23 projects entering construction, $10.0M of estimated HVAC package value, 22 packages with no HVAC contractor named, and the general contractor to call on each. Free, from the city's own records.",
+  "thin": false,
+  "stats": {
+   "permit_total": 270,
+   "total": 28,
+   "pipeline": 23,
+   "bids": 5,
+   "preopening": 0,
+   "open_packages": 22,
+   "construction_value": 71154381.67,
+   "package_value": 9961614
+  }
+ },
+ {
+  "slug": "phoenix-plumbing-2026-12-20",
+  "metro": "phoenix",
+  "vertical": "plumbing",
+  "metro_label": "Phoenix, AZ",
+  "vertical_label": "Plumbing contractors",
+  "trade": "plumbing",
+  "week_end": "2026-12-20",
+  "window_label": "Dec 6\u2013Dec 20, 2026",
+  "generated": "2026-12-20",
+  "title": "Phoenix plumbing permits, week of December 20, 2026: 28 opportunities, $71.2M entering construction",
+  "description": "Every Phoenix building permit over $250,000 issued in the fortnight to December 20, 2026, scored for plumbing contractors: 23 projects entering construction, $8.5M of estimated plumbing package value, 21 packages with no plumbing contractor named, and the general contractor to call on each. Free, from the city's own records.",
+  "thin": false,
+  "stats": {
+   "permit_total": 270,
+   "total": 28,
+   "pipeline": 23,
+   "bids": 5,
+   "preopening": 0,
+   "open_packages": 21,
+   "construction_value": 71154381.67,
+   "package_value": 8538526
+  }
+ },
+ {
+  "slug": "phoenix-roofing-2026-12-20",
+  "metro": "phoenix",
+  "vertical": "roofing",
+  "metro_label": "Phoenix, AZ",
+  "vertical_label": "Roofing contractors",
+  "trade": "roofing",
+  "week_end": "2026-12-20",
+  "window_label": "Dec 6\u2013Dec 20, 2026",
+  "generated": "2026-12-20",
+  "title": "Phoenix roofing permits, week of December 20, 2026: 23 opportunities, $71.2M entering construction",
+  "description": "Every Phoenix building permit over $250,000 issued in the fortnight to December 20, 2026, scored for roofing contractors: 23 projects entering construction, $5.7M of estimated roofing package value, 23 packages with no roofing contractor named, and the general contractor to call on each. Free, from the city's own records.",
+  "thin": false,
+  "stats": {
+   "permit_total": 270,
+   "total": 23,
+   "pipeline": 23,
+   "bids": 0,
+   "preopening": 0,
+   "open_packages": 23,
+   "construction_value": 71154381.67,
+   "package_value": 5692351
   }
  }
 ]

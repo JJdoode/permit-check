@@ -47,7 +47,7 @@ INDEXNOW_KEY = "4e5ba90c7cfc583e0cc7aa865fb6cb45"
 GH = "/Users/jackwetenkamp/ghcli/gh_2.108.0_macOS_arm64/bin/gh"
 
 # A week below this many scored rows is published, but labelled thin.
-THIN_ROWS = 40
+THIN_ROWS = 15
 
 CSS = """
 :root{--ink:#12161c;--muted:#5c6672;--line:#e3e7ec;--bg:#fbfcfd;--accent:#0b5fff;--pr-max:820px;--open:#0a6b3d}
@@ -274,6 +274,7 @@ def derive(brief: dict) -> dict:
         "over_1m": sum(1 for r in pipeline if (r.get("estimated_value") or 0) >= 1_000_000),
         "over_250k": sum(1 for r in pipeline if (r.get("estimated_value") or 0) >= 250_000),
         "open_value": sum(r.get("estimated_value") or 0 for r in open_packages),
+        "trade_named": sum(1 for r in pipeline if r.get("trade_contractor")),
         "thin": brief["summary"]["total"] < THIN_ROWS,
     }
 
@@ -343,8 +344,8 @@ def render_week(brief: dict, d: dict, metro_key: str, vertical_key: str,
 
     parts.append(
         f'<p class="lede">Every {esc(metro_short)} building permit over $250,000 issued between '
-        f'{esc(brief["window_label"])}, scored for {esc(trade)} contractors, with the general '
-        f'contractor named on each permit and whether the {esc(trade)} package is still open. '
+        f'{esc(brief["window_label"])}, scored for {esc(trade)} contractors, with the contractor '
+        f'the city records on each permit and whether the {esc(trade)} package is still open. '
         f'Read from the city\'s own register, not from a bid portal.</p>'
     )
 
@@ -375,12 +376,12 @@ def render_week(brief: dict, d: dict, metro_key: str, vertical_key: str,
             f"fortnight and none of them passed through a public bid portal.</p>"
         )
     else:
+        closed = m.get("closed_portals") or "the city's and the state's bid portals"
         parts.append(
             f"<p>{s['bids']} federal notice{'s' if s['bids'] != 1 else ''} matched this trade "
             f"across {esc(', '.join(m.get('sam_states') or [m.get('state', '')]))}, "
             f"{s['closing_soon']} closing inside fourteen days. Every municipal portal that "
-            f"matters — the city's iSupplier, the CTA, CPS, the CHA, Metra, the state's BidBuy, "
-            f"the Capital Development Board — sits behind a vendor account, so it is not in this "
+            f"matters — {esc(closed)} — sits behind a vendor account, so it is not in this "
             f"count and it is not in anyone else's free count either.</p>"
         )
     parts.append(
@@ -432,24 +433,41 @@ def render_week(brief: dict, d: dict, metro_key: str, vertical_key: str,
 
     # ---- open packages
     n_open = len(d["open_packages"])
-    parts.append(
-        f"<h2>The {n_open} packages still open</h2>" if n_open > 1
-        else ("<h2>The one package still open</h2>" if n_open == 1
-              else "<h2>No packages still open</h2>")
-    )
+    untracked = d["trade_named"] == 0 and brief["contacts_published"] and d["pipeline"]
+    if untracked:
+        parts.append(f"<h2>Every project, with no {esc(trade)} contractor on the record</h2>")
+    else:
+        parts.append(
+            f"<h2>The {n_open} packages still open</h2>" if n_open > 1
+            else ("<h2>The one package still open</h2>" if n_open == 1
+                  else "<h2>No packages still open</h2>")
+        )
     if d["open_packages"]:
         with_gc = sum(1 for r in d["open_packages"] if r.get("gc"))
-        parts.append(
+        if untracked:
+            parts.append(
+                f"<p>{esc(metro_short)} records contractors on its permits but never a "
+                f"{esc(trade)} contractor in this window. That is a fact about the register, not "
+                f"a quiet fortnight: the city does not track this trade, so it cannot tell you "
+                f"whether a {esc(trade)} package is open or let. What it can tell you is which "
+                f"buildings started work, what they are worth, and who to call — "
+                f"{money(d['open_value'])} of estimated {esc(trade)} work across "
+                f"{len(d['open_packages'])} projects, largest first. Treat it as a call list, "
+                f"not as a list of open bids.</p>"
+            )
+        else:
+            parts.append(
             f"<p>These permits name no {esc(trade)} contractor. That is the whole signal: the "
             f"project is real, it is in construction, and the {esc(trade)} package has not been "
             f"let to anyone the city has recorded yet. {money(d['open_value'])} of estimated "
-            f"package value, largest first. {with_gc} of the {len(d['open_packages'])} also name "
-            f"the general contractor to call; where the city recorded none, the row says so.</p>"
-        )
+                f"package value, largest first. {with_gc} of the {len(d['open_packages'])} also "
+                f"name someone to call — the general contractor where the city records one, the "
+                f"owner where it does not; where neither is recorded, the row says so.</p>"
+            )
         parts.append('<div class="scroll"><table>')
         parts.append(
             "<tr><th>Project</th><th>Ward</th><th class=\"num\">Package</th>"
-            "<th>General contractor to call</th><th>Issued</th></tr>"
+            "<th>Who to call</th><th>Issued</th></tr>"
         )
         for r in d["open_packages"]:
             parts.append(
@@ -458,7 +476,7 @@ def render_week(brief: dict, d: dict, metro_key: str, vertical_key: str,
                 f'<span class="sub">{esc(clip(r.get("description", ""), 74))}</span></td>'
                 f'<td>{esc(r.get("ward", "") or "—")}</td>'
                 f'<td class="num">{money(r.get("estimated_value"))}</td>'
-                f'<td>{esc(r.get("gc") or "Not named on the permit")}</td>'
+                f'<td>{esc(r.get("gc") or r.get("owner") or "Not named on the permit")}</td>'
                 f'<td>{esc(_short_date(r.get("issue_date")))}</td>'
                 "</tr>"
             )
@@ -468,6 +486,16 @@ def render_week(brief: dict, d: dict, metro_key: str, vertical_key: str,
             'cleared plan review and started, which is why it is worth a call and why the call has '
             'to be to the general contractor rather than to a portal.</p>'
         )
+        if not d["gc_rank"]:
+            parts.append(
+                f'<div class="warn"><p><b>What &ldquo;open&rdquo; means in {esc(metro_short)}.</b> '
+                f'This city records the contractor of record on each permit — the firm that pulled '
+                f'it — and does not record a general contractor. So &ldquo;no {esc(trade)} '
+                f'contractor named&rdquo; means no {esc(trade)} contractor is recorded on that '
+                f'permit, not that a package is being bid. It is a weaker signal than a city that '
+                f'names both, and it is the honest one: the permit is real, the work is starting, '
+                f'and nobody in this trade is on the record yet.</p></div>'
+            )
     else:
         parts.append(
             f"<p>None. Every {esc(trade)} package in this window already names a contractor on the "
@@ -726,7 +754,7 @@ def _row_html(r: dict, trade: str) -> str:
             pill = f'<span class="pill named">Awarded</span>'
         else:
             pill = '<span class="pill named">Unknown</span>'
-        call = r.get("gc") or "Not named on the permit"
+        call = r.get("gc") or r.get("owner") or "Not named on the permit"
         who = r.get("trade_contractor") or ""
         sub = clip(r.get("description", ""), 96)
         if who:
@@ -845,11 +873,16 @@ def render_series(entries: list[dict], metro_key: str, vertical_key: str) -> tup
 
 def render_archive(manifest: list[dict]) -> str:
     canonical = f"{BASE}/briefs/"
-    title = "Weekly market briefs — Chicago electrical and HVAC permits, week by week"
+    metros = sorted({e["metro_label"].split(",")[0] for e in manifest})
+    trades = sorted({e["trade"] for e in manifest})
+    title = (
+        f"Weekly market briefs — {', '.join(trades)} permits in {', '.join(metros)}, week by week"
+    )
     desc = (
-        "Every weekly brief we have published: what entered construction in Chicago that "
-        "fortnight, what the electrical or HVAC package is worth, which packages have no "
-        "contractor named, and which general contractor to call. Free, from the city's records."
+        f"Every weekly brief we have published: what entered construction in "
+        f"{' and '.join(metros)} that fortnight, what the {' or '.join(trades)} package is worth, "
+        f"which packages have no contractor named, and who to call. Free, from the city's own "
+        f"records."
     )
 
     series: dict[tuple[str, str], list[dict]] = {}
@@ -861,9 +894,10 @@ def render_archive(manifest: list[dict]) -> str:
         '<p class="kicker">Weekly briefs</p>',
         "<h1>What is being built, week by week, from the public record.</h1>",
         '<p class="lede">Every week we read a city\'s permit register, score the projects entering '
-        'construction for one trade, and publish the result. Each brief names the general '
-        'contractor on every permit and says whether the trade package is still open. This is the '
-        'archive: one page per week, each one dated and permanent.</p>',
+        'construction for one trade, and publish the result. Each brief names who the city records '
+        'on the permit — the general contractor where it publishes one — and says whether the '
+        'trade package is still open. This is the archive: one page per week, each one dated and '
+        'permanent.</p>',
     ]
 
     # Two trades over the same metro-week read the same permits, so the project
@@ -1068,6 +1102,101 @@ def push(message: str) -> None:
 # main
 # --------------------------------------------------------------------------- #
 
+def publish_one(vertical_key: str, metro_key: str, args, manifest: list[dict],
+                as_of: dt.date) -> tuple[dict | None, str]:
+    """Publish one metro-trade week. Returns (entry, "") or (None, reason)."""
+    brief = monitor.build_brief(
+        vertical_key, metro_key, args.days, args.min_cost, not args.no_awards, as_of=as_of
+    )
+    s = brief["summary"]
+    slug = slug_for(metro_key, vertical_key, brief["generated"])
+
+    if s["total"] == 0:
+        return None, "no rows returned — no page written"
+    if any(e["slug"] == slug for e in manifest) and not args.force:
+        return None, "already published (pass --force to republish)"
+
+    d = derive(brief)
+    same_series = sorted(
+        [e for e in manifest if e["metro"] == metro_key and e["vertical"] == vertical_key],
+        key=lambda e: e["week_end"],
+    )
+    prev = next((e for e in reversed(same_series) if e["week_end"] < brief["generated"]), None)
+    nxt = next((e for e in same_series if e["week_end"] > brief["generated"]), None)
+
+    html_text, entry = render_week(brief, d, metro_key, vertical_key, prev, nxt)
+    out_dir = BRIEFS / slug
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(html_text)
+
+    manifest[:] = [e for e in manifest if e["slug"] != slug] + [entry]
+    manifest.sort(key=lambda e: (e["metro"], e["vertical"], e["week_end"]))
+    MANIFEST.write_text(json.dumps(manifest, indent=1) + "\n")
+
+    flag = " (thin)" if d["thin"] else ""
+    print(
+        f"      {slug}: {s['total']} rows · {s['pipeline']} projects · "
+        f"{money(s['construction_value'])} · {s['open_packages']} open{flag}",
+        flush=True,
+    )
+    return entry, ""
+
+
+def run_grid(args, as_of: dt.date) -> None:
+    metros = json.loads((HERE / "om" / "config" / "metros.json").read_text())
+    verticals = json.loads((HERE / "om" / "config" / "verticals.json").read_text())
+    manifest: list[dict] = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else []
+
+    published: list[dict] = []
+    skipped: list[tuple[str, str]] = []
+    failed: list[tuple[str, str]] = []
+
+    for metro_key, metro in metros.items():
+        if metro.get("grid_skip"):
+            skipped.append((metro_key, metro["grid_skip"]))
+            continue
+        print(f"[{metro['label']}]", flush=True)
+        for vertical_key in verticals:
+            label = f"{metro_key}/{vertical_key}"
+            try:
+                entry, reason = publish_one(vertical_key, metro_key, args, manifest, as_of)
+            except Exception as exc:  # noqa: BLE001 - one bad source must not stop the grid
+                failed.append((label, str(exc)[:160]))
+                print(f"      {label}: FAILED — {str(exc)[:120]}", flush=True)
+                continue
+            if entry:
+                published.append(entry)
+            else:
+                skipped.append((label, reason))
+
+    series_slug, n_urls = rebuild_derived(manifest)
+
+    print()
+    print(f"published {len(published)} briefs this run, {len(manifest)} in the archive")
+    print(f"sitemap: {n_urls} urls")
+    thin = [e for e in published if e["thin"]]
+    if thin:
+        print("thin weeks (published, and the page says so):")
+        for e in thin:
+            print(f"  {e['slug']}: {e['stats']['total']} rows")
+    if skipped:
+        print("not published:")
+        for label, reason in skipped:
+            print(f"  {label}: {reason}")
+    if failed:
+        print("failed:")
+        for label, reason in failed:
+            print(f"  {label}: {reason}")
+
+    if not args.push:
+        print("\ndry run — nothing committed, nothing submitted. Add --push to publish.")
+        return
+
+    push(f"Publish {len(published)} weekly briefs for the week ending {as_of.isoformat()}")
+    status = indexnow(brief_urls(manifest))
+    print(f"IndexNow: HTTP {status} for {len(brief_urls(manifest))} urls")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(
         description="Publish one week of the Opportunity Monitor as a public page."
@@ -1080,6 +1209,11 @@ def main() -> None:
     ap.add_argument("--no-awards", action="store_true")
     ap.add_argument("--push", action="store_true", help="commit, push and submit to IndexNow")
     ap.add_argument("--force", action="store_true", help="republish a week that already exists")
+    ap.add_argument(
+        "--grid",
+        action="store_true",
+        help="publish every metro-trade pair that has a contractor field, in one run",
+    )
     ap.add_argument(
         "--rebuild",
         action="store_true",
@@ -1100,72 +1234,32 @@ def main() -> None:
 
     as_of = dt.date.fromisoformat(args.as_of) if args.as_of else dt.date.today()
 
-    print(f"[1/4] pulling live records for {args.metro} {args.vertical} …", flush=True)
-    brief = monitor.build_brief(
-        args.vertical, args.metro, args.days, args.min_cost, not args.no_awards, as_of=as_of
-    )
-    s = brief["summary"]
-
-    if s["total"] == 0:
-        sys.exit(
-            "refusing to publish: the run returned no rows. Nothing was written and nothing was "
-            "pushed. Check the source before running again."
-        )
-    if s["pipeline"] == 0:
-        print("      note: no permits cleared the bar this window — publishing a thin week", flush=True)
-
-    d = derive(brief)
-    slug = slug_for(args.metro, args.vertical, brief["generated"])
-
-    manifest: list[dict] = []
-    if MANIFEST.exists():
-        manifest = json.loads(MANIFEST.read_text())
-    existing = next((e for e in manifest if e["slug"] == slug), None)
-    if existing and not args.force:
-        sys.exit(
-            f"refusing to overwrite: {slug} is already published. A published week is permanent. "
-            f"Pass --force only if the first run was wrong."
-        )
-
-    print(f"[2/4] writing briefs/{slug}/ …", flush=True)
-    same_series = sorted(
-        [e for e in manifest if e["metro"] == args.metro and e["vertical"] == args.vertical],
-        key=lambda e: e["week_end"],
-    )
-    prev = next((e for e in reversed(same_series) if e["week_end"] < brief["generated"]), None)
-    nxt = next((e for e in same_series if e["week_end"] > brief["generated"]), None)
-
-    html_text, entry = render_week(brief, d, args.metro, args.vertical, prev, nxt)
-    out_dir = BRIEFS / slug
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "index.html").write_text(html_text)
-
-    manifest = [e for e in manifest if e["slug"] != slug] + [entry]
-    manifest.sort(key=lambda e: (e["metro"], e["vertical"], e["week_end"]))
-    MANIFEST.write_text(json.dumps(manifest, indent=1) + "\n")
-
-    print("[3/4] rebuilding the archive, the series pages, the sitemap and llms.txt …", flush=True)
-    series_slug, n_urls = rebuild_derived(manifest)
-
-    urls = [f"{BASE}/briefs/{slug}/", f"{BASE}/briefs/{series_slug}/", f"{BASE}/briefs/"]
-    print(f"      {len(manifest)} weeks in the archive, {n_urls} urls in the sitemap")
-    print(f"      {s['total']} rows · {s['pipeline']} projects · {money(s['construction_value'])} · "
-          f"{s['open_packages']} open packages")
-    if d["thin"]:
-        print(f"      thin week: {s['total']} rows is under the {THIN_ROWS}-row bar; the page says so")
-
-    if not args.push:
-        print("\n[4/4] dry run — nothing committed, nothing submitted. Add --push to publish.")
+    if args.grid:
+        run_grid(args, as_of)
         return
 
-    print("[4/4] committing, pushing and submitting to IndexNow …", flush=True)
+    manifest: list[dict] = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else []
+    print(f"[1/3] pulling live records for {args.metro} {args.vertical} …", flush=True)
+    entry, reason = publish_one(args.vertical, args.metro, args, manifest, as_of)
+    if not entry:
+        sys.exit(f"nothing published: {reason}")
+
+    print("[2/3] rebuilding the archive, the series pages, the sitemap and llms.txt …", flush=True)
+    series_slug, n_urls = rebuild_derived(manifest)
+    print(f"      {len(manifest)} briefs in the archive, {n_urls} urls in the sitemap")
+
+    if not args.push:
+        print("\n[3/3] dry run — nothing committed, nothing submitted. Add --push to publish.")
+        return
+
+    print("[3/3] committing, pushing and submitting to IndexNow …", flush=True)
     push(
-        f"Publish the {brief['metro']['label'].split(',')[0]} {brief['vertical']['short']} brief "
-        f"for the week ending {brief['generated']}"
+        f"Publish the {entry['metro_label'].split(',')[0]} {entry['trade']} brief "
+        f"for the week ending {entry['week_end']}"
     )
-    status = indexnow(urls)
-    print(f"      IndexNow: HTTP {status}")
-    print(f"      live at {BASE}/briefs/{slug}/")
+    urls = [f"{BASE}/briefs/{entry['slug']}/", f"{BASE}/briefs/{series_slug}/", f"{BASE}/briefs/"]
+    print(f"      IndexNow: HTTP {indexnow(urls)}")
+    print(f"      live at {BASE}/briefs/{entry['slug']}/")
 
 
 if __name__ == "__main__":
