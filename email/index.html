@@ -1603,7 +1603,7 @@ function render(r) {
   url.searchParams.set("d", r.domain);
   history.replaceState(null, "", url.toString());
 
-  document.title = r.domain + " — " + v.label + " · SpoofCheck";
+  document.title = r.domain + " — " + v.label + " · Plain Record";
 }
 
 /* The pill says what the record is, not just whether the check passed: a DMARC
