@@ -51,7 +51,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent)}
 .plain{background:#fffaf0;border-left:3px solid var(--warn);padding:12px 16px;border-radius:0 8px 8px 0;font-size:13.5px;color:#4a3a1a}
 @media (max-width:640px){.page{padding:26px 20px}.grid{grid-template-columns:1fr}.qr{float:none;margin:0 0 12px}}
-</style></head><body>
+</style><link rel="canonical" href="https://jjdoode.github.io/permit-check/pay/">
+</head><body>
 <div class="page">
   <p style="margin:0 0 16px"><a href="../ai/" style="color:#5c6672;font-size:13px;text-decoration:none">&larr; Back to the free checker</a></p>
   <div class="kicker">Answer Ready · AI-search readiness pack</div>
@@ -850,7 +851,7 @@ function planFile(f, a, delivered) {
     "same address on every one, then put each URL into `sameAs` in `schema.jsonld`.", "");
   if (a && a.sameAs.length) lines.push("Your page already links: " + a.sameAs.slice(0, 5).join(", ") + ".", "");
   lines.push("## Re-check", "",
-    "Paste your page into https://answer-ready.surge.sh again after week one and compare the number.",
+    "Paste your page into https://jjdoode.github.io/permit-check again after week one and compare the number.",
     "Whatever did not move was not published.", "");
   return lines.join("\n");
 }

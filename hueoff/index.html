@@ -1,0 +1,1274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hue Off — the daily shade hunt</title>
+<meta name="description" content="Every tile matches except one. A new 60-second color hunt every day. No accounts, no tracking, no network needed.">
+<meta name="theme-color" content="#0b0c0e">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jjdoode.github.io/permit-check/">
+<meta property="og:site_name" content="Hue Off">
+<meta property="og:title" content="Hue Off — the daily shade hunt">
+<meta property="og:description" content="Every tile matches except one. Find it before the clock does. One new hunt a day.">
+<meta property="og:image" content="https://jjdoode.github.io/permit-check/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hue Off — the daily shade hunt">
+<meta name="twitter:description" content="Every tile matches except one. One new hunt a day.">
+<meta name="twitter:image" content="https://jjdoode.github.io/permit-check/social-card.png">
+<link rel="canonical" href="https://jjdoode.github.io/permit-check/hueoff/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://jjdoode.github.io/permit-check/#site","url":"https://jjdoode.github.io/permit-check/","name":"Hue Off","inLanguage":"en","description":"A daily colour game: find the one tile in the grid whose shade is different."},{"@type":"WebApplication","@id":"https://jjdoode.github.io/permit-check/#app","name":"Hue Off","url":"https://jjdoode.github.io/permit-check/","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Five rounds a day. Every tile matches except one; find it before the clock does. No accounts, no tracking, works offline."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the Hue Off puzzle the same for everyone?","acceptedAnswer":{"@type":"Answer","text":"Yes. The five puzzles for a date come from a seeded generator, so every device gets the same hunt on the same day."}},{"@type":"Question","name":"How many rounds are in a Hue Off hunt?","acceptedAnswer":{"@type":"Answer","text":"Five. The grid grows from 3x3 to 6x6 and the shade difference shrinks from 12% to 3.5%."}},{"@type":"Question","name":"Does Hue Off need an account or a network connection?","acceptedAnswer":{"@type":"Answer","text":"No. The game is one HTML file with no accounts, no analytics and no network requests; once loaded it works offline."}}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b0c0e'/%3E%3Crect x='4' y='4' width='7' height='7' rx='1.5' fill='%23f3efe6'/%3E%3Crect x='13' y='4' width='7' height='7' rx='1.5' fill='%23f2c14e'/%3E%3Crect x='4' y='13' width='7' height='7' rx='1.5' fill='%23f3efe6'/%3E%3Crect x='13' y='13' width='7' height='7' rx='1.5' fill='%233a3d44'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0b0c0e;
+  --panel:#15171c;
+  --ink:#f3efe6;
+  --muted:#9b9c99;
+  --line:rgba(255,255,255,.1);
+  --amber:#f2c14e;
+  --good:#7bd88f;
+  --g:#6fae82;
+  --y:#d9b44a;
+  --o:#cf8a4c;
+  --r:#b85f52;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100svh;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(120% 62% at 50% -12%, #1c1f25 0%, rgba(28,31,37,0) 62%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,.tile:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+::selection{background:var(--amber);color:#111}
+
+.app{width:100%;max-width:432px;margin:0 auto;padding:0 18px calc(18px + env(safe-area-inset-bottom));min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding-top:calc(8px + env(safe-area-inset-top));gap:12px}
+.brand{display:flex;align-items:center;gap:9px;padding:0;font-size:13px;font-weight:760;letter-spacing:.19em;color:var(--ink)}
+.logo{display:block;width:22px;height:22px;border-radius:6px}
+.topmeta{display:flex;align-items:center;gap:10px;min-height:36px}
+.hunt-tag{font-size:11px;letter-spacing:.14em;color:var(--muted);font-variant-numeric:tabular-nums}
+.clock{font-size:17px;font-weight:680;letter-spacing:.01em;font-variant-numeric:tabular-nums;min-width:70px;text-align:right}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink);background:rgba(255,255,255,.02)}
+.icon-btn:active{transform:scale(.96)}
+
+main{flex:1;display:flex;flex-direction:column}
+.screen{display:none;flex:1;flex-direction:column}
+.screen.active{display:flex;animation:rise .24s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+.hero{padding-top:clamp(20px,6.5vh,58px)}
+.eyebrow{margin:0 0 12px;font-size:10.5px;font-weight:650;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.title{margin:0 0 16px;font-size:clamp(38px,11vw,48px);line-height:.97;letter-spacing:-.045em;font-weight:780}
+.lede{margin:0;max-width:31ch;font-size:15.5px;line-height:1.5;color:#b9b8b2}
+.preview{width:128px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:7px;margin:26px 0 24px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
+.pv{aspect-ratio:1;border-radius:6px;background:#53617d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.pv.odd{background:#7b8eb6}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;padding:0 18px;border-radius:14px;font-size:16px;font-weight:660;letter-spacing:-.01em;transition:transform .1s ease,opacity .2s ease,background .2s ease}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:var(--ink);color:#101114}
+.btn.ghost{border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.btn.small{min-height:44px;font-size:14px;border-radius:11px}
+.link-btn{display:block;margin:15px auto 0;min-height:40px;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.link-btn:active{color:var(--ink)}
+.meta-row{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.meta-row strong{color:#cfcec7;font-weight:620}
+.rival{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--amber)}
+
+.roundbar{display:flex;align-items:center;justify-content:space-between;padding:18px 1px 12px;font-size:12px;color:var(--muted)}
+.roundbar strong{color:#d5d3cc;font-weight:620}
+.pips{display:flex;gap:6px}
+.pip{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.15);transition:background .2s ease}
+.pip.done{background:var(--ink)}
+.pip.now{background:var(--amber);box-shadow:0 0 0 3px rgba(242,193,78,.16)}
+.board{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:clamp(6px,1.9vw,9px);width:100%;aspect-ratio:1;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.board.locked{pointer-events:none}
+.board:focus{outline:none}
+.tile{
+  position:relative;min-width:0;min-height:0;padding:0;border-radius:clamp(9px,2.4vw,13px);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 1px 0 rgba(0,0,0,.25);
+  transition:transform .08s ease,filter .12s ease;
+  will-change:transform;
+  -webkit-tap-highlight-color:transparent;
+}
+.tile:active{transform:scale(.968)}
+.tile.odd{transform:scale(1.055);z-index:1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 2px 10px rgba(0,0,0,.28)}
+.tile.wrong{animation:shake .34s ease;box-shadow:inset 0 0 0 3px rgba(255,99,86,.8)}
+.tile.found::after{content:"";position:absolute;inset:-4px;border:2px solid var(--ink);border-radius:inherit;animation:ring .55s ease forwards;pointer-events:none}
+.tile.found{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(.94)}100%{transform:scale(1)}}
+@keyframes ring{0%{opacity:0;transform:scale(.88)}25%{opacity:1}100%{opacity:0;transform:scale(1.14)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.hint{margin:17px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
+#screen-game{justify-content:center;padding-bottom:clamp(10px,6vh,54px)}
+body[data-screen="game"] .foot,body[data-screen="game"] .seo-intro,body[data-screen="result"] .seo-intro{display:none}
+.seo-intro{max-width:432px;margin:0 auto;padding:26px 18px 0;border-top:1px solid rgba(255,255,255,.08);color:#7f807b;font-size:12.5px;line-height:1.6;text-align:left}
+.seo-intro p{margin:0 0 8px}
+.seo-intro a{color:#9b9c99}
+.trust{margin:16px 0 0;font-size:11.5px;color:#777873;letter-spacing:.01em}
+
+.pause-overlay{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;background:rgba(11,12,14,.88);backdrop-filter:blur(8px)}
+.pause-overlay h2{margin:0;font-size:26px;letter-spacing:-.03em}
+.pause-overlay p{margin:0 0 16px;color:var(--muted);font-size:14px}
+.pause-overlay .btn{max-width:280px}
+
+.result-head{padding-top:clamp(12px,3.5vh,30px)}
+.result-title{margin:0 0 2px;font-size:clamp(27px,7.5vw,34px);letter-spacing:-.035em;font-weight:760}
+.time{font-size:clamp(62px,18vw,82px);font-weight:780;letter-spacing:-.055em;line-height:1;font-variant-numeric:tabular-nums;margin:8px 0 4px}
+.time small{font-size:.32em;font-weight:620;letter-spacing:-.01em;color:var(--muted);margin-left:3px}
+.result-grid{display:flex;gap:6px;margin:16px 0 16px}
+.sq{width:30px;height:30px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.sq.g{background:var(--g)}.sq.y{background:var(--y)}.sq.o{background:var(--o)}.sq.r{background:var(--r)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:18px}
+.stats div{display:flex;flex-direction:column;gap:3px;padding-left:12px;border-left:1px solid var(--line)}
+.stats div:first-child{padding-left:0;border-left:0}
+.stats .k{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.stats .v{font-size:16px;font-weight:660;font-variant-numeric:tabular-nums}
+.actions{display:flex;flex-direction:column;gap:9px}
+.fine{margin:12px 0 0;font-size:11.5px;line-height:1.5;color:#858680}
+.center{text-align:center}
+
+.card{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018))}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.card h2{margin:0;font-size:14px;letter-spacing:-.01em;font-weight:680}
+.card-head span{font-size:11px;color:var(--muted)}
+.board-list{list-style:none;margin:0;padding:0}
+.board-list li{display:grid;grid-template-columns:22px 1fr auto;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13.5px}
+.board-list li:last-child{border-bottom:0}
+.board-list .rank{color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.board-list .who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board-list .ms{font-variant-numeric:tabular-nums;color:#cfcec7;font-size:12.5px}
+.board-list li.self .who{font-weight:680;color:var(--ink)}
+.board-list li.empty{display:block;color:var(--muted);font-size:12.5px;line-height:1.5;padding:6px 0 2px;border:0}
+.name-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font-size:11.5px;color:var(--muted)}
+.name-row input{width:130px;min-height:38px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:rgba(0,0,0,.22);font-size:13px;color:var(--ink);text-align:right}
+.ad-slot{position:relative;margin-top:16px;padding:11px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.018)}
+.ad-tag{position:absolute;top:-7px;left:10px;padding:0 6px;background:var(--bg);color:#777873;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase}
+.house-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:46px;text-align:left;font-size:12.5px;line-height:1.35;color:#c8c6bf}
+.house-banner strong{color:var(--ink);font-weight:660}
+.pill{flex:none;padding:7px 11px;border-radius:999px;background:var(--ink);color:#101114;font-size:11.5px;font-weight:700}
+.house-card{padding:13px 3px 3px;text-align:left}
+.kicker{margin:0 0 6px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.house-card strong{display:block;font-size:15px;line-height:1.3;letter-spacing:-.01em;margin-bottom:5px}
+.house-card p{margin:0 0 12px;font-size:12.5px;line-height:1.5;color:#a9a8a2}
+.adfree .ad-slot{display:none!important}
+
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 16px;padding:24px 0 4px;font-size:11.5px;color:#7f807b}
+.foot a{min-height:34px;display:inline-flex;align-items:center;color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.22)}
+.foot button{min-height:34px;color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.22)}
+.foot button:active{color:var(--ink)}
+.foot .thanks{color:var(--amber);text-decoration:none}
+
+dialog{border:1px solid rgba(255,255,255,.13);background:#15171c;color:var(--ink);border-radius:20px;padding:24px 22px 20px;width:min(92vw,424px);max-height:86vh;max-height:86dvh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+dialog::backdrop{background:rgba(5,6,8,.68);backdrop-filter:blur(5px)}
+dialog h2{margin:0 0 8px;font-size:23px;letter-spacing:-.03em;line-height:1.1}
+dialog h3{margin:22px 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+dialog p{margin:0 0 12px;font-size:14px;line-height:1.55;color:#c3c1ba}
+dialog p.fine{font-size:11.5px;color:#8b8c86}
+.close{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;font-size:22px;line-height:1;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.close:active{background:rgba(255,255,255,.06)}
+.rules{margin:0 0 4px;padding:0 0 0 18px;font-size:14px;line-height:1.55;color:#c3c1ba}
+.rules li{margin:0 0 7px}
+.offer{display:block;margin:16px 0 12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}
+.offer strong{display:block;font-size:14px;margin-bottom:2px}
+.offer span{font-size:12px;color:var(--muted)}
+.offer .btn{width:100%;min-height:46px;margin-top:12px;font-size:14px}
+.wallet{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;margin:2px 0 8px;padding:0 13px;border:1px solid var(--line);border-radius:11px;background:rgba(0,0,0,.2);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+.wallet span{color:var(--amber);font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:11.5px;font-weight:650}
+.switch-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin:14px 0;font-size:13.5px}
+.switch-row small{display:block;margin-top:3px;font-size:11.5px;line-height:1.4;color:var(--muted)}
+.switch-row input{width:22px;height:22px;accent-color:var(--amber);flex:none;margin-top:2px}
+.danger{color:#e08b80}
+dialog .link-btn{margin:14px 0 0;color:#8b8c86;font-size:12px}
+.copy-area{width:100%;min-height:110px;margin:6px 0 10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.2);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.5;resize:vertical}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;transform:translate(-50%,16px);opacity:0;max-width:calc(100vw - 32px);padding:10px 15px;border-radius:999px;background:var(--ink);color:#101114;font-size:12.5px;font-weight:640;line-height:1.3;text-align:center;pointer-events:none;transition:opacity .18s ease,transform .18s ease;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:360px){
+  .app{padding-left:14px;padding-right:14px}
+  .hero{padding-top:14px}
+  .title{font-size:35px}
+  .preview{width:106px;margin:20px 0 18px}
+  .time{font-size:58px}
+  .sq{width:27px;height:27px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<noscript><div style="max-width:430px;margin:0 auto;padding:24px 18px;font:16px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;color:#f3efe6;background:#0b0c0e">Hue Off needs JavaScript. The game runs entirely in your browser; nothing is sent anywhere. Turn JavaScript on and reload.</div></noscript>
+<div class="app">
+  <header class="topbar">
+    <button class="brand" id="brandBtn" type="button" aria-label="Hue Off home">
+      <svg class="logo" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="1" y="1" width="10" height="10" rx="2.4" fill="#f3efe6"/>
+        <rect x="13" y="1" width="10" height="10" rx="2.4" fill="#f2c14e"/>
+        <rect x="1" y="13" width="10" height="10" rx="2.4" fill="#f3efe6"/>
+        <rect x="13" y="13" width="10" height="10" rx="2.4" fill="#3a3d44"/>
+      </svg>
+      <span>HUE OFF</span>
+    </button>
+    <div class="topmeta">
+      <span id="huntTag" class="hunt-tag"></span>
+      <span id="clock" class="clock" hidden>0:00.0</span>
+      <button id="pauseBtn" class="icon-btn" type="button" aria-label="Pause the hunt" hidden>
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="2" width="3" height="10" rx="1" fill="currentColor"/><rect x="8.5" y="2" width="3" height="10" rx="1" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="screen-home" class="screen active" aria-labelledby="homeTitle">
+      <div class="hero">
+        <p class="eyebrow" id="homeEyebrow"></p>
+        <h1 class="title" id="homeTitle" tabindex="-1">All match.<br>One’s off.</h1>
+        <p class="lede" id="homeLede">One new grid a day. Find the odd tile five times. About a minute.</p>
+        <div class="preview" aria-hidden="true">
+          <span class="pv"></span><span class="pv"></span><span class="pv"></span>
+          <span class="pv"></span><span class="pv odd"></span><span class="pv"></span>
+          <span class="pv"></span><span class="pv"></span><span class="pv"></span>
+        </div>
+        <button class="btn primary" id="homePrimary" type="button">Play today’s hunt</button>
+        <button class="link-btn" id="homeSecondary" type="button">Practice run</button>
+        <div class="meta-row">
+          <span id="streakText">No streak yet</span>
+          <span id="bestText">Best —</span>
+        </div>
+        <p class="trust">No accounts · No tracking · No network needed</p>
+        <p class="rival" id="rivalText" hidden></p>
+      </div>
+    </section>
+
+    <section id="screen-game" class="screen" aria-labelledby="roundLabel">
+      <div class="roundbar">
+        <strong id="roundLabel">Round 1 of 5</strong>
+        <div class="pips" id="pips" aria-hidden="true"></div>
+      </div>
+      <div class="board" id="board" role="group" tabindex="-1" aria-label="Find the tile that is a different shade" aria-describedby="gameHint"></div>
+      <p class="hint" id="gameHint">Tap the tile that’s a different shade.</p>
+    </section>
+
+    <section id="screen-result" class="screen" aria-labelledby="resultTitle">
+      <div class="result-head">
+        <p class="eyebrow" id="resultEyebrow"></p>
+        <h1 class="result-title" id="resultTitle" tabindex="-1">Sharp eyes.</h1>
+        <div class="time" id="resultTime"></div>
+        <div class="result-grid" id="resultGrid" role="img" aria-label="Your round times"></div>
+        <div class="stats">
+          <div><span class="k">Rounds</span><span class="v" id="statRounds">5/5</span></div>
+          <div><span class="k">Misses</span><span class="v" id="statMisses">0</span></div>
+          <div><span class="k">Best</span><span class="v" id="statBest">—</span></div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="copyBtn" type="button">Copy result</button>
+          <button class="btn ghost" id="shareBtn" type="button" hidden>Share…</button>
+          <button class="btn ghost" id="againBtn" type="button">Practice run</button>
+        </div>
+      </div>
+
+      <div class="ad-slot" id="adBanner">
+        <span class="ad-tag">Ad</span>
+        <button class="house-banner" type="button" data-support>
+          <span><strong>Hue Off is free.</strong> $2 removes both ad slots on this device.</span>
+          <span class="pill">Ad-free</span>
+        </button>
+      </div>
+
+      <div class="card" id="boardCard">
+        <div class="card-head"><h2>Today’s board</h2><span id="boardCount"></span></div>
+        <ol class="board-list" id="boardList"></ol>
+        <label class="name-row" for="nameInput">Name on board
+          <input id="nameInput" maxlength="12" placeholder="You" autocomplete="nickname" spellcheck="false">
+        </label>
+        <p class="fine">Local only. Open a friend’s challenge link to put them on your board.</p>
+      </div>
+
+      <div class="ad-slot" id="adCard">
+        <span class="ad-tag">Ad</span>
+        <div class="house-card">
+          <p class="kicker">No tracking. No accounts.</p>
+          <strong>One person keeps this running.</strong>
+          <p>Remove both ad slots for $2, or leave a tip. Either one helps.</p>
+          <button class="btn ghost small" type="button" data-support>Support Hue Off</button>
+        </div>
+      </div>
+
+      <p class="fine center" id="streakLine"></p>
+    </section>
+  </main>
+
+  <section class="seo-intro">
+    <p><strong>Hue Off</strong> is a free daily colour game. Five rounds a day: every tile in the grid matches except one, and you have to find the tile whose shade is off. The grid grows from 3×3 to 6×6 and the shade gap shrinks from 12% to 3.5% as you go. Everyone gets the same hunt on the same day, the whole game is one HTML file, and nothing is sent anywhere.</p>
+  </section>
+  <footer class="foot">
+    <button type="button" data-home>Today</button>
+    <a href="/how-to-play/">How to play</a>
+    <a href="/tips/">Tips</a>
+    <a href="/yesterday/">Answers</a>
+    <button type="button" data-support id="supportLink">Support</button>
+    <span id="adFreeFoot" hidden class="thanks">Ad-free · thank you</span>
+  </footer>
+</div>
+
+<div class="pause-overlay" id="pauseOverlay" hidden>
+  <h2>Paused</h2>
+  <p>The clock is stopped.</p>
+  <button class="btn primary" id="resumeBtn" type="button">Resume hunt</button>
+  <button class="link-btn" id="exitBtn" type="button">Save &amp; exit</button>
+</div>
+
+<dialog id="howDialog" aria-labelledby="howTitle">
+  <button class="close" type="button" data-close aria-label="Close">×</button>
+  <p class="eyebrow">How to play</p>
+  <h2 id="howTitle">Find the odd shade.</h2>
+  <ul class="rules">
+    <li>Every tile matches except one. Tap the one that’s a different shade.</li>
+    <li>Five rounds, each a little harder. Your total time is your score.</li>
+    <li>A wrong tap adds 2 seconds. There is no other penalty.</li>
+    <li>One ranked hunt a day. Practice runs don’t touch your streak or board.</li>
+  </ul>
+  <label class="switch-row" for="gentleToggle">
+    <span>Gentle mode<small>Adds a small size cue to the odd tile for color-vision deficiency.</small></span>
+    <input type="checkbox" id="gentleToggle">
+  </label>
+  <h3>Privacy</h3>
+  <p class="fine">No accounts, no analytics, no network requests. Your streak, times and local board live in this browser only. The whole game is one HTML file. Once it’s open, it needs no network.</p>
+  <button class="link-btn danger" id="resetBtn" type="button">Erase my data</button>
+</dialog>
+
+<dialog id="supportDialog" aria-labelledby="supportTitle">
+  <button class="close" type="button" data-close aria-label="Close">×</button>
+  <p class="eyebrow">Support</p>
+  <h2 id="supportTitle">Keep Hue Off free.</h2>
+  <p>No accounts, no tracking, no ads following you around. One person made this; a couple of dollars keeps it alive.</p>
+
+  <div class="offer">
+    <div><strong>Remove both ad slots</strong><span>$2 once · this device</span></div>
+    <a class="btn primary" id="payCardBtn" href="#" target="_blank" rel="noopener" hidden>Pay $2</a>
+    <button class="btn primary" id="payAltBtn" type="button">Pay $2</button>
+  </div>
+
+  <h3>Pay without an account</h3>
+  <p class="fine">Send $2 of USDC on the Base network to this address, then unlock below. Any amount is welcome as a tip.</p>
+  <button class="wallet" id="copyWallet" type="button">
+    <span id="walletShort">0xBb11…10f6</span><span id="walletAction">Copy</span>
+  </button>
+  <a class="link-btn" id="walletLink" href="#" target="_blank" rel="noopener" style="margin-top:0">View address on BaseScan</a>
+  <button class="btn ghost" id="unlockBtn" type="button" style="margin-top:10px">I’ve sent it — remove ads</button>
+  <p class="fine">The unlock is trust-based and stored on this device. Nothing is verified, and no payment data touches this page.</p>
+
+  <div id="cardSection" hidden>
+    <h3>Card</h3>
+    <p class="fine" id="cardNote">Card payments open in a new tab. One-time payment, not a subscription.</p>
+  </div>
+
+  <div style="margin-top:18px;border-top:1px solid var(--line);padding-top:14px">
+    <button class="link-btn danger" id="resetBtn2" type="button" style="margin:0">Erase my data</button>
+  </div>
+</dialog>
+
+<dialog id="copyDialog" aria-labelledby="copyTitle">
+  <button class="close" type="button" data-close aria-label="Close">×</button>
+  <h2 id="copyTitle">Copy your result</h2>
+  <p class="fine">Automatic copy was blocked. Select the text and copy it.</p>
+  <textarea class="copy-area" id="copyArea" readonly></textarea>
+  <button class="btn primary" id="selectCopyBtn" type="button">Select all</button>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+var CONFIG = {
+  publicUrl: 'https://jjdoode.github.io/permit-check/',
+  checkoutUrl: '',
+  usdcAddress: '0xBb112f5e6197F227e4C79AC732a9CA69c07310f6',
+  chain: 'Base'
+};
+
+var ROUND_PLAN = [
+  {size:3, dl:12},
+  {size:4, dl:8.5},
+  {size:4, dl:6.5},
+  {size:5, dl:5},
+  {size:6, dl:3.5}
+];
+var STORE = 'hueoff.v1';
+var EPOCH = '2026-12-19';
+var MAX_HISTORY = 90;
+
+function $(id){ return document.getElementById(id); }
+function pad(n){ return n<10 ? '0'+n : ''+n; }
+function clamp(n,a,b){ return Math.max(a, Math.min(b, n)); }
+
+function dateKey(d){
+  d = d || new Date();
+  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+}
+function dateFromKey(k){
+  var p = k.split('-');
+  return new Date(+p[0], +p[1]-1, +p[2]);
+}
+function daysBetween(a,b){
+  var A = Date.UTC(dateFromKey(a).getFullYear(), dateFromKey(a).getMonth(), dateFromKey(a).getDate());
+  var B = Date.UTC(dateFromKey(b).getFullYear(), dateFromKey(b).getMonth(), dateFromKey(b).getDate());
+  return Math.round((B-A)/86400000);
+}
+function huntNo(k){ return Math.max(1, daysBetween(EPOCH, k) + 1); }
+function prettyDate(k){
+  try {
+    return dateFromKey(k).toLocaleDateString(undefined, {weekday:'long', day:'numeric', month:'long'});
+  } catch(e){ return k; }
+}
+function fmtClock(ms){
+  ms = Math.max(0, ms);
+  var m = Math.floor(ms/60000);
+  var s = Math.floor((ms%60000)/1000);
+  var t = Math.floor((ms%1000)/100);
+  return m+':'+pad(s)+'.'+t;
+}
+function fmtSeconds(ms){
+  ms = Math.max(0, Math.round(ms));
+  if(ms < 60000) return (ms/1000).toFixed(1);
+  var m = Math.floor(ms/60000);
+  var s = Math.floor((ms%60000)/1000);
+  var t = Math.floor((ms%1000)/100);
+  return m+':'+pad(s)+'.'+t;
+}
+function fmtStat(ms){
+  if(ms<60000) return (ms/1000).toFixed(1)+'s';
+  return Math.floor(ms/60000)+'m '+pad(Math.floor((ms%60000)/1000))+'s';
+}
+function fmtShare(ms){
+  return ms<60000 ? (ms/1000).toFixed(1)+'s' : Math.floor(ms/60000)+':'+pad(Math.floor((ms%60000)/1000))+'.'+Math.floor((ms%1000)/100);
+}
+function safeName(n){
+  return String(n||'').replace(/[^A-Za-z0-9 ._-]/g,'').replace(/\s+/g,' ').trim().slice(0,12);
+}
+function vibrate(ms){
+  try { if(navigator.vibrate) navigator.vibrate(ms); } catch(e){}
+}
+
+function defaults(){
+  return {v:1, name:'', adFree:false, gentle:false, history:{}, board:{}, progress:null, rival:null};
+}
+function loadDB(){
+  try {
+    var raw = localStorage.getItem(STORE);
+    if(!raw) return defaults();
+    var d = JSON.parse(raw);
+    var base = defaults();
+    if(!d || typeof d !== 'object') return base;
+    Object.keys(base).forEach(function(k){ if(d[k] !== undefined) base[k] = d[k]; });
+    if(!base.history || typeof base.history !== 'object') base.history = {};
+    if(!base.board || typeof base.board !== 'object') base.board = {};
+    return base;
+  } catch(e){ return defaults(); }
+}
+function saveDB(){
+  try {
+    var keys = Object.keys(db.history || {}).sort();
+    while(keys.length > MAX_HISTORY){
+      var old = keys.shift();
+      delete db.history[old];
+      delete db.board[old];
+    }
+    var bkeys = Object.keys(db.board || {}).sort();
+    while(bkeys.length > MAX_HISTORY){
+      delete db.board[bkeys.shift()];
+    }
+    localStorage.setItem(STORE, JSON.stringify(db));
+  } catch(e){}
+}
+
+var db = loadDB();
+var state = null;
+var ticker = null;
+var roundStart = 0;
+var currentResult = null;
+var toastTimer = null;
+var resetArmed = false;
+var resetTimer = null;
+
+var el = {
+  home: $('screen-home'), game: $('screen-game'), result: $('screen-result'),
+  huntTag: $('huntTag'), clock: $('clock'), pauseBtn: $('pauseBtn'),
+  homeEyebrow: $('homeEyebrow'), homeTitle: $('homeTitle'), homeLede: $('homeLede'),
+  homePrimary: $('homePrimary'), homeSecondary: $('homeSecondary'),
+  streakText: $('streakText'), bestText: $('bestText'), rivalText: $('rivalText'),
+  roundLabel: $('roundLabel'), pips: $('pips'), board: $('board'),
+  pauseOverlay: $('pauseOverlay'), resumeBtn: $('resumeBtn'), exitBtn: $('exitBtn'),
+  resultEyebrow: $('resultEyebrow'), resultTitle: $('resultTitle'),
+  resultTime: $('resultTime'), resultGrid: $('resultGrid'),
+  statRounds: $('statRounds'), statMisses: $('statMisses'), statBest: $('statBest'),
+  copyBtn: $('copyBtn'), shareBtn: $('shareBtn'), againBtn: $('againBtn'),
+  boardCard: $('boardCard'), boardList: $('boardList'), boardCount: $('boardCount'),
+  nameInput: $('nameInput'), streakLine: $('streakLine'),
+  toast: $('toast'), howDialog: $('howDialog'), supportDialog: $('supportDialog'),
+  copyDialog: $('copyDialog'), copyArea: $('copyArea'), selectCopyBtn: $('selectCopyBtn'),
+  payCardBtn: $('payCardBtn'), payAltBtn: $('payAltBtn'), cardSection: $('cardSection'), cardNote: $('cardNote'),
+  copyWallet: $('copyWallet'), walletShort: $('walletShort'), walletAction: $('walletAction'),
+  walletLink: $('walletLink'), unlockBtn: $('unlockBtn'),
+  gentleToggle: $('gentleToggle'), resetBtn: $('resetBtn'), resetBtn2: $('resetBtn2'),
+  adFreeFoot: $('adFreeFoot'), supportLink: $('supportLink')
+};
+
+function screen(name){
+  el.home.classList.toggle('active', name==='home');
+  el.game.classList.toggle('active', name==='game');
+  el.result.classList.toggle('active', name==='result');
+  document.body.dataset.screen = name;
+  el.clock.hidden = name!=='game';
+  el.pauseBtn.hidden = name!=='game';
+  el.huntTag.hidden = name==='game';
+  if(name!=='game'){
+    el.huntTag.textContent = '#'+huntNo(dateKey());
+  }
+  window.scrollTo(0,0);
+  var focus = name==='home' ? el.homeTitle : (name==='result' ? el.resultTitle : el.board);
+  setTimeout(function(){
+    if(focus) focus.focus({preventScroll:true});
+  }, 40);
+}
+
+function streak(){
+  var n=0, d=new Date();
+  if(!db.history[dateKey(d)]) d.setDate(d.getDate()-1);
+  for(var i=0;i<400;i++){
+    var k=dateKey(d);
+    if(!db.history[k]) break;
+    n++; d.setDate(d.getDate()-1);
+  }
+  return n;
+}
+function bestTime(){
+  var best = null;
+  Object.keys(db.history).forEach(function(k){
+    var v = db.history[k];
+    if(v && typeof v.ms==='number' && (best===null || v.ms<best)) best=v.ms;
+  });
+  return best;
+}
+function streakLabel(){
+  var s = streak();
+  if(!s) return 'No streak yet';
+  return s+' day'+(s===1?'':'s')+' in a row';
+}
+
+function renderHome(){
+  var today = dateKey();
+  var done = db.history[today];
+  var prog = db.progress && db.progress.date===today ? db.progress : null;
+  var rival = db.rival && db.rival.date===today ? db.rival : null;
+
+  el.homeEyebrow.textContent = prettyDate(today)+' · Hunt #'+huntNo(today);
+  el.streakText.innerHTML = '<strong>'+streakLabel()+'</strong>';
+  var b = bestTime();
+  el.bestText.innerHTML = b===null ? 'Best —' : 'Best <strong>'+fmtStat(b)+'</strong>';
+
+  el.homeTitle.innerHTML = 'All match.<br>One’s off.';
+  el.homeLede.textContent = 'One new grid a day. Find the odd tile five times. About a minute.';
+
+  if(done){
+    el.homeTitle.innerHTML = 'Today’s hunt<br>is done.';
+    el.homeLede.textContent = 'You finished in '+fmtStat(done.ms)+'. Same grid tomorrow. Practice if you want another go.';
+    el.homePrimary.textContent = 'See your result';
+    el.homePrimary.onclick = function(){
+      currentResult = {ms:done.ms, misses:done.misses||0, splits:done.splits||[], date:today, mode:'daily', hunt:done.hunt};
+      screen('result'); renderResult(currentResult);
+    };
+    el.homeSecondary.textContent = 'Practice run';
+    el.homeSecondary.hidden = false;
+    el.homeSecondary.onclick = function(){ startRun('practice'); };
+  } else if(prog){
+    el.homeTitle.innerHTML = 'Pick up where<br>you left off.';
+    el.homeLede.textContent = 'You’re on round '+Math.min(5, (prog.round||0)+1)+' of 5 with '+fmtStat((prog.ms||0)+(prog.penalty||0))+' on the clock.';
+    el.homePrimary.textContent = 'Resume the hunt';
+    el.homePrimary.onclick = resumeRun;
+    el.homeSecondary.textContent = 'Start over';
+    el.homeSecondary.hidden = false;
+    el.homeSecondary.onclick = function(){
+      db.progress = null; saveDB(); startRun('daily');
+    };
+  } else {
+    el.homePrimary.textContent = 'Play today’s hunt';
+    el.homePrimary.onclick = function(){ startRun('daily'); };
+    el.homeSecondary.textContent = 'Practice run';
+    el.homeSecondary.hidden = false;
+    el.homeSecondary.onclick = function(){ startRun('practice'); };
+  }
+
+  if(rival){
+    var line;
+    if(done){
+      var diff = rival.ms - done.ms;
+      line = rival.name+' played in '+fmtStat(rival.ms)+'. You were '+(diff>=0 ? fmtStat(diff)+' faster.' : fmtStat(-diff)+' slower.');
+    } else {
+      line = rival.name+' set '+fmtStat(rival.ms)+' today. Your move.';
+    }
+    el.rivalText.textContent = line;
+    el.rivalText.hidden = false;
+  } else {
+    el.rivalText.hidden = true;
+  }
+
+  applyAdFree();
+}
+
+function startRun(mode){
+  var today = dateKey();
+  if(mode==='daily' && db.history[today]){
+    currentResult = {ms:db.history[today].ms, misses:db.history[today].misses||0, splits:db.history[today].splits||[], date:today, mode:'daily'};
+    screen('result'); renderResult(currentResult);
+    return;
+  }
+  db.progress = null;
+  state = {
+    mode: mode, date: today, round: 0, ms: 0, penalty: 0, misses: 0,
+    splits: [], practiceSeed: mode==='practice' ? String(Date.now()) : '',
+    locked: false, paused: false, running: false, puzzle: null, roundPenalty: 0
+  };
+  if(mode==='daily') saveProgress();
+  screen('game');
+  beginRound();
+}
+
+function resumeRun(){
+  var p = db.progress;
+  if(!p || p.date!==dateKey()){ db.progress=null; startRun('daily'); return; }
+  state = {
+    mode: 'daily', date: p.date, round: p.round||0, ms: p.ms||0, penalty: p.penalty||0,
+    misses: p.misses||0, splits: (p.splits||[]).slice(0,5), practiceSeed: '',
+    locked: false, paused: false, running: false, puzzle: null, roundPenalty: 0
+  };
+  screen('game');
+  if(state.round>=5){ state.locked=true; finishRun(); return; }
+  beginRound();
+  toast('Pick up on round '+(state.round+1));
+}
+
+function saveProgress(){
+  if(!state || state.mode!=='daily') return;
+  db.progress = {
+    date: state.date, round: state.round, ms: Math.round(state.ms),
+    penalty: state.penalty, misses: state.misses, splits: state.splits
+  };
+  saveDB();
+}
+
+function hashStr(str){
+  var h = 1779033703 ^ str.length;
+  for(var i=0;i<str.length;i++){
+    h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
+    h = (h << 13) | (h >>> 19);
+  }
+  return (h ^ (h >>> 16)) >>> 0;
+}
+function mulberry32(a){
+  return function(){
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function makePuzzle(date, round, mode, practiceSeed){
+  var plan = ROUND_PLAN[round];
+  var salt = mode==='practice' ? 'p'+practiceSeed : 'daily';
+  var rng = mulberry32(hashStr(date+'|'+round+'|'+salt));
+  var size = plan.size;
+  var hue = Math.floor(rng()*360);
+  var sat = Math.round(58 + rng()*20);
+  var light = Math.round(48 + rng()*19);
+  var dir = rng() < 0.5 ? -1 : 1;
+  var oddL = light + dir*plan.dl;
+  if(oddL > 83 || oddL < 27) oddL = light - dir*plan.dl;
+  oddL = clamp(oddL, 23, 86);
+  var oddIndex = Math.floor(rng() * size * size);
+  return {
+    size:size, oddIndex:oddIndex,
+    base:'hsl('+hue+' '+sat+'% '+light+'%)',
+    odd:'hsl('+hue+' '+sat+'% '+oddL+'%)'
+  };
+}
+
+function renderBoard(p){
+  el.board.innerHTML = '';
+  el.board.style.setProperty('--n', p.size);
+  el.board.classList.remove('locked');
+  el.board.setAttribute('aria-label', 'Round '+(state.round+1)+'. Find the tile that is a different shade.');
+  var frag = document.createDocumentFragment();
+  for(var i=0;i<p.size*p.size;i++){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tile';
+    b.dataset.i = i;
+    b.style.background = i===p.oddIndex ? p.odd : p.base;
+    b.tabIndex = i===0 ? 0 : -1;
+    b.setAttribute('aria-label','Tile '+(i+1));
+    if(db.gentle && i===p.oddIndex) b.classList.add('odd');
+    frag.appendChild(b);
+  }
+  el.board.appendChild(frag);
+  renderPips();
+}
+function renderPips(){
+  el.pips.innerHTML = '';
+  for(var i=0;i<5;i++){
+    var d = document.createElement('span');
+    d.className = 'pip' + (i<state.round ? ' done' : (i===state.round ? ' now' : ''));
+    el.pips.appendChild(d);
+  }
+}
+
+function beginRound(){
+  if(!state) return;
+  if(state.round>=5){ finishRun(); return; }
+  state.puzzle = makePuzzle(state.date, state.round, state.mode, state.practiceSeed);
+  state.locked = false;
+  state.paused = false;
+  state.roundPenalty = 0;
+  state.roundMisses = 0;
+  el.roundLabel.textContent = 'Round '+(state.round+1)+' of 5';
+  renderBoard(state.puzzle);
+  el.pauseOverlay.hidden = true;
+  state.ms = state.ms || 0;
+  roundStart = state.ms;
+  startClock();
+  saveProgress();
+  announce('Round '+(state.round+1)+' of 5. Find the tile that is a different shade.');
+  if(document.hidden) pauseGame();
+}
+
+function startClock(){
+  if(!state) return;
+  state.running = true;
+  roundStartReal = performance.now();
+  clearInterval(ticker);
+  ticker = setInterval(paintClock, 80);
+  paintClock();
+}
+var roundStartReal = 0;
+function stopClock(){
+  if(!state || !state.running) return;
+  state.running = false;
+  clearInterval(ticker); ticker = null;
+  state.ms += performance.now() - roundStartReal;
+}
+function liveMs(){
+  var t = state.ms + state.penalty;
+  if(state.running) t += performance.now() - roundStartReal;
+  return t;
+}
+function paintClock(){
+  if(!state) return;
+  el.clock.textContent = fmtClock(liveMs());
+}
+
+function findTile(i){ return el.board.querySelector('.tile[data-i="'+i+'"]'); }
+
+function wrongTile(tile){
+  if(!state || state.locked) return;
+  state.penalty += 2000;
+  state.misses += 1;
+  state.roundPenalty += 2000;
+  state.roundMisses = (state.roundMisses||0) + 1;
+  tile.classList.remove('wrong');
+  void tile.offsetWidth;
+  tile.classList.add('wrong');
+  setTimeout(function(){ tile.classList.remove('wrong'); }, 420);
+  paintClock();
+  vibrate(25);
+  toast('Not that one · +2s');
+  announce('Not that one. Two seconds added.');
+}
+
+function foundTile(tile){
+  if(!state || state.locked) return;
+  stopClock();
+  state.locked = true;
+  el.board.classList.add('locked');
+  tile.classList.add('found');
+  var split = (state.ms - roundStart) + state.roundPenalty;
+  state.splits.push(Math.max(100, Math.round(split)));
+  state.round += 1;
+  vibrate(12);
+  var left = 5 - state.round;
+  announce(left ? 'Found. Round '+(state.round+1)+' next.' : 'Found. Hunt complete.');
+  saveProgress();
+  if(state.round >= 5){
+    setTimeout(finishRun, 420);
+  } else {
+    setTimeout(beginRound, 640);
+  }
+}
+
+function pauseGame(){
+  if(!state || !state.running || state.locked || state.paused) return;
+  stopClock();
+  state.paused = true;
+  paintClock();
+  el.pauseOverlay.hidden = false;
+  el.resumeBtn.focus();
+  announce('Paused. The clock is stopped.');
+}
+function resumeGame(){
+  if(!state || !state.paused) return;
+  state.paused = false;
+  el.pauseOverlay.hidden = true;
+  state.running = true;
+  roundStartReal = performance.now();
+  clearInterval(ticker);
+  ticker = setInterval(paintClock, 80);
+  paintClock();
+  var t = el.board.querySelector('.tile');
+  if(t) t.focus({preventScroll:true});
+}
+
+function finishRun(){
+  if(!state || state.round < 5) return;
+  stopClock();
+  var total = state.ms + state.penalty;
+  var rec = {
+    ms: Math.round(total), misses: state.misses, penalty: state.penalty,
+    splits: state.splits.slice(), hunt: huntNo(state.date), ts: Date.now()
+  };
+  if(state.mode === 'daily'){
+    db.history[state.date] = rec;
+    db.progress = null;
+    addSelf(rec);
+    saveDB();
+    currentResult = {ms:rec.ms, misses:rec.misses, splits:rec.splits, date:state.date, mode:'daily', hunt:rec.hunt};
+  } else {
+    currentResult = {ms:rec.ms, misses:rec.misses, splits:rec.splits, date:state.date, mode:'practice', hunt:huntNo(state.date)};
+  }
+  screen('result');
+  renderResult(currentResult);
+}
+
+function addSelf(rec){
+  var arr = Array.isArray(db.board[state.date]) ? db.board[state.date].slice() : [];
+  arr = arr.filter(function(x){ return !x.self; });
+  arr.push({name: safeName(db.name) || 'You', ms: rec.ms, misses: rec.misses, self:true, ts:Date.now()});
+  db.board[state.date] = arr;
+}
+
+function renderResult(r){
+  var practice = r.mode === 'practice';
+  document.body.classList.toggle('is-practice', practice);
+  el.resultEyebrow.textContent = practice ? 'Practice run' : 'Hunt #'+huntNo(r.date)+' · complete';
+  el.resultTitle.textContent = practice ? 'Practice complete.' :
+    (r.ms <= 18000 ? 'Sharp eyes.' : r.ms <= 30000 ? 'Clean run.' : 'Hunt complete.');
+  var t = fmtSeconds(r.ms);
+  el.resultTime.innerHTML = '<span>'+t+'</span><small>'+(r.ms<60000?'s':'')+'</small>';
+
+  el.resultGrid.innerHTML = '';
+  var labels = [];
+  (r.splits||[]).slice(0,5).forEach(function(s, i){
+    var cls = s<=2200 ? 'g' : s<=3400 ? 'y' : s<=4800 ? 'o' : 'r';
+    var sp = document.createElement('span');
+    sp.className = 'sq '+cls;
+    sp.title = 'Round '+(i+1)+': '+fmtStat(s);
+    el.resultGrid.appendChild(sp);
+    labels.push('round '+(i+1)+' '+fmtStat(s));
+  });
+  el.resultGrid.setAttribute('aria-label', labels.join(', '));
+
+  el.statRounds.textContent = '5/5';
+  el.statMisses.textContent = r.misses ? r.misses+' · +'+(r.misses*2)+'s' : '0';
+  var b = bestTime();
+  el.statBest.textContent = b===null ? '—' : fmtStat(b);
+
+  el.copyBtn.textContent = 'Copy result';
+  el.shareBtn.hidden = !(navigator.share && !practice);
+  el.againBtn.textContent = practice ? 'Play again' : 'Practice run';
+  el.againBtn.onclick = function(){ startRun('practice'); };
+
+  el.boardCard.hidden = practice;
+  if(!practice){
+    el.nameInput.value = db.name;
+    renderBoardList(r.date);
+    el.streakLine.textContent = streakLabel() + (b!==null ? ' · best '+fmtStat(b) : '');
+  } else {
+    el.streakLine.textContent = 'Practice runs don’t count toward your streak or board.';
+  }
+  paintFooter();
+}
+
+function renderBoardList(date){
+  var rows = (db.board[date]||[]).slice().sort(function(a,b){ return a.ms-b.ms; });
+  el.boardList.innerHTML = '';
+  if(!rows.length){
+    var li = document.createElement('li');
+    li.className = 'empty';
+    li.textContent = 'Finish today’s hunt to start the board.';
+    el.boardList.appendChild(li);
+    el.boardCount.textContent = '';
+    return;
+  }
+  rows.forEach(function(row, i){
+    var li = document.createElement('li');
+    if(row.self) li.className = 'self';
+    var rank = document.createElement('span'); rank.className='rank'; rank.textContent=(i+1);
+    var who = document.createElement('span'); who.className='who'; who.textContent = row.self ? (safeName(db.name) || 'You') : safeName(row.name) || 'Friend';
+    var ms = document.createElement('span'); ms.className='ms'; ms.textContent = fmtStat(row.ms);
+    li.appendChild(rank); li.appendChild(who); li.appendChild(ms);
+    el.boardList.appendChild(li);
+  });
+  el.boardCount.textContent = rows.length === 1 ? '1 player' : rows.length+' players';
+}
+
+function encodeResult(r){
+  var payload = ['1', r.date, safeName(db.name) || 'A friend', Math.round(r.ms), (r.misses|0), (r.splits||[]).map(function(s){return Math.round(s);}).join(',')].join('|');
+  return btoa(payload).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function decodeResult(code){
+  try {
+    var c = String(code).replace(/-/g,'+').replace(/_/g,'/');
+    while(c.length % 4) c += '=';
+    var raw = atob(c);
+    var p = raw.split('|');
+    if(p.length !== 6 || p[0] !== '1') return null;
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(p[1])) return null;
+    var ms = parseInt(p[3],10);
+    var misses = parseInt(p[4],10);
+    var splits = p[5].split(',').map(function(x){ return parseInt(x,10); });
+    if(!(ms >= 500 && ms <= 900000)) return null;
+    if(!(misses >= 0 && misses <= 40)) return null;
+    if(splits.length !== 5 || splits.some(function(x){ return !(x>=100 && x<=300000); })) return null;
+    var name = safeName(p[2]) || 'A friend';
+    return {date:p[1], name:name, ms:ms, misses:misses, splits:splits};
+  } catch(e){ return null; }
+}
+function shareUrl(r){
+  if(!r || r.mode === 'practice') return '';
+  var base = CONFIG.publicUrl || '';
+  if(!base && (location.protocol === 'http:' || location.protocol === 'https:')){
+    if(!/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname)){
+      base = location.origin + location.pathname;
+    }
+  }
+  if(!base) return '';
+  try {
+    var u = new URL(base);
+    u.search = ''; u.hash = '';
+    u.searchParams.set('c', encodeResult(r));
+    return u.toString();
+  } catch(e){ return ''; }
+}
+
+function resultText(r){
+  var label = r.mode==='practice' ? 'Hue Off practice' : 'Hue Off #'+huntNo(r.date);
+  var squares = (r.splits||[]).map(function(s){
+    return s<=2200 ? '🟩' : s<=3400 ? '🟨' : s<=4800 ? '🟧' : '🟥';
+  }).join('');
+  var miss = r.misses ? ' · '+r.misses+' miss'+(r.misses===1?'':'es') : '';
+  var out = label+' · '+fmtShare(r.ms)+'\n'+squares+'\n5/5'+miss;
+  var url = shareUrl(r);
+  if(url) out += '\n'+url;
+  return out;
+}
+
+function copyText(text){
+  return new Promise(function(resolve){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ resolve(true); }, function(){ resolve(legacyCopy(text)); });
+    } else {
+      resolve(legacyCopy(text));
+    }
+  });
+}
+function legacyCopy(text){
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly','');
+  ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '-1000px';
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, ta.value.length);
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function shareResult(){
+  if(!currentResult) return;
+  var text = resultText(currentResult);
+  copyText(text).then(function(ok){
+    if(ok) toast('Copied — paste it anywhere');
+    else {
+      el.copyArea.value = text;
+      if(typeof el.copyDialog.showModal === 'function') el.copyDialog.showModal();
+      else el.copyDialog.setAttribute('open','');
+      setTimeout(function(){ el.copyArea.focus(); el.copyArea.select(); }, 50);
+    }
+  });
+}
+
+function toast(msg){
+  el.toast.textContent = msg;
+  el.toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.toast.classList.remove('show'); }, 2300);
+}
+function announce(msg){
+  var live = $('liveAnnounce');
+  if(!live){
+    live = document.createElement('div');
+    live.id = 'liveAnnounce';
+    live.className = 'sr-only';
+    live.setAttribute('aria-live','polite');
+    live.setAttribute('role','status');
+    live.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+    document.body.appendChild(live);
+  }
+  live.textContent = '';
+  setTimeout(function(){ live.textContent = msg; }, 30);
+}
+
+function readChallenge(){
+  var params;
+  try { params = new URLSearchParams(location.search); } catch(e){ return; }
+  var code = params.get('c');
+  if(!code) return;
+  var r = decodeResult(code);
+  if(r && r.date === dateKey()){
+    var arr = Array.isArray(db.board[r.date]) ? db.board[r.date].slice() : [];
+    if(!arr.some(function(x){ return !x.self && x.name===r.name && x.ms===r.ms; })){
+      arr.push({name:r.name, ms:r.ms, misses:r.misses, friend:true, ts:Date.now()});
+      db.board[r.date] = arr;
+    }
+    db.rival = {date:r.date, name:r.name, ms:r.ms};
+    saveDB();
+    setTimeout(function(){ toast(r.name+' is on today’s board'); }, 650);
+  } else if(r){
+    setTimeout(function(){ toast('That challenge is from another day'); }, 650);
+  }
+  try { window.history.replaceState(null, '', location.pathname + location.hash); } catch(e){}
+}
+
+function paintFooter(){
+  el.adFreeFoot.hidden = !db.adFree;
+  el.supportLink.hidden = !!db.adFree;
+  document.body.classList.toggle('adfree', !!db.adFree);
+}
+function applyAdFree(){ paintFooter(); }
+
+function openDialog(d){
+  if(!d) return;
+  if(typeof d.showModal === 'function') d.showModal();
+  else d.setAttribute('open','');
+}
+function closeDialog(d){
+  if(!d) return;
+  if(typeof d.close === 'function') d.close();
+  else d.removeAttribute('open');
+}
+
+function setupPayment(){
+  if(CONFIG.checkoutUrl){
+    el.payCardBtn.href = CONFIG.checkoutUrl;
+    el.payCardBtn.hidden = false;
+    el.payAltBtn.hidden = true;
+    el.cardSection.hidden = false;
+  } else {
+    el.payCardBtn.hidden = true;
+    el.payAltBtn.hidden = false;
+    el.payAltBtn.textContent = 'Pay with USDC';
+    el.cardSection.hidden = true;
+  }
+  el.payAltBtn.addEventListener('click', function(){
+    el.copyWallet.scrollIntoView({block:'center'});
+    el.copyWallet.focus();
+    toast('Send $2 of USDC on Base, then unlock below');
+  });
+  el.walletShort.textContent = CONFIG.usdcAddress.slice(0,6)+'…'+CONFIG.usdcAddress.slice(-4);
+  el.walletLink.href = 'https://basescan.org/address/'+CONFIG.usdcAddress;
+}
+
+function armReset(){
+  if(!resetArmed){
+    resetArmed = true;
+    el.resetBtn.textContent = 'Tap again to erase everything';
+    el.resetBtn2.textContent = 'Tap again to erase everything';
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(function(){
+      resetArmed = false;
+      el.resetBtn.textContent = 'Erase my data';
+      el.resetBtn2.textContent = 'Erase my data';
+    }, 3500);
+  } else {
+    try { localStorage.removeItem(STORE); } catch(e){}
+    db = defaults();
+    state = null;
+    currentResult = null;
+    resetArmed = false;
+    el.resetBtn.textContent = 'Erase my data';
+    el.resetBtn2.textContent = 'Erase my data';
+    el.gentleToggle.checked = false;
+    closeDialog(el.howDialog);
+    closeDialog(el.supportDialog);
+    screen('home');
+    renderHome();
+    paintFooter();
+    toast('Everything erased');
+  }
+}
+
+function bind(){
+  el.board.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('.tile') : null;
+    if(!t || !state || state.locked || state.paused) return;
+    var i = Number(t.dataset.i);
+    if(i === state.puzzle.oddIndex) foundTile(t);
+    else wrongTile(t);
+  });
+  el.board.addEventListener('keydown', function(e){
+    if(!state || !state.puzzle) return;
+    var tiles = Array.prototype.slice.call(el.board.querySelectorAll('.tile'));
+    var idx = tiles.indexOf(document.activeElement);
+    if(idx < 0) return;
+    var n = state.puzzle.size, next = -1;
+    if(e.key === 'ArrowRight') next = idx % n === n-1 ? idx : idx+1;
+    else if(e.key === 'ArrowLeft') next = idx % n === 0 ? idx : idx-1;
+    else if(e.key === 'ArrowDown') next = idx + n < tiles.length ? idx+n : idx;
+    else if(e.key === 'ArrowUp') next = idx - n >= 0 ? idx-n : idx;
+    else if(e.key === 'Home') next = 0;
+    else if(e.key === 'End') next = tiles.length-1;
+    else return;
+    e.preventDefault();
+    if(next !== idx){
+      tiles.forEach(function(t){ t.tabIndex = -1; });
+      tiles[next].tabIndex = 0;
+      tiles[next].focus();
+    }
+  });
+  $('brandBtn').addEventListener('click', function(){
+    if(document.body.dataset.screen !== 'game'){ renderHome(); screen('home'); }
+    else toast('Finish the hunt, or pause it first.');
+  });
+  document.querySelectorAll('[data-home]').forEach(function(b){
+    b.addEventListener('click', function(){ renderHome(); screen('home'); });
+  });
+  el.pauseBtn.addEventListener('click', pauseGame);
+  el.resumeBtn.addEventListener('click', resumeGame);
+  el.exitBtn.addEventListener('click', function(){
+    if(!state) return;
+    var mode = state.mode;
+    if(mode === 'daily'){
+      state.ms = roundStart;
+      state.penalty = Math.max(0, state.penalty - state.roundPenalty);
+      state.misses = Math.max(0, state.misses - (state.roundMisses||0));
+      saveProgress();
+    }
+    state = null;
+    el.pauseOverlay.hidden = true;
+    renderHome();
+    screen('home');
+    toast(mode === 'practice' ? 'Practice ended' : 'Saved — pick it up any time today');
+  });
+  document.addEventListener('visibilitychange', function(){ if(document.hidden) pauseGame(); });
+
+  el.copyBtn.addEventListener('click', shareResult);
+  el.shareBtn.addEventListener('click', function(){
+    if(!currentResult) return;
+    var data = {title:'Hue Off', text: resultText(currentResult)};
+    var url = shareUrl(currentResult);
+    if(url) data.url = url;
+    if(navigator.share) navigator.share(data).catch(function(){});
+  });
+
+  el.nameInput.addEventListener('change', function(){
+    db.name = safeName(el.nameInput.value);
+    el.nameInput.value = db.name;
+    var d = currentResult && currentResult.mode==='daily' ? currentResult.date : dateKey();
+    var arr = db.board[d] || [];
+    arr.forEach(function(x){ if(x.self) x.name = db.name || 'You'; });
+    db.board[d] = arr;
+    saveDB();
+    if(currentResult && currentResult.mode==='daily') renderBoardList(d);
+  });
+
+  document.querySelectorAll('[data-support]').forEach(function(b){
+    b.addEventListener('click', function(){
+      openDialog(el.supportDialog);
+    });
+  });
+  document.querySelectorAll('[data-how]').forEach(function(b){
+    b.addEventListener('click', function(){
+      el.gentleToggle.checked = !!db.gentle;
+      openDialog(el.howDialog);
+    });
+  });
+  document.querySelectorAll('[data-close]').forEach(function(b){
+    b.addEventListener('click', function(){ closeDialog(b.closest('dialog')); });
+  });
+  [el.howDialog, el.supportDialog, el.copyDialog].forEach(function(d){
+    d.addEventListener('click', function(e){ if(e.target === d) closeDialog(d); });
+  });
+
+  el.gentleToggle.addEventListener('change', function(){
+    db.gentle = !!el.gentleToggle.checked;
+    saveDB();
+    if(state && state.puzzle){
+      var tiles = el.board.querySelectorAll('.tile');
+      tiles.forEach(function(t, i){ t.classList.toggle('odd', db.gentle && i===state.puzzle.oddIndex); });
+    }
+  });
+
+  el.copyWallet.addEventListener('click', function(){
+    copyText(CONFIG.usdcAddress).then(function(ok){
+      el.walletAction.textContent = ok ? 'Copied' : 'Select';
+      if(!ok){
+        el.copyArea.value = CONFIG.usdcAddress;
+        openDialog(el.copyDialog);
+      }
+      setTimeout(function(){ el.walletAction.textContent = 'Copy'; }, 2200);
+    });
+  });
+  el.unlockBtn.addEventListener('click', function(){
+    db.adFree = true;
+    saveDB();
+    paintFooter();
+    closeDialog(el.supportDialog);
+    toast('Ads removed on this device. Thank you.');
+  });
+  el.resetBtn.addEventListener('click', armReset);
+  el.resetBtn2.addEventListener('click', armReset);
+  el.selectCopyBtn.addEventListener('click', function(){
+    el.copyArea.focus(); el.copyArea.select();
+    try { document.execCommand('copy'); } catch(e){}
+  });
+}
+
+readChallenge();
+setupPayment();
+bind();
+renderHome();
+paintFooter();
+el.gentleToggle.checked = !!db.gentle;
+})();
+</script>
+</body>
+</html>
